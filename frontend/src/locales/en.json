@@ -188,7 +188,29 @@
     "learning_context_changed": "Model context changes; recalibration required",
     "observe": "Observe only",
     "planned_return": "Planned return",
-    "calendar": "Calendar"
+    "calendar": "Calendar",
+    "manual_operations": "Manual operations",
+    "manual_raised_with_advice": "Raised manually with advice",
+    "manual_raised_without_advice": "Raised manually without advice",
+    "proposals": "Advice proposals",
+    "accepted": "Accepted",
+    "expired": "No response / expired",
+    "external_journal_writer": "Another journal or export writer is active",
+    "export_outcome_uncertain": "Export receipt uncertain; verify worksheet",
+    "tariff_unavailable": "Tariff is not available yet",
+    "tariff_source_missing": "The selected tariff source is missing",
+    "tariff_unit_invalid": "The tariff source has an invalid unit",
+    "tariff_source_unavailable": "The tariff source is unavailable; no price is assumed",
+    "tariff_validity_unknown": "The tariff validity period is unknown or expired",
+    "tariff_value_invalid": "The tariff source has no valid amount",
+    "motion_supported": "Motion supported",
+    "external": "External source",
+    "motion_supported_shower": "Motion and wet evidence",
+    "shower_maximum_reached": "Maximum shower duration reached",
+    "shower_no_recent_motion": "No recent positive occupancy",
+    "shower_wet_evidence_ended": "Water/humidity rise ended",
+    "awaiting_motion": "No recent motion",
+    "awaiting_wet_evidence": "Insufficient wet evidence"
   },
   "floor": "Floor",
   "begane_grond": "Ground floor",
@@ -338,6 +360,9 @@
     "air_quality": "Air quality",
     "physics": "House and airflow",
     "airflow": "Airflow",
-    "safety": "Safety"
+    "safety": "Safety",
+    "journal": "Gas journal and export",
+    "previous_model": "Compare previous models",
+    "shower": "Shower inference and motion evidence"
   }
 }

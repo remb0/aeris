@@ -12,6 +12,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
             Sensor(c, key, name, unit)
             for key, name, unit in [
                 ("mode", "Mode", None),
+                ("shower_status", "Shower status", None),
                 ("price", "Current price", "€/m³" if c.settings.get("gas_meter") is not None else "€/kWh"),
                 ("amount_observed_today", "Observed consumption today", "m³" if "gas_meter" in c.settings else "kWh"),
                 ("cost_observed_today", "Observed cost today", "EUR"),
@@ -28,7 +29,7 @@ class Sensor(Entity, SensorEntity):
     @property
     def native_value(self):
         d = self.coordinator.data or {}
-        return d.get(self.key) if self.key in ("mode", "price") else d.get("totals", {}).get(self.key)
+        return d.get(self.key) if self.key in ("mode", "price", "shower_status") else d.get("totals", {}).get(self.key)
 
     @property
     def extra_state_attributes(self):

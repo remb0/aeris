@@ -50,6 +50,18 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
             valid = isinstance(value, str) and (
                 value == "" or re.fullmatch(r"[a-z_]+\.[a-z0-9_]+", value) is not None and value.split(".")[0] in f["domains"]
             )
+        elif kind == "entities":
+            valid = (
+                isinstance(value, list)
+                and len(value) <= 40
+                and all(
+                    isinstance(e, str) and re.fullmatch(r"[a-z_]+\.[a-z0-9_]+", e) is not None and e.split(".")[0] in f["domains"]
+                    for e in value
+                )
+                and len(set(value)) == len(value)
+            )
+        elif kind == "text":
+            valid = isinstance(value, str) and len(value) <= 128 and not any(ord(c) < 32 for c in value)
         elif kind == "time":
             valid = isinstance(value, str) and re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", value) is not None
         elif kind == "datetime":
@@ -218,6 +230,11 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
         if datetime.fromisoformat(result["vacation_start"]) >= datetime.fromisoformat(result["vacation_end"]):
             errors["vacation_end"] = "must_be_later"
     service = result["notification_service"]
+    if result["shower_detection_mode"] == "motion_supported":
+        if result["shower_zone"] not in {z["id"] for z in result["zones"]}:
+            errors["shower_zone"] = "select_existing_zone"
+        if not result["shower_motion_sources"] and not result["shower_area_motion_sources"]:
+            errors["shower_motion_sources"] = "motion_source_required"
     if service and re.fullmatch(r"notify\.mobile_app_[a-z0-9_]+", service) is None:
         errors["notification_service"] = "mobile_app_service_required"
     if errors:
@@ -231,3 +248,9 @@ def import_config(document: dict, domain: str) -> dict:
     result = validate(document["settings"])
     result["mode"] = "shadow"
     return result
+
+
+def overrides(settings):
+    """Store deviations only, so returning to a default really removes an override."""
+    base = defaults()
+    return {key: value for key, value in settings.items() if key in base and value != base[key]}

@@ -762,5 +762,303 @@
       "nl": "De tekststatus wordt als aparte statusstrook getoond, naast de bestaande aan/uit-detectie. Onbekend blijft zichtbaar als onbekend.",
       "en": "Textual status is shown in a separate chart lane beside the existing binary detection. Unknown remains unknown."
     }
+  },
+  {
+    "key": "inspection_sources",
+    "kind": "entities",
+    "default": [],
+    "domains": [
+      "sensor",
+      "binary_sensor",
+      "input_boolean",
+      "select"
+    ],
+    "group": "sources",
+    "label": {
+      "nl": "Aanvullende bronnen en bronvergelijking",
+      "en": "Supporting sources and source comparison"
+    },
+    "help": {
+      "nl": "Bestaande CV-, vocht-, trend- en nachtmetingen tonen zonder hun waarden in het regelgemiddelde op te nemen. De grafiek leest bestaande Recorder-historie.",
+      "en": "Show existing boiler, humidity, trend and night measurements without including them in the control aggregate. Charts read existing Recorder history."
+    }
+  },
+  {
+    "key": "vacation_enabled",
+    "kind": "boolean",
+    "default": false,
+    "group": "general",
+    "label": {
+      "nl": "Langdurig afwezig",
+      "en": "Extended absence"
+    },
+    "help": {
+      "nl": "Interne optie ter vervanging van een losse afwezigheidshelper.",
+      "en": "Internal option replacing a standalone absence helper."
+    }
+  },
+  {
+    "key": "cv_comparison_sources",
+    "kind": "entities",
+    "default": [],
+    "domains": [
+      "sensor"
+    ],
+    "group": "sources",
+    "label": {
+      "nl": "CV-bronnen apart vergelijken",
+      "en": "Compare boiler sources separately"
+    },
+    "help": {
+      "nl": "Deze temperatuurbronnen krijgen een aparte CV-grafiek, zodat kamertemperatuur niet wordt platgedrukt door warm water.",
+      "en": "These temperature sources get a separate boiler chart so hot water does not flatten the room-temperature scale."
+    }
+  },
+  {
+    "key": "vacation_when_away",
+    "kind": "boolean",
+    "default": false,
+    "group": "general",
+    "label": {
+      "nl": "Vakantie als niemand thuis is",
+      "en": "Vacation when nobody is home"
+    },
+    "help": {
+      "nl": "Vanzelf aan na 24 uur zonder iemand thuis. Uit zodra iemand terug is. Onbekende locatie telt niet als afwezigheid. Standaard uit.",
+      "en": "On after 24 hours with nobody home. Off as soon as somebody returns. Unknown location does not count as absence. Off by default."
+    }
+  },
+  {
+    "key": "home_zone",
+    "kind": "entity",
+    "default": "zone.home",
+    "domains": [
+      "zone"
+    ],
+    "group": "sources",
+    "label": {
+      "nl": "Thuiszone voor automatische vakantie",
+      "en": "Home zone for automatic vacation"
+    },
+    "help": {
+      "nl": "Gebruik het aantal personen in de thuiszone, zodat één afwezige persoon niet betekent dat niemand thuis is.",
+      "en": "Use the home zone person count, so one absent person does not imply an empty house."
+    }
+  },
+  {
+    "key": "pause_enabled",
+    "kind": "boolean",
+    "default": false,
+    "group": "general",
+    "label": {
+      "nl": "Voorstellen pauzeren",
+      "en": "Pause proposals"
+    },
+    "help": {
+      "nl": "Bewaarde pauze voor deze integratie. De bestaande ventilatieregeling blijft apart.",
+      "en": "Persisted pause for this integration. The existing ventilation controller stays separate."
+    }
+  },
+  {
+    "key": "shower_detection_mode",
+    "kind": "select",
+    "default": "external",
+    "group": "shower",
+    "label": {
+      "nl": "Douche-inschatting",
+      "en": "Shower inference"
+    },
+    "help": {
+      "nl": "Externe bron of afgeleid met positieve beweging plus warmwater en waterstroom/vochtstijging. Geen OFF-overgang als beweging tellen.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "options": [
+      "external",
+      "motion_supported"
+    ]
+  },
+  {
+    "key": "shower_zone",
+    "kind": "text",
+    "default": "",
+    "group": "shower",
+    "label": {
+      "nl": "Badkamerzone voor douche-inschatting",
+      "en": "Bathroom zone for shower inference"
+    },
+    "help": {
+      "nl": "Zone-ID met het betrouwbare vochtgemiddelde.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    }
+  },
+  {
+    "key": "shower_motion_sources",
+    "kind": "entities",
+    "default": [],
+    "group": "shower",
+    "label": {
+      "nl": "Beweging in de badkamer",
+      "en": "Bathroom occupancy"
+    },
+    "help": {
+      "nl": "Kies echte bewegings- of aanwezigheidsmelders, geen batterij- of storingsmelders.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "domains": [
+      "binary_sensor"
+    ]
+  },
+  {
+    "key": "shower_area_motion_sources",
+    "kind": "entities",
+    "default": [],
+    "group": "shower",
+    "label": {
+      "nl": "Beweging boven als aanvullende aanwijzing",
+      "en": "Upstairs occupancy as supporting evidence"
+    },
+    "help": {
+      "nl": "Bovenbeweging alleen is onvoldoende; ook vochtstijging en warmwater zijn vereist.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "domains": [
+      "binary_sensor"
+    ]
+  },
+  {
+    "key": "shower_hot_water",
+    "kind": "entity",
+    "default": "",
+    "group": "shower",
+    "label": {
+      "nl": "Warmwaterbron voor douche-inschatting",
+      "en": "Hot water source for shower inference"
+    },
+    "help": {
+      "nl": "Gebruik de bestaande temperatuurbron.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "domains": [
+      "sensor"
+    ]
+  },
+  {
+    "key": "shower_motion_minutes",
+    "kind": "number",
+    "default": 5,
+    "group": "shower",
+    "label": {
+      "nl": "Beweging telt maximaal mee",
+      "en": "motion minutes"
+    },
+    "help": {
+      "nl": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "minimum": 1,
+    "maximum": 15,
+    "unit": "min"
+  },
+  {
+    "key": "shower_max_minutes",
+    "kind": "number",
+    "default": 45,
+    "group": "shower",
+    "label": {
+      "nl": "Maximale doucheduur",
+      "en": "max minutes"
+    },
+    "help": {
+      "nl": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "minimum": 5,
+    "maximum": 90,
+    "unit": "min"
+  },
+  {
+    "key": "shower_stop_minutes",
+    "kind": "number",
+    "default": 2,
+    "group": "shower",
+    "label": {
+      "nl": "Stop na ontbreken van water/vochtstijging",
+      "en": "stop minutes"
+    },
+    "help": {
+      "nl": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "minimum": 1,
+    "maximum": 10,
+    "unit": "min"
+  },
+  {
+    "key": "shower_dry_minutes",
+    "kind": "number",
+    "default": 30,
+    "group": "shower",
+    "label": {
+      "nl": "Nadrogen maximaal zichtbaar",
+      "en": "dry minutes"
+    },
+    "help": {
+      "nl": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "minimum": 5,
+    "maximum": 120,
+    "unit": "min"
+  },
+  {
+    "key": "shower_hot_threshold",
+    "kind": "number",
+    "default": 29,
+    "group": "shower",
+    "label": {
+      "nl": "Warmwaterdrempel",
+      "en": "hot threshold"
+    },
+    "help": {
+      "nl": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "minimum": 15,
+    "maximum": 70,
+    "unit": "°C"
+  },
+  {
+    "key": "shower_min_flow",
+    "kind": "number",
+    "default": 2,
+    "group": "shower",
+    "label": {
+      "nl": "Minimaal woningdebiet als aanwijzing",
+      "en": "min flow"
+    },
+    "help": {
+      "nl": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "minimum": 0.2,
+    "maximum": 20,
+    "unit": "L/min"
+  },
+  {
+    "key": "shower_rise_threshold",
+    "kind": "number",
+    "default": 0.3,
+    "group": "shower",
+    "label": {
+      "nl": "Minimale vochtstijging",
+      "en": "rise threshold"
+    },
+    "help": {
+      "nl": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+      "en": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+    },
+    "minimum": 0.05,
+    "maximum": 5,
+    "unit": "%/min"
   }
 ]

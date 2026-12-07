@@ -21,6 +21,7 @@ from homeassistant.util import dt as dt_util
 from .conflicts import ownership_report
 from .const import DOMAIN, VERSION
 from .control import Control
+from .core.absence import Absence
 from .core.drying_model import Episodes
 from .core.environment_model import fit_environment, predict_environment
 from .core.forecast_validation import capture, evaluate
@@ -31,7 +32,8 @@ from .core.planning import anticipate, next_change, scheduled
 from .core.quality import Quality
 from .core.reference import daily_rows, reference_report, stage_models, ventilation_reference
 from .core.safety import Gate
-from .core.settings import validate
+from .core.settings import overrides, validate
+from .core.shower import Shower
 from .core.tariffs import Tariff, allocate, cost
 from .core.ventilation import Drying, heat_loss, psychrometrics, shared_demand
 from .core.zephyr_prices import from_plan
@@ -52,6 +54,10 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
         self.init_control()
         self.init_observability()
         self.quality = Quality()
+        self.absence = Absence()
+        self.shower_detector = Shower()
+        self.shower_view = {}
+        self.absence_status = {}
         self.episodes = Episodes()
         self.forecast_records = []
         self.dispatch_lock = asyncio.Lock()
@@ -107,6 +113,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             self.action_audit = saved.get("action_audit", [])[-500:]
             self.water_records = saved.get("water_records", [])[-20000:]
             self.practice = saved.get("practice", {})
+            self.absence = Absence(saved.get("absence"))
+            self.shower_detector = Shower(saved.get("shower_detector"))
             now = dt_util.utcnow().timestamp()
             self.overrides = {
                 k: v
@@ -137,10 +145,23 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             "action_audit": self.action_audit,
             "water_records": self.water_records,
             "practice": self.practice,
+            "absence": self.absence.dump(),
+            "shower_detector": self.shower_detector.data,
         }
 
     async def save(self):
         await self.store.async_save(self.snapshot())
+
+    async def flush_on_stop(self, event=None):
+        self.disarm()
+        task = getattr(self, "journal_task", None)
+        if task and not task.done():
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
+        await self.save()
 
     def state(self, key):
         entity = self.settings.get(key, "")
@@ -224,10 +245,18 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
         return None
 
     def vacation(self, now):
+        zone = self.hass.states.get(self.settings["home_zone"])
+        changed = zone.last_changed.timestamp() if zone else None
+        self.absence_status = self.absence.update(
+            now.timestamp(), zone.state if zone else None, self.settings["vacation_when_away"], changed
+        )
         start = self.settings["vacation_start"]
         end = self.settings["vacation_end"]
-        return self.boolean(self.settings["vacation"]) is True or bool(
-            start and end and datetime.fromisoformat(start) <= now < datetime.fromisoformat(end)
+        return (
+            self.absence_status["active"]
+            or self.settings.get("vacation_enabled", False)
+            or self.boolean(self.settings["vacation"]) is True
+            or bool(start and end and datetime.fromisoformat(start) <= now < datetime.fromisoformat(end))
         )
 
     def actual(self, zone):
@@ -377,7 +406,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
         outside_abs = psychrometrics(outside, outside_rh)["absolute_humidity"]
         shower = self.boolean(self.settings["shower"])
         pause = self.boolean(self.settings["manual_pause"])
-        paused = bool(self.settings["manual_pause"]) and pause is not False
+        paused = self.settings.get("pause_enabled", False) or (bool(self.settings["manual_pause"]) and pause is not False)
         self.read_zephyr_prices(now)
         self.confirm_actions(now)
         weather_state = self.hass.states.get(self.settings["weather"]) if self.settings["weather"] else None
@@ -424,9 +453,38 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
         status_state = self.state("shower_status")
         shower_status = None
         if status_state and status_state.state not in ("unknown", "unavailable"):
-            status_at = getattr(status_state, "last_reported", None) or status_state.last_updated
-            if 0 <= (now - status_at).total_seconds() <= self.settings["stale_seconds"]:
-                shower_status = str(status_state.state)[:80]
+            shower_status = str(status_state.state)[:80]
+        if self.settings["shower_detection_mode"] == "motion_supported":
+            shower_zone = next((z for z in self.settings["zones"] if z["id"] == self.settings["shower_zone"]), None)
+            rh = self.zone_sample(shower_zone, now, "humidity")["value"] if shower_zone else None
+            previous = [
+                o
+                for o in self.observations
+                if o.get("zone") == self.settings["shower_zone"]
+                and o.get("humidity") is not None
+                and 60 <= now.timestamp() - o["at"] <= 300
+            ]
+            rise = (rh - previous[0]["humidity"]) / ((now.timestamp() - previous[0]["at"]) / 60) if rh is not None and previous else None
+
+            def motion(keys):
+                states = [self.hass.states.get(e) for e in keys]
+                good = [st for st in states if st and st.state in ("on", "off")]
+                return any(st.state == "on" for st in good) if good else None
+
+            self.shower_view = self.shower_detector.update(
+                now.timestamp(),
+                motion=motion(self.settings["shower_motion_sources"]),
+                area_motion=motion(self.settings["shower_area_motion_sources"]),
+                flow=water_flow,
+                hot=self.read(self.settings["shower_hot_water"], now, "temperature"),
+                humidity=rh,
+                rise=rise,
+                settings=self.settings,
+            )
+            shower = self.shower_view["active"]
+            shower_status = self.shower_view["status"]
+        else:
+            self.shower_view = {"active": shower, "status": shower_status, "evidence": "external_legacy", "reason": "external_source"}
         zones = []
         for z in self.settings["zones"]:
             samples = {role: self.zone_sample(z, now, role) for role in ("temperature", "humidity", "co2", "voc")}
@@ -560,6 +618,13 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                     else decision.get("desired"),
                     "water_flow": water_flow,
                     "shower_status": shower_status,
+                    "shower_evidence": self.shower_view["evidence"],
+                    "shower_motion_recent": self.shower_view.get("motion_recent"),
+                    "shower_last_motion": self.shower_view.get("last_motion"),
+                    "shower_hot_water": self.shower_view.get("hot_water"),
+                    "shower_water_flowing": self.shower_view.get("water_flowing"),
+                    "shower_humidity_rising": self.shower_view.get("humidity_rising"),
+                    "shower_reason": self.shower_view.get("reason"),
                     "reason": decision["reason"],
                 }
             )
@@ -702,6 +767,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             "reference_method": "not_yet_calibrated",
         }
         data = {
+            "inspection_sources": self.settings.get("inspection_sources", []),
+            "cv_comparison_sources": self.settings.get("cv_comparison_sources", []),
             "domain": DOMAIN,
             "timestamp": now.timestamp(),
             "timezone": str(dt_util.get_default_time_zone()),
@@ -719,7 +786,10 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             "outside": outside,
             "presence": presence,
             "vacation": vacation,
+            "absence_status": self.absence_status,
             "shower": shower,
+            "shower_detection": self.shower_view,
+            "shower_status": shower_status,
             "price": price,
             "tariffs": [{"start": t.start.isoformat(), "end": t.end.isoformat(), "price": t.unit_price} for t in tariffs],
             "zones": zones,
@@ -780,8 +850,9 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
         self.calendar_cache.clear()
         self.disarm()
         self.mode = "shadow"
-        self.hass.config_entries.async_update_entry(self.entry, options=settings)
+        self.hass.config_entries.async_update_entry(self.entry, options=overrides(settings))
         self.note("settings_updated_shadow")
+        await self.save()
         await self.async_request_refresh()
 
     async def request(self, zone_id, value, *, approved=False, snapshot=None):
