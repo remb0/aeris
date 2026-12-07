@@ -57,3 +57,32 @@ def test_water_ending_stops_even_when_someone_remains_in_the_bathroom():
     for now in range(1120, 1361, 60):
         result = tick(detector, now, motion=True, flow=0, rise=-0.2)
     assert result["active"] is False
+
+
+def test_event_history_retains_real_fan_measurements_and_rejects_observation_gaps():
+    detector = Shower()
+    tick(detector, 1000, motion=True, fan=25)
+    for now in range(1060, 1301, 60):
+        tick(detector, now, motion=True, fan=75)
+    for now in range(1360, 1601, 60):
+        tick(detector, now, motion=True, flow=0, rise=-0.2, fan=75)
+    event = detector.data["events"][-1]
+    assert event["qualified"] and event["fan_min"] == 75 and event["fan_max"] == 75
+    restored = Shower(detector.data)
+    assert restored.data["events"] == detector.data["events"]
+    tick(restored, 2000, motion=True, fan=25)
+    tick(restored, 2060, motion=True, fan=25)
+    tick(restored, 5000, motion=False, fan=None)
+    assert restored.data["events"][-1]["reason"] == "observation_gap"
+    assert not restored.data["events"][-1]["qualified"]
+
+
+def test_a_missing_fan_measurement_does_not_become_a_zero_or_qualified_training_event():
+    detector = Shower()
+    tick(detector, 1000, motion=True)
+    for now in range(1060, 1301, 60):
+        tick(detector, now, motion=True)
+    for now in range(1360, 1601, 60):
+        tick(detector, now, motion=True, flow=0, rise=-0.2)
+    event = detector.data["events"][-1]
+    assert not event["qualified"] and event["fan_min"] is None

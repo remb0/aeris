@@ -230,7 +230,9 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
         if datetime.fromisoformat(result["vacation_start"]) >= datetime.fromisoformat(result["vacation_end"]):
             errors["vacation_end"] = "must_be_later"
     service = result["notification_service"]
-    if result["shower_detection_mode"] == "motion_supported":
+    if result["ventilation_focus"] == "shower_first" and result["shower_detection_mode"] != "motion_supported":
+        errors["shower_detection_mode"] = "motion_supported_detection_required"
+    if result["shower_detection_mode"] == "motion_supported" or result["ventilation_focus"] == "shower_first":
         if result["shower_zone"] not in {z["id"] for z in result["zones"]}:
             errors["shower_zone"] = "select_existing_zone"
         if not result["shower_motion_sources"] and not result["shower_area_motion_sources"]:

@@ -210,7 +210,9 @@
     "shower_no_recent_motion": "Geen recente positieve beweging",
     "shower_wet_evidence_ended": "Water/vochtstijging gestopt",
     "awaiting_motion": "Geen recente beweging",
-    "awaiting_wet_evidence": "Geen voldoende natte aanwijzingen"
+    "awaiting_wet_evidence": "Geen voldoende natte aanwijzingen",
+    "shower_first": "Eerst douche en vocht",
+    "all_factors": "Alle factoren"
   },
   "floor": "Verdieping",
   "begane_grond": "Begane grond",

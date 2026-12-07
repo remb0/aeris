@@ -210,7 +210,9 @@
     "shower_no_recent_motion": "No recent positive occupancy",
     "shower_wet_evidence_ended": "Water/humidity rise ended",
     "awaiting_motion": "No recent motion",
-    "awaiting_wet_evidence": "Insufficient wet evidence"
+    "awaiting_wet_evidence": "Insufficient wet evidence",
+    "shower_first": "Shower and humidity first",
+    "all_factors": "All factors"
   },
   "floor": "Floor",
   "begane_grond": "Ground floor",

@@ -66,7 +66,8 @@
           "shower_dry_minutes": "dry minutes",
           "shower_hot_threshold": "hot threshold",
           "shower_min_flow": "min flow",
-          "shower_rise_threshold": "rise threshold"
+          "shower_rise_threshold": "rise threshold",
+          "ventilation_focus": "Control phase"
         },
         "data_description": {
           "mode": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it.",
@@ -130,7 +131,8 @@
           "shower_dry_minutes": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
           "shower_hot_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
           "shower_min_flow": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
-          "shower_rise_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+          "shower_rise_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
+          "ventilation_focus": "Shower and humidity first: only the shower room determines ventilation advice. CO₂, cooking, prices and other rooms remain observed but do not drive this advice yet. All factors adds them later. Physical authority remains separate."
         }
       }
     },
@@ -208,7 +210,8 @@
           "shower_dry_minutes": "dry minutes",
           "shower_hot_threshold": "hot threshold",
           "shower_min_flow": "min flow",
-          "shower_rise_threshold": "rise threshold"
+          "shower_rise_threshold": "rise threshold",
+          "ventilation_focus": "Control phase"
         },
         "data_description": {
           "mode": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it.",
@@ -272,7 +275,8 @@
           "shower_dry_minutes": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
           "shower_hot_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
           "shower_min_flow": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
-          "shower_rise_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself."
+          "shower_rise_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
+          "ventilation_focus": "Shower and humidity first: only the shower room determines ventilation advice. CO₂, cooking, prices and other rooms remain observed but do not drive this advice yet. All factors adds them later. Physical authority remains separate."
         }
       }
     },

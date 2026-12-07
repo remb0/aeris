@@ -890,3 +890,18 @@ FIELDS.extend(
         },
     ]
 )
+
+FIELDS.append(
+    {
+        "key": "ventilation_focus",
+        "kind": "select",
+        "default": "all_factors",
+        "options": ["shower_first", "all_factors"],
+        "group": "general",
+        "label": {"nl": "Regelfase", "en": "Control phase"},
+        "help": {
+            "nl": "Eerst douche en vocht: alleen de doucheruimte bepaalt het ventilatieadvies. CO₂, koken, tarieven en andere ruimtes worden wel gemeten maar sturen dit advies nog niet. Alle factoren voegt deze later weer toe. Automatische bevoegdheid blijft apart.",
+            "en": "Shower and humidity first: only the shower room determines ventilation advice. CO₂, cooking, prices and other rooms remain observed but do not drive this advice yet. All factors adds them later. Physical authority remains separate.",
+        },
+    }
+)

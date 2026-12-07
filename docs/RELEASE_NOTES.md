@@ -1,9 +1,11 @@
-# v0.3.0-beta.3
+# v0.4.0-beta.1
 
-The header now follows the ZEPHYR product layout: vector product mark and name, primary pill tabs, authority status and version details. Settings have category navigation, a dedicated vacation category, descriptions beside each input, units and explicit default reset. Edits remain in one draft when switching categories. Search spans all categories; Save applies the draft. Version details still link to Marketplace and report the installed/latest version when available.
+Plan and Ventilation are merged into one shower-focused Plan. A shared time axis shows relative humidity, evidence-supported shower spans and the observed ventilation stage as a step line. Stage changes and humidity forecasts are distinct; missing operation remains unknown. Water totals and comparison sources remain available under additional measurements without a primary water-flow graph. Manual ventilation, authority, overrides, proposals and action audit remain in the merged page.
 
-This release changes presentation only. Existing settings, models, journals, source selections and authority rules are retained. Automatic control remains Shadow after installation/restart. The prior installation-specific gas/Nest cleanup still requires the separate backup choice.
+An optional Shower and humidity first control phase limits advice to the selected shower room. CO₂, VOC, cooking, schedules and other room demands stay observed but do not change that phase’s advice. The default All factors retains prior behavior for existing installations; changing phase does not arm physical control. Ownership, freshness, manual priority and final dispatch guards still apply.
 
-Validated with TypeScript, lint, frontend unit tests and desktop/tablet/mobile browser scenarios in both colour schemes, using fictitious data. No household actuators are used by tests. Rollback: reinstall v0.3.0-beta.1 and restart; settings are compatible.
+New motion-supported shower events retain humidity peaks and observed fan ranges. Interrupted or capped events and events without sufficient fan/humidity samples are excluded from qualified examples. Earlier unassessed shower history remains preserved. Qualified records establish observation coverage, not independently proven shower ground truth.
 
-The settings category menu scrolls within shorter desktop viewports so every category remains reachable.
+A return-to-base stage forecast appears only when the qualified drying model’s upper humidity bound crosses the low threshold, with confirmation and minimum boost time, at unchanged observed fan operation. It is conditional, not a command. Clock-based prediction of the next shower and autonomous pre-activation are not implemented in this phase; event collection supports their later validation. Other optimization factors remain a later commissioning phase.
+
+Settings, observation history and physical authority rules are retained. Restart loads the update and leaves AERIS in Shadow, unarmed. For rollback, export configuration, reset the new control-phase field while v0.4 is loaded, then reinstall v0.3.0-beta.3 and restart. Additional optional event fields are ignored by the older code; preserve an event export before downgrading.

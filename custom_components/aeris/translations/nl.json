@@ -66,7 +66,8 @@
           "shower_dry_minutes": "Nadrogen maximaal zichtbaar",
           "shower_hot_threshold": "Warmwaterdrempel",
           "shower_min_flow": "Minimaal woningdebiet als aanwijzing",
-          "shower_rise_threshold": "Minimale vochtstijging"
+          "shower_rise_threshold": "Minimale vochtstijging",
+          "ventilation_focus": "Regelfase"
         },
         "data_description": {
           "mode": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
@@ -130,7 +131,8 @@
           "shower_dry_minutes": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
           "shower_hot_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
           "shower_min_flow": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
-          "shower_rise_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten."
+          "shower_rise_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+          "ventilation_focus": "Eerst douche en vocht: alleen de doucheruimte bepaalt het ventilatieadvies. CO₂, koken, tarieven en andere ruimtes worden wel gemeten maar sturen dit advies nog niet. Alle factoren voegt deze later weer toe. Automatische bevoegdheid blijft apart."
         }
       }
     },
@@ -208,7 +210,8 @@
           "shower_dry_minutes": "Nadrogen maximaal zichtbaar",
           "shower_hot_threshold": "Warmwaterdrempel",
           "shower_min_flow": "Minimaal woningdebiet als aanwijzing",
-          "shower_rise_threshold": "Minimale vochtstijging"
+          "shower_rise_threshold": "Minimale vochtstijging",
+          "ventilation_focus": "Regelfase"
         },
         "data_description": {
           "mode": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
@@ -272,7 +275,8 @@
           "shower_dry_minutes": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
           "shower_hot_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
           "shower_min_flow": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
-          "shower_rise_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten."
+          "shower_rise_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
+          "ventilation_focus": "Eerst douche en vocht: alleen de doucheruimte bepaalt het ventilatieadvies. CO₂, koken, tarieven en andere ruimtes worden wel gemeten maar sturen dit advies nog niet. Alle factoren voegt deze later weer toe. Automatische bevoegdheid blijft apart."
         }
       }
     },

@@ -34,6 +34,7 @@ from .core.reference import daily_rows, reference_report, stage_models, ventilat
 from .core.safety import Gate
 from .core.settings import overrides, validate
 from .core.shower import Shower
+from .core.shower_plan import drying_stages, learning_report
 from .core.tariffs import Tariff, allocate, cost
 from .core.ventilation import Drying, heat_loss, psychrometrics, shared_demand
 from .core.zephyr_prices import from_plan
@@ -91,6 +92,13 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             "night_temperature",
             "away_temperature",
             "summer_mode",
+            "ventilation_focus",
+            "shower_zone",
+            "shower_detection_mode",
+            "shower_motion_sources",
+            "shower_area_motion_sources",
+            "shower_hot_water",
+            "water_flow",
         )
         return hashlib.sha256(json.dumps({k: settings.get(k) for k in keys}, sort_keys=True).encode()).hexdigest()[:16]
 
@@ -480,6 +488,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                 humidity=rh,
                 rise=rise,
                 settings=self.settings,
+                fan=self.actual(shower_zone) if shower_zone else None,
             )
             shower = self.shower_view["active"]
             shower_status = self.shower_view["status"]
@@ -487,6 +496,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             self.shower_view = {"active": shower, "status": shower_status, "evidence": "external_legacy", "reason": "external_source"}
         zones = []
         for z in self.settings["zones"]:
+            focused = self.settings["ventilation_focus"] == "shower_first"
+            local_shower = shower if not self.settings["shower_zone"] or z["id"] == self.settings["shower_zone"] else False
             samples = {role: self.zone_sample(z, now, role) for role in ("temperature", "humidity", "co2", "voc")}
             temperature, humidity, co2, voc = [samples[role]["value"] for role in ("temperature", "humidity", "co2", "voc")]
             actual = self.actual(z)
@@ -551,10 +562,10 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                     if samples["humidity"]["peak"] is not None and samples["humidity"]["peak"] >= self.settings["humidity_high"]
                     else humidity,
                     gradient=gradient,
-                    shower=shower,
-                    co2=samples["co2"]["peak"],
-                    voc=samples["voc"]["peak"],
-                    cooking=self.boolean(self.settings["cooking"]),
+                    shower=local_shower,
+                    co2=None if focused else samples["co2"]["peak"],
+                    voc=None if focused else samples["voc"]["peak"],
+                    cooking=False if focused else self.boolean(self.settings["cooking"]),
                     manual=paused or bool(override and now.timestamp() < override["until"]),
                     actual=actual,
                     outside_absolute=outside_abs,
@@ -564,7 +575,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                     decision["desired"] = max(self.settings["base_percentage"], override["value"])
                 decision.update(zone=z["id"], actual=actual, kind="calculated")
                 scheduled_target = scheduled(z, local)
-                if scheduled_target is not None and decision["reason"] in ("base_ventilation", "dry"):
+                if not focused and scheduled_target is not None and decision["reason"] in ("base_ventilation", "dry"):
                     decision.update(desired=max(self.settings["base_percentage"], scheduled_target), reason="weekly_schedule")
                 drying_model = self.episodes.update(
                     z["id"],
@@ -573,7 +584,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                         "humidity": humidity,
                         "temperature": temperature,
                         "actual": actual,
-                        "shower": shower,
+                        "shower": local_shower,
+                        "shower_evidence": self.shower_view["evidence"],
                         "gradient": gradient,
                         "outside_absolute": outside_abs,
                         "learning_context": self.learning_context,
@@ -601,8 +613,10 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                     "voc": voc,
                     "heating": heating,
                     "actual": actual,
+                    "actual_stage": st.state if st and actual is not None else None,
+                    "actuator": z.get("actuator"),
                     "desired": decision["desired"],
-                    "shower": shower,
+                    "shower": local_shower,
                     "presence": local_presence,
                     "home_presence": presence,
                     "learning_context": self.learning_context,
@@ -663,12 +677,24 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                     "rates": rates,
                     "shower_source": "configured_sensor" if self.settings["shower"] else "not_configured",
                     "forecast": prediction,
+                    "ventilation_forecast": drying_stages(
+                        now.timestamp(), prediction, actual, decision.get("desired"), decision, self.settings, local_shower
+                    )
+                    if focused and z["id"] == self.settings["shower_zone"]
+                    else [],
                     "heat_loss_w_estimated": heat_loss(self.settings["airflow"], temperature, outside, self.settings["heat_recovery"])
                     if DOMAIN == "aeris" and temperature is not None and outside is not None
                     else None,
                 }
             )
-        shared_demand(zones)
+        if self.settings["ventilation_focus"] == "shower_first":
+            selected = [z for z in zones if z["id"] == self.settings["shower_zone"]]
+            shared_demand(selected)
+            for zone in zones:
+                if zone["id"] != self.settings["shower_zone"]:
+                    zone["decision"]["blocked"] = "observation_only"
+        else:
+            shared_demand(zones)
         for observation in list(self.observations)[-len(zones) :] if zones else []:
             matched = next((z for z in zones if z["id"] == observation["zone"]), None)
             if matched:
@@ -789,6 +815,9 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             "absence_status": self.absence_status,
             "shower": shower,
             "shower_detection": self.shower_view,
+            "shower_zone": self.settings["shower_zone"],
+            "ventilation_focus": self.settings["ventilation_focus"],
+            "shower_learning": learning_report(self.shower_detector.data.get("events", []), self.shower_detector.data.get("event")),
             "shower_status": shower_status,
             "price": price,
             "tariffs": [{"start": t.start.isoformat(), "end": t.end.isoformat(), "price": t.unit_price} for t in tariffs],
@@ -843,6 +872,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                 episode.update(ended=episode["last_at"], complete=False, reason="settings_changed")
                 self.episodes.completed.append(episode)
             self.episodes.active.clear()
+            self.shower_detector.finish_event(dt_util.utcnow().timestamp(), "settings_changed")
+            self.shower_detector = Shower({"events": self.shower_detector.data.get("events", [])})
         if settings.get("water_meter") != self.settings.get("water_meter"):
             self.previous_water = None
         self.learning_context = context

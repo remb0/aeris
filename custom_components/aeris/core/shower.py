@@ -11,9 +11,22 @@ class Shower:
     def __init__(self, data=None):
         self.data = dict(data) if isinstance(data, dict) else {}
 
-    def update(self, now, *, motion, area_motion, flow, hot, humidity, rise, settings):
+    def finish_event(self, now, reason):
+        event = self.data.get("event")
+        if event:
+            event.update(ended=now, reason=reason)
+            event["qualified"] = (
+                reason not in ("observation_gap", "shower_maximum_reached", "settings_changed")
+                and event.get("samples", 0) >= 3
+                and event.get("fan_samples", 0) >= 3
+            )
+            self.data["events"] = (self.data.get("events", []) + [event])[-100:]
+            self.data["event"] = None
+
+    def update(self, now, *, motion, area_motion, flow, hot, humidity, rise, settings, fan=None):
         d = self.data
         if d.get("checked") is not None and (now < d["checked"] or now - d["checked"] > 600):
+            self.finish_event(d["checked"], "observation_gap")
             d["started"] = None
             d["candidate"] = None
             d["last_motion"] = None
@@ -48,6 +61,17 @@ class Shower:
             d["candidate"] = (d.get("candidate") or now) if wet and not d.get("latched") else None
             if d.get("candidate") is not None and now - d["candidate"] >= 30:
                 d["started"] = now
+                d["event"] = {
+                    "started": now,
+                    "ended": None,
+                    "samples": 0,
+                    "fan_samples": 0,
+                    "peak_humidity": humidity,
+                    "fan_min": None,
+                    "fan_max": None,
+                    "evidence": "motion_supported_inference",
+                    "qualified": False,
+                }
                 d["candidate"] = None
                 d["baseline"] = humidity
                 d["quiet_since"] = None
@@ -61,12 +85,23 @@ class Shower:
             no_water = d.get("quiet_since") is not None and now - d["quiet_since"] >= settings["shower_stop_minutes"] * 60
             if maximum or no_motion or no_water:
                 reason = "shower_maximum_reached" if maximum else "shower_no_recent_motion" if no_motion else "shower_wet_evidence_ended"
+                self.finish_event(now, reason)
                 d.update(ended=now, started=None, candidate=None, last_reason=reason)
                 if maximum:
                     d["latched"] = True
             else:
                 reason = "motion_supported_shower"
         active = d.get("started") is not None
+        if active and (event := d.get("event")):
+            rh = finite(humidity, 0, 100)
+            if rh is not None:
+                event["samples"] += 1
+                event["peak_humidity"] = max(event.get("peak_humidity") or rh, rh)
+            stage = finite(fan, 0, 100)
+            if stage is not None:
+                event["fan_samples"] += 1
+                event["fan_min"] = min(event["fan_min"] if event["fan_min"] is not None else stage, stage)
+                event["fan_max"] = max(event["fan_max"] if event["fan_max"] is not None else stage, stage)
         baseline = finite(d.get("baseline"))
         drying = (
             not active

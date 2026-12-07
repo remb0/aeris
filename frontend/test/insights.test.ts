@@ -26,7 +26,7 @@ describe('new insight and setup flows',()=>{
   chart.forecast=[{at:new Date(900000).toISOString(),humidity:58,low:56,high:60,target:55,reason:'observed_drying',kind:'predicted'},{at:new Date(1200000).toISOString(),humidity:57,low:55,high:59,target:55,reason:'observed_drying',kind:'predicted'}];
   const root=document.createElement('div');render(chart.render(),root);
   expect(root.querySelectorAll('.predicted').length).toBeGreaterThan(0);expect(root.textContent).toContain('Douchen');
-  expect(root.querySelector('svg')?.getAttribute('viewBox')).toContain('285');
+  expect(root.querySelector('svg')?.getAttribute('viewBox')).toContain('380');
   chart.metric='water_flow';chart.forecast=[];render(chart.render(),root);
   expect(root.querySelectorAll('.measured').length).toBeGreaterThan(0);expect(root.querySelectorAll('.target')).toHaveLength(0);
  });
