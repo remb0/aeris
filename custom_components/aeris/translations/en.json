@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "AERIS · Setup",
-        "description": "Starts in Shadow Mode. Configure zones in the sidebar panel after setup. Physical control is locked in this beta.",
+        "description": "Starts in Shadow Mode. Configure zones in the sidebar panel. Physical authority must be granted explicitly each session.",
         "data": {
           "mode": "Operating mode",
           "stale_seconds": "Maximum sample age",
@@ -38,7 +38,10 @@
           "boost_max_minutes": "Maximum timed boost",
           "dry_confirm_minutes": "Dry confirmation",
           "airflow": "Nominal airflow",
-          "heat_recovery": "Heat recovery efficiency"
+          "heat_recovery": "Heat recovery efficiency",
+          "electricity_price_source": "Electricity tariff source",
+          "notification_service": "Phone for actionable notifications",
+          "proposal_seconds": "Proposal lifetime"
         },
         "data_description": {
           "mode": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it.",
@@ -74,7 +77,10 @@
           "boost_max_minutes": "Sets the threshold or model parameter. Suggested initial value: 60 min. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
           "dry_confirm_minutes": "Sets the threshold or model parameter. Suggested initial value: 5 min. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
           "airflow": "Sets the threshold or model parameter. Suggested initial value: 150 m³/h. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
-          "heat_recovery": "Sets the threshold or model parameter. Suggested initial value: 0 fraction. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³."
+          "heat_recovery": "Sets the threshold or model parameter. Suggested initial value: 0 fraction. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
+          "electricity_price_source": "ZEPHYR supplies all-in quarter-hour prices without adding taxes again. Gas is separate. Missing ZEPHYR prices remain unknown.",
+          "notification_service": "Optional notify.mobile_app service. Proposals are always available in the panel. Shadow test choices never control devices.",
+          "proposal_seconds": "Proposals expire after this duration. Sources, conflicts and target are checked again before execution."
         }
       }
     },
@@ -89,7 +95,7 @@
     "step": {
       "init": {
         "title": "AERIS · Setup",
-        "description": "Starts in Shadow Mode. Configure zones in the sidebar panel after setup. Physical control is locked in this beta.",
+        "description": "Starts in Shadow Mode. Configure zones in the sidebar panel. Physical authority must be granted explicitly each session.",
         "data": {
           "mode": "Operating mode",
           "stale_seconds": "Maximum sample age",
@@ -124,7 +130,10 @@
           "boost_max_minutes": "Maximum timed boost",
           "dry_confirm_minutes": "Dry confirmation",
           "airflow": "Nominal airflow",
-          "heat_recovery": "Heat recovery efficiency"
+          "heat_recovery": "Heat recovery efficiency",
+          "electricity_price_source": "Electricity tariff source",
+          "notification_service": "Phone for actionable notifications",
+          "proposal_seconds": "Proposal lifetime"
         },
         "data_description": {
           "mode": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it.",
@@ -160,7 +169,10 @@
           "boost_max_minutes": "Sets the threshold or model parameter. Suggested initial value: 60 min. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
           "dry_confirm_minutes": "Sets the threshold or model parameter. Suggested initial value: 5 min. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
           "airflow": "Sets the threshold or model parameter. Suggested initial value: 150 m³/h. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
-          "heat_recovery": "Sets the threshold or model parameter. Suggested initial value: 0 fraction. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³."
+          "heat_recovery": "Sets the threshold or model parameter. Suggested initial value: 0 fraction. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
+          "electricity_price_source": "ZEPHYR supplies all-in quarter-hour prices without adding taxes again. Gas is separate. Missing ZEPHYR prices remain unknown.",
+          "notification_service": "Optional notify.mobile_app service. Proposals are always available in the panel. Shadow test choices never control devices.",
+          "proposal_seconds": "Proposals expire after this duration. Sources, conflicts and target are checked again before execution."
         }
       }
     },

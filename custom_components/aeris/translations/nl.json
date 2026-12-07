@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "AERIS · Installatie",
-        "description": "Start in Shadow Mode. Configureer na installatie de zones in het zijbalkpaneel. Fysieke aansturing is in deze bèta geblokkeerd.",
+        "description": "Start in Shadow Mode. Stel zones in via het zijpaneel. Fysieke bevoegdheid moet per sessie expliciet worden verleend.",
         "data": {
           "mode": "Bedrijfsmodus",
           "stale_seconds": "Maximale meetleeftijd",
@@ -38,7 +38,10 @@
           "boost_max_minutes": "Maximale timerboost",
           "dry_confirm_minutes": "Droogbevestiging",
           "airflow": "Nominaal luchtdebiet",
-          "heat_recovery": "WTW-rendement"
+          "heat_recovery": "WTW-rendement",
+          "electricity_price_source": "Bron elektriciteitstarieven",
+          "notification_service": "Telefoon voor keuzenotificaties",
+          "proposal_seconds": "Geldigheid keuzevoorstel"
         },
         "data_description": {
           "mode": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
@@ -74,7 +77,10 @@
           "boost_max_minutes": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 60 min. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
           "dry_confirm_minutes": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 5 min. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
           "airflow": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 150 m³/h. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
-          "heat_recovery": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 0 fraction. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³."
+          "heat_recovery": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 0 fraction. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
+          "electricity_price_source": "ZEPHYR: neemt all-in kwartierprijzen over, zonder opnieuw belasting toe te voegen. Gas blijft apart. Bij ontbrekende ZEPHYR-prijzen blijft de prijs onbekend.",
+          "notification_service": "Optionele notify.mobile_app-dienst. Voorstellen zijn altijd ook in het paneel beschikbaar. Shadow-testkeuzes sturen nooit apparaten aan.",
+          "proposal_seconds": "Na deze tijd vervalt een voorstel. Voor uitvoering worden bronnen, conflicten en doel opnieuw gecontroleerd."
         }
       }
     },
@@ -89,7 +95,7 @@
     "step": {
       "init": {
         "title": "AERIS · Installatie",
-        "description": "Start in Shadow Mode. Configureer na installatie de zones in het zijbalkpaneel. Fysieke aansturing is in deze bèta geblokkeerd.",
+        "description": "Start in Shadow Mode. Stel zones in via het zijpaneel. Fysieke bevoegdheid moet per sessie expliciet worden verleend.",
         "data": {
           "mode": "Bedrijfsmodus",
           "stale_seconds": "Maximale meetleeftijd",
@@ -124,7 +130,10 @@
           "boost_max_minutes": "Maximale timerboost",
           "dry_confirm_minutes": "Droogbevestiging",
           "airflow": "Nominaal luchtdebiet",
-          "heat_recovery": "WTW-rendement"
+          "heat_recovery": "WTW-rendement",
+          "electricity_price_source": "Bron elektriciteitstarieven",
+          "notification_service": "Telefoon voor keuzenotificaties",
+          "proposal_seconds": "Geldigheid keuzevoorstel"
         },
         "data_description": {
           "mode": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
@@ -160,7 +169,10 @@
           "boost_max_minutes": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 60 min. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
           "dry_confirm_minutes": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 5 min. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
           "airflow": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 150 m³/h. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
-          "heat_recovery": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 0 fraction. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³."
+          "heat_recovery": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 0 fraction. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
+          "electricity_price_source": "ZEPHYR: neemt all-in kwartierprijzen over, zonder opnieuw belasting toe te voegen. Gas blijft apart. Bij ontbrekende ZEPHYR-prijzen blijft de prijs onbekend.",
+          "notification_service": "Optionele notify.mobile_app-dienst. Voorstellen zijn altijd ook in het paneel beschikbaar. Shadow-testkeuzes sturen nooit apparaten aan.",
+          "proposal_seconds": "Na deze tijd vervalt een voorstel. Voor uitvoering worden bronnen, conflicten en doel opnieuw gecontroleerd."
         }
       }
     },

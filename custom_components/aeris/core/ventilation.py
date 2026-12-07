@@ -119,13 +119,15 @@ def shared_demand(zones: list[dict]) -> None:
     This is only proposal arbitration. Existing manual overrides remain blocked;
     the final physical safety gate is still mandatory.
     """
-    usable = [z for z in zones if finite(z.get("decision", {}).get("desired"), 0, 100) is not None]
-    if not usable:
-        return
-    demanding = max(usable, key=lambda z: z["decision"]["desired"])
+    usable = [z for z in zones if z.get("control_enabled", True) and finite(z.get("decision", {}).get("desired"), 0, 100) is not None]
     for zone in usable:
+        selected = zone.get("control_zones", [])
+        sources = [z for z in usable if not selected or z["id"] in selected]
+        if not sources or not zone.get("actuator"):
+            continue
+        demanding = max(sources, key=lambda z: z["decision"]["desired"])
         decision = zone["decision"]
-        if zone.get("actuator") and decision.get("blocked") != "manual_override" and decision["desired"] < demanding["decision"]["desired"]:
+        if decision.get("blocked") != "manual_override":
             decision["desired"] = demanding["decision"]["desired"]
             decision["reason"] = demanding["decision"]["reason"]
             decision["source_zone"] = demanding["id"]
