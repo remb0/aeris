@@ -169,6 +169,8 @@ async def test_supplier_tariff_interval_and_unbounded_price(hass):
     assert len(tariff) == 1
     assert tariff[0].start == begin and tariff[0].end == end
     assert tariff[0].unit_price == 0.4
+    hass.states.async_set("sensor.example_price", "0.9", {"unit_of_measurement": unit, "forecast": forecast})
+    assert c.tariff(dt_util.utcnow())[0].unit_price == 0.4
     hass.states.async_set("sensor.example_price", "0.4", {"unit_of_measurement": unit})
     assert c.tariff(now) == []
     await hass.config_entries.async_unload(entry.entry_id)

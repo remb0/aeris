@@ -291,3 +291,19 @@ def test_schedules_override_vacation_window_and_frost():
     assert target(z, s, NOW, override={"value": 22, "until": NOW.timestamp() - 1}, **kw).desired == 20
     assert target(z, s, NOW, **{**kw, "temperature": None}).desired is None
     assert in_window(NOW.replace(hour=23), "22:00", "06:00")
+
+
+def test_shared_ventilator_honors_other_room_air_quality():
+    from aeris_core.ventilation import shared_demand
+
+    zones = [
+        {"id": "bath", "actuator": "select.example", "decision": {"desired": 25, "reason": "base_ventilation", "blocked": "shadow"}},
+        {"id": "hall", "decision": {"desired": 75, "reason": "air_quality", "blocked": "shadow"}},
+    ]
+    shared_demand(zones)
+    assert zones[0]["decision"]["desired"] == 75
+    assert zones[0]["decision"]["reason"] == "air_quality"
+    assert zones[0]["decision"]["source_zone"] == "hall"
+    zones[0]["decision"].update(desired=25, blocked="manual_override")
+    shared_demand(zones)
+    assert zones[0]["decision"]["desired"] == 25

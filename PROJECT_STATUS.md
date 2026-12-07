@@ -53,3 +53,5 @@ Disable/unload only the new config entry. It revokes authority, removes the pane
 ## Release candidate validation
 
 78 local Python tests pass after supplier-interval coverage and schema compatibility fixes; native Home Assistant 2026.12.0 smoke checks pass. Earlier green HACS/Hassfest/Python/frontend main runs preceded these final fixes and must be repeated on the release commit. Marketplace repositories were added after a verified pre-install config backup; installation and practical validation are still pending. Seven scoped follow-up issues are registered (issues #12–#18) across milestones 0.1, 0.2 and 0.3.
+
+AERIS validation update: 79 Python tests passed, including shared ventilator arbitration (CO2 demand from another room is not lost) and period-matched published electricity prices. Manual overrides remain blocked.

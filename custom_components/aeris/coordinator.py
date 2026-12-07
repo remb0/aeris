@@ -21,7 +21,7 @@ from .core.models import Sample, finite
 from .core.safety import Gate
 from .core.settings import validate
 from .core.tariffs import Tariff, allocate, cost
-from .core.ventilation import Drying, heat_loss, psychrometrics
+from .core.ventilation import Drying, heat_loss, psychrometrics, shared_demand
 
 LOGGER = logging.getLogger(__name__)
 
@@ -230,6 +230,14 @@ class Coordinator(DataUpdateCoordinator):
                 if a and b and a.tzinfo and b.tzinfo and a <= now < b:
                     start = a
                     end = b
+                    if key == "electricity_price" and "electricity_price" in row:
+                        published = finite(row["electricity_price"])
+                        if published is None:
+                            self.issues.append({"code": "invalid_tariff"})
+                            return []
+                        # This supplier's published integer amounts are 1e-7 EUR/kWh.
+                        # Use the matching slot, never yesterday's still-cached sensor state.
+                        price = published / 10000000
                     found = True
                     break
             if not found:
@@ -371,6 +379,12 @@ class Coordinator(DataUpdateCoordinator):
                     else None,
                 }
             )
+        shared_demand(zones)
+        for observation in list(self.observations)[-len(zones) :] if zones else []:
+            matched = next((z for z in zones if z["id"] == observation["zone"]), None)
+            if matched:
+                observation["desired"] = matched["decision"]["desired"]
+                observation["reason"] = matched["decision"]["reason"]
         tariffs = self.tariff(now)
         price = tariffs[0].unit_price if tariffs else None
         meter_key = "gas_meter" if DOMAIN == "thermis" else "energy_meter"

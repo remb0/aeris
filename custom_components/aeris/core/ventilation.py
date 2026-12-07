@@ -47,7 +47,7 @@ class Drying:
         # Manual override never sends a physical change, including in otherwise automatic mode.
         if manual:
             return {"desired": max(base, actual or base), "reason": "manual_override", "blocked": "manual_override"}
-        if rh is None and co2 is None and voc is None and shower is None:
+        if rh is None and co2 is None and voc is None and shower is not True and cooking is not True:
             desired = max(base, settings["fallback_percentage"])
             reason = "missing_sensors"
         else:
@@ -111,3 +111,21 @@ def heat_loss(airflow_m3_h: float, inside: float, outside: float, recovery: floa
     if finite(airflow_m3_h, 0, 5000) is None or finite(recovery, 0, 1) is None:
         raise ValueError("airflow")
     return 0.34 * airflow_m3_h * max(0, inside - outside) * (1 - recovery)
+
+
+def shared_demand(zones: list[dict]) -> None:
+    """One whole-house ventilator must also respond to zones without an actuator.
+
+    This is only proposal arbitration. Existing manual overrides remain blocked;
+    the final physical safety gate is still mandatory.
+    """
+    usable = [z for z in zones if finite(z.get("decision", {}).get("desired"), 0, 100) is not None]
+    if not usable:
+        return
+    demanding = max(usable, key=lambda z: z["decision"]["desired"])
+    for zone in usable:
+        decision = zone["decision"]
+        if zone.get("actuator") and decision.get("blocked") != "manual_override" and decision["desired"] < demanding["decision"]["desired"]:
+            decision["desired"] = demanding["decision"]["desired"]
+            decision["reason"] = demanding["decision"]["reason"]
+            decision["source_zone"] = demanding["id"]
