@@ -41,7 +41,14 @@
           "heat_recovery": "Heat recovery efficiency",
           "electricity_price_source": "Electricity tariff source",
           "notification_service": "Phone for actionable notifications",
-          "proposal_seconds": "Proposal lifetime"
+          "proposal_seconds": "Proposal lifetime",
+          "manual_hold_minutes": "Respect manual control",
+          "sensor_flatline_hours": "Unchanged sensor warning",
+          "maintenance_delay_minutes": "Sustained source outage warning",
+          "water_meter": "Total water meter",
+          "water_flow": "Current water flow",
+          "water_today": "Water consumption today",
+          "shower_status": "Shower status in chart"
         },
         "data_description": {
           "mode": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it.",
@@ -80,7 +87,14 @@
           "heat_recovery": "Sets the threshold or model parameter. Suggested initial value: 0 fraction. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
           "electricity_price_source": "ZEPHYR supplies all-in quarter-hour prices without adding taxes again. Gas is separate. Missing ZEPHYR prices remain unknown.",
           "notification_service": "Optional notify.mobile_app service. Proposals are always available in the panel. Shadow test choices never control devices.",
-          "proposal_seconds": "Proposals expire after this duration. Sources, conflicts and target are checked again before execution."
+          "proposal_seconds": "Proposals expire after this duration. Sources, conflicts and target are checked again before execution.",
+          "manual_hold_minutes": "A changed device target from outside this integration temporarily pauses the zone. Resume earlier with the zone button. Own commands are recognized by context.",
+          "sensor_flatline_hours": "An unchanged value is a warning, not proof of failure. Outliers are excluded only when two independent peers agree.",
+          "maintenance_delay_minutes": "Sustained outages are also shown as maintenance items. Ordinary source checks remain immediate.",
+          "water_meter": "Existing cumulative meter in L or m³. Read only; no duplicate meter is created.",
+          "water_flow": "Flow in L/min or m³/h, plotted alongside shower status. A household meter is not a dedicated shower measurement.",
+          "water_today": "Select the existing daily counter in L or m³. Without it only consumption observed since installation is shown.",
+          "shower_status": "Textual status is shown in a separate chart lane beside the existing binary detection. Unknown remains unknown."
         }
       }
     },
@@ -133,7 +147,14 @@
           "heat_recovery": "Heat recovery efficiency",
           "electricity_price_source": "Electricity tariff source",
           "notification_service": "Phone for actionable notifications",
-          "proposal_seconds": "Proposal lifetime"
+          "proposal_seconds": "Proposal lifetime",
+          "manual_hold_minutes": "Respect manual control",
+          "sensor_flatline_hours": "Unchanged sensor warning",
+          "maintenance_delay_minutes": "Sustained source outage warning",
+          "water_meter": "Total water meter",
+          "water_flow": "Current water flow",
+          "water_today": "Water consumption today",
+          "shower_status": "Shower status in chart"
         },
         "data_description": {
           "mode": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it.",
@@ -172,7 +193,14 @@
           "heat_recovery": "Sets the threshold or model parameter. Suggested initial value: 0 fraction. Healthy air takes priority; base ventilation is at least 10%. Incorrect values can cause inadequate drying or extra heat loss. CO₂/VOC requires a compatible measured sensor; a VOC index is not µg/m³.",
           "electricity_price_source": "ZEPHYR supplies all-in quarter-hour prices without adding taxes again. Gas is separate. Missing ZEPHYR prices remain unknown.",
           "notification_service": "Optional notify.mobile_app service. Proposals are always available in the panel. Shadow test choices never control devices.",
-          "proposal_seconds": "Proposals expire after this duration. Sources, conflicts and target are checked again before execution."
+          "proposal_seconds": "Proposals expire after this duration. Sources, conflicts and target are checked again before execution.",
+          "manual_hold_minutes": "A changed device target from outside this integration temporarily pauses the zone. Resume earlier with the zone button. Own commands are recognized by context.",
+          "sensor_flatline_hours": "An unchanged value is a warning, not proof of failure. Outliers are excluded only when two independent peers agree.",
+          "maintenance_delay_minutes": "Sustained outages are also shown as maintenance items. Ordinary source checks remain immediate.",
+          "water_meter": "Existing cumulative meter in L or m³. Read only; no duplicate meter is created.",
+          "water_flow": "Flow in L/min or m³/h, plotted alongside shower status. A household meter is not a dedicated shower measurement.",
+          "water_today": "Select the existing daily counter in L or m³. Without it only consumption observed since installation is shown.",
+          "shower_status": "Textual status is shown in a separate chart lane beside the existing binary detection. Unknown remains unknown."
         }
       }
     },

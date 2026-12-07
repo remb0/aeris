@@ -642,5 +642,125 @@
       "en": "Proposals expire after this duration. Sources, conflicts and target are checked again before execution."
     },
     "group": "advanced"
+  },
+  {
+    "key": "manual_hold_minutes",
+    "kind": "number",
+    "default": 120,
+    "minimum": 5,
+    "maximum": 1440,
+    "unit": "min",
+    "group": "general",
+    "label": {
+      "nl": "Handmatige bediening respecteren",
+      "en": "Respect manual control"
+    },
+    "help": {
+      "nl": "Een veranderde apparaatinstelling van buiten deze integratie pauzeert de zone tijdelijk. Hervat eerder via de zoneknop. Eigen opdrachten worden via hun context herkend.",
+      "en": "A changed device target from outside this integration temporarily pauses the zone. Resume earlier with the zone button. Own commands are recognized by context."
+    }
+  },
+  {
+    "key": "sensor_flatline_hours",
+    "kind": "number",
+    "default": 24,
+    "minimum": 2,
+    "maximum": 168,
+    "unit": "h",
+    "group": "advanced",
+    "label": {
+      "nl": "Waarschuwing onveranderde sensor",
+      "en": "Unchanged sensor warning"
+    },
+    "help": {
+      "nl": "Langdurig exact dezelfde waarde is een aandachtspunt, geen bewezen storing. Uitschieters worden alleen uitgesloten wanneer twee andere onafhankelijke bronnen overeenstemmen.",
+      "en": "An unchanged value is a warning, not proof of failure. Outliers are excluded only when two independent peers agree."
+    }
+  },
+  {
+    "key": "maintenance_delay_minutes",
+    "kind": "number",
+    "default": 30,
+    "minimum": 5,
+    "maximum": 1440,
+    "unit": "min",
+    "group": "advanced",
+    "label": {
+      "nl": "Melding langdurige bronuitval",
+      "en": "Sustained source outage warning"
+    },
+    "help": {
+      "nl": "Aanhoudende bronuitval wordt apart als onderhoudspunt getoond. Normale bronbewaking blijft direct actief.",
+      "en": "Sustained outages are also shown as maintenance items. Ordinary source checks remain immediate."
+    }
+  },
+  {
+    "key": "water_meter",
+    "kind": "entity",
+    "default": "",
+    "domains": [
+      "sensor"
+    ],
+    "group": "sources",
+    "label": {
+      "nl": "Watermeter totaal",
+      "en": "Total water meter"
+    },
+    "help": {
+      "nl": "Bestaande cumulatieve watermeter in L of m³. Alleen lezen; geen dubbele meter aanmaken.",
+      "en": "Existing cumulative meter in L or m³. Read only; no duplicate meter is created."
+    }
+  },
+  {
+    "key": "water_flow",
+    "kind": "entity",
+    "default": "",
+    "domains": [
+      "sensor"
+    ],
+    "group": "sources",
+    "label": {
+      "nl": "Actuele waterstroom",
+      "en": "Current water flow"
+    },
+    "help": {
+      "nl": "Debiet in L/min of m³/h, zichtbaar naast de douche-status. Watermeter van de woning is geen afzonderlijke douchemeting.",
+      "en": "Flow in L/min or m³/h, plotted alongside shower status. A household meter is not a dedicated shower measurement."
+    }
+  },
+  {
+    "key": "water_today",
+    "kind": "entity",
+    "default": "",
+    "domains": [
+      "sensor"
+    ],
+    "group": "sources",
+    "label": {
+      "nl": "Waterverbruik vandaag",
+      "en": "Water consumption today"
+    },
+    "help": {
+      "nl": "Selecteer de bestaande dagteller in L of m³. Zonder dagteller wordt alleen de waargenomen hoeveelheid sinds installatie getoond.",
+      "en": "Select the existing daily counter in L or m³. Without it only consumption observed since installation is shown."
+    }
+  },
+  {
+    "key": "shower_status",
+    "kind": "entity",
+    "default": "",
+    "domains": [
+      "sensor",
+      "input_select"
+    ],
+    "group": "sources",
+    "label": {
+      "nl": "Douche-status in grafiek",
+      "en": "Shower status in chart"
+    },
+    "help": {
+      "nl": "De tekststatus wordt als aparte statusstrook getoond, naast de bestaande aan/uit-detectie. Onbekend blijft zichtbaar als onbekend.",
+      "en": "Textual status is shown in a separate chart lane beside the existing binary detection. Unknown remains unknown."
+    }
   }
 ]

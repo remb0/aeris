@@ -41,7 +41,14 @@
           "heat_recovery": "WTW-rendement",
           "electricity_price_source": "Bron elektriciteitstarieven",
           "notification_service": "Telefoon voor keuzenotificaties",
-          "proposal_seconds": "Geldigheid keuzevoorstel"
+          "proposal_seconds": "Geldigheid keuzevoorstel",
+          "manual_hold_minutes": "Handmatige bediening respecteren",
+          "sensor_flatline_hours": "Waarschuwing onveranderde sensor",
+          "maintenance_delay_minutes": "Melding langdurige bronuitval",
+          "water_meter": "Watermeter totaal",
+          "water_flow": "Actuele waterstroom",
+          "water_today": "Waterverbruik vandaag",
+          "shower_status": "Douche-status in grafiek"
         },
         "data_description": {
           "mode": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
@@ -80,7 +87,14 @@
           "heat_recovery": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 0 fraction. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
           "electricity_price_source": "ZEPHYR: neemt all-in kwartierprijzen over, zonder opnieuw belasting toe te voegen. Gas blijft apart. Bij ontbrekende ZEPHYR-prijzen blijft de prijs onbekend.",
           "notification_service": "Optionele notify.mobile_app-dienst. Voorstellen zijn altijd ook in het paneel beschikbaar. Shadow-testkeuzes sturen nooit apparaten aan.",
-          "proposal_seconds": "Na deze tijd vervalt een voorstel. Voor uitvoering worden bronnen, conflicten en doel opnieuw gecontroleerd."
+          "proposal_seconds": "Na deze tijd vervalt een voorstel. Voor uitvoering worden bronnen, conflicten en doel opnieuw gecontroleerd.",
+          "manual_hold_minutes": "Een veranderde apparaatinstelling van buiten deze integratie pauzeert de zone tijdelijk. Hervat eerder via de zoneknop. Eigen opdrachten worden via hun context herkend.",
+          "sensor_flatline_hours": "Langdurig exact dezelfde waarde is een aandachtspunt, geen bewezen storing. Uitschieters worden alleen uitgesloten wanneer twee andere onafhankelijke bronnen overeenstemmen.",
+          "maintenance_delay_minutes": "Aanhoudende bronuitval wordt apart als onderhoudspunt getoond. Normale bronbewaking blijft direct actief.",
+          "water_meter": "Bestaande cumulatieve watermeter in L of m³. Alleen lezen; geen dubbele meter aanmaken.",
+          "water_flow": "Debiet in L/min of m³/h, zichtbaar naast de douche-status. Watermeter van de woning is geen afzonderlijke douchemeting.",
+          "water_today": "Selecteer de bestaande dagteller in L of m³. Zonder dagteller wordt alleen de waargenomen hoeveelheid sinds installatie getoond.",
+          "shower_status": "De tekststatus wordt als aparte statusstrook getoond, naast de bestaande aan/uit-detectie. Onbekend blijft zichtbaar als onbekend."
         }
       }
     },
@@ -133,7 +147,14 @@
           "heat_recovery": "WTW-rendement",
           "electricity_price_source": "Bron elektriciteitstarieven",
           "notification_service": "Telefoon voor keuzenotificaties",
-          "proposal_seconds": "Geldigheid keuzevoorstel"
+          "proposal_seconds": "Geldigheid keuzevoorstel",
+          "manual_hold_minutes": "Handmatige bediening respecteren",
+          "sensor_flatline_hours": "Waarschuwing onveranderde sensor",
+          "maintenance_delay_minutes": "Melding langdurige bronuitval",
+          "water_meter": "Watermeter totaal",
+          "water_flow": "Actuele waterstroom",
+          "water_today": "Waterverbruik vandaag",
+          "shower_status": "Douche-status in grafiek"
         },
         "data_description": {
           "mode": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
@@ -172,7 +193,14 @@
           "heat_recovery": "Stelt de drempel of modelparameter in. Aanbevolen beginwaarde: 0 fraction. Gezonde lucht heeft voorrang; basisventilatie minimaal 10%. Verkeerde grens kan onvoldoende droging of extra warmteverlies veroorzaken. CO₂/VOC vereist een passende gemeten sensor; VOC-index is niet µg/m³.",
           "electricity_price_source": "ZEPHYR: neemt all-in kwartierprijzen over, zonder opnieuw belasting toe te voegen. Gas blijft apart. Bij ontbrekende ZEPHYR-prijzen blijft de prijs onbekend.",
           "notification_service": "Optionele notify.mobile_app-dienst. Voorstellen zijn altijd ook in het paneel beschikbaar. Shadow-testkeuzes sturen nooit apparaten aan.",
-          "proposal_seconds": "Na deze tijd vervalt een voorstel. Voor uitvoering worden bronnen, conflicten en doel opnieuw gecontroleerd."
+          "proposal_seconds": "Na deze tijd vervalt een voorstel. Voor uitvoering worden bronnen, conflicten en doel opnieuw gecontroleerd.",
+          "manual_hold_minutes": "Een veranderde apparaatinstelling van buiten deze integratie pauzeert de zone tijdelijk. Hervat eerder via de zoneknop. Eigen opdrachten worden via hun context herkend.",
+          "sensor_flatline_hours": "Langdurig exact dezelfde waarde is een aandachtspunt, geen bewezen storing. Uitschieters worden alleen uitgesloten wanneer twee andere onafhankelijke bronnen overeenstemmen.",
+          "maintenance_delay_minutes": "Aanhoudende bronuitval wordt apart als onderhoudspunt getoond. Normale bronbewaking blijft direct actief.",
+          "water_meter": "Bestaande cumulatieve watermeter in L of m³. Alleen lezen; geen dubbele meter aanmaken.",
+          "water_flow": "Debiet in L/min of m³/h, zichtbaar naast de douche-status. Watermeter van de woning is geen afzonderlijke douchemeting.",
+          "water_today": "Selecteer de bestaande dagteller in L of m³. Zonder dagteller wordt alleen de waargenomen hoeveelheid sinds installatie getoond.",
+          "shower_status": "De tekststatus wordt als aparte statusstrook getoond, naast de bestaande aan/uit-detectie. Onbekend blijft zichtbaar als onbekend."
         }
       }
     },
