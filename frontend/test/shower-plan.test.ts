@@ -16,7 +16,7 @@ describe('shower-first merged plan',()=>{
  });
  it('plots fan steps with gaps, keeping missing operation unknown',()=>{
   const runs=stepSegments([{at:0,value:25},{at:60,value:75},{at:120,value:null},{at:180,value:50},{at:1000,value:75}],0,1200);
-  expect(runs).toHaveLength(3);
+  expect(runs).toHaveLength(3);expect(runs[0]).toContain('45.00,314.50 45.00,283.50');
   const chart=new Timeline();chart.locale='nl';chart.zone='bath';chart.now=600;
   chart.history=[{at:540,zone:'bath',humidity:70,temperature:22,actual:75,desired:75,shower:true,shower_evidence:'motion_supported_inference',presence:true,heating:false}];
   chart.stageOptions=['Stand 1','Stand 2','Stand 3','Stand 4'];
