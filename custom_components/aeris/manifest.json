@@ -6,7 +6,8 @@
     "http",
     "panel_custom",
     "recorder",
-    "websocket_api"
+    "websocket_api",
+    "google_sheets"
   ],
   "codeowners": [
     "@remb0"
@@ -17,5 +18,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/remb0/aeris/issues",
   "requirements": [],
-  "version": "0.4.0-beta.1"
+  "version": "0.5.0-beta.1"
 }

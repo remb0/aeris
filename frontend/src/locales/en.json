@@ -212,7 +212,9 @@
     "awaiting_motion": "No recent motion",
     "awaiting_wet_evidence": "Insufficient wet evidence",
     "shower_first": "Shower and humidity first",
-    "all_factors": "All factors"
+    "all_factors": "All factors",
+    "configured": "Configured presence source",
+    "person_with_motion": "Person with supporting motion"
   },
   "floor": "Floor",
   "begane_grond": "Ground floor",
@@ -365,6 +367,8 @@
     "safety": "Safety",
     "journal": "Gas journal and export",
     "previous_model": "Compare previous models",
-    "shower": "Shower inference and motion evidence"
+    "shower": "Shower inference and motion evidence",
+    "presence": "Presence",
+    "decision_log": "Decision log and spreadsheet"
   }
 }

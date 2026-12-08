@@ -37,7 +37,7 @@ def coordinator(hass, entry_id):
     {
         vol.Required("type"): DOMAIN + "/read",
         vol.Optional("entry_id"): str,
-        vol.Optional("view", default="snapshot"): vol.In(["snapshot", "settings", "csv", "diagnostics", "setup"]),
+        vol.Optional("view", default="snapshot"): vol.In(["snapshot", "settings", "csv", "diagnostics", "setup", "decision_log"]),
     }
 )
 @websocket_api.async_response
@@ -48,7 +48,12 @@ async def read(hass, connection, msg):
             connection.send_result(msg["id"], {"entries": [{"id": e.entry_id, "title": e.title} for e in entries]})
             return
         c = coordinator(hass, msg["entry_id"])
-        if msg["view"] == "setup":
+        if msg["view"] == "decision_log":
+            if not connection.user.is_admin:
+                connection.send_error(msg["id"], "unauthorized", "Administrator required")
+                return
+            result = {"status": c.decision_log_status(), "rows": c.decision_log.data["rows"]}
+        elif msg["view"] == "setup":
             if not connection.user.is_admin:
                 connection.send_error(msg["id"], "unauthorized", "Administrator required")
                 return
@@ -93,6 +98,7 @@ async def read(hass, connection, msg):
         vol.Required("entry_id"): str,
         vol.Required("action"): vol.In(
             [
+                "decision_delivery",
                 "settings",
                 "import",
                 "reset",
@@ -119,7 +125,9 @@ async def mutate(hass, connection, msg):
         data = msg["data"]
         action = msg["action"]
         result = {"ok": True}
-        if action == "resume_zone":
+        if action == "decision_delivery":
+            result = await c.resolve_decision_delivery(data.get("record_id"), data.get("choice"))
+        elif action == "resume_zone":
             zone = data.get("zone")
             if not any(z["id"] == zone for z in c.settings["zones"]):
                 raise HomeAssistantError("unknown_zone")

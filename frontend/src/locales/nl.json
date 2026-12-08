@@ -212,7 +212,9 @@
     "awaiting_motion": "Geen recente beweging",
     "awaiting_wet_evidence": "Geen voldoende natte aanwijzingen",
     "shower_first": "Eerst douche en vocht",
-    "all_factors": "Alle factoren"
+    "all_factors": "Alle factoren",
+    "configured": "Bestaande aanwezigheidsbron",
+    "person_with_motion": "Persoon met aanvullende beweging"
   },
   "floor": "Verdieping",
   "begane_grond": "Begane grond",
@@ -365,6 +367,8 @@
     "safety": "Veiligheid",
     "journal": "Gasdagboek en export",
     "previous_model": "Vorige modellen vergelijken",
-    "shower": "Douche-inschatting en bewegingsbewijs"
+    "shower": "Douche-inschatting en bewegingsbewijs",
+    "presence": "Aanwezigheid",
+    "decision_log": "Beslislog en spreadsheet"
   }
 }

@@ -67,7 +67,18 @@
           "shower_hot_threshold": "Warmwaterdrempel",
           "shower_min_flow": "Minimaal woningdebiet als aanwijzing",
           "shower_rise_threshold": "Minimale vochtstijging",
-          "ventilation_focus": "Regelfase"
+          "ventilation_focus": "Regelfase",
+          "presence_strategy": "Aanwezigheid bepalen",
+          "presence_motion_sources": "Beweging binnenshuis",
+          "presence_motion_minutes": "Recente beweging",
+          "office_schedule_enabled": "Verwacht kantoorpatroon",
+          "office_days": "Gebruikelijke kantoordagen",
+          "office_start": "Verwacht weg vanaf",
+          "office_end": "Verwacht terug om",
+          "decision_log_enabled": "Beslislog naar spreadsheet",
+          "decision_sheets_entry": "Spreadsheet voor beslislog",
+          "decision_sheet_tab": "Tabblad beslislog",
+          "decision_log_interval": "Periodieke logregel"
         },
         "data_description": {
           "mode": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
@@ -132,7 +143,18 @@
           "shower_hot_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
           "shower_min_flow": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
           "shower_rise_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
-          "ventilation_focus": "Eerst douche en vocht: alleen de doucheruimte bepaalt het ventilatieadvies. CO₂, koken, tarieven en andere ruimtes worden wel gemeten maar sturen dit advies nog niet. Alle factoren voegt deze later weer toe. Automatische bevoegdheid blijft apart."
+          "ventilation_focus": "Eerst douche en vocht: alleen de doucheruimte bepaalt het ventilatieadvies. CO₂, koken, tarieven en andere ruimtes worden wel gemeten maar sturen dit advies nog niet. Alle factoren voegt deze later weer toe. Automatische bevoegdheid blijft apart.",
+          "presence_strategy": "Persoon met beweging: jouw persoon bepaalt of jij thuis bent. Recente binnenbeweging kan bewoning aantonen, ook door iemand anders. Een kantoorpatroon is een verwachting, geen bewijs van afwezigheid.",
+          "presence_motion_sources": "Alleen echte beweging of bezetting binnen. Gebruik geen buiten-, camera-, batterij- of storingsmeldingen. Een overgang naar uit telt niet als beweging.",
+          "presence_motion_minutes": "Hoe lang een positieve beweging als aanvullend bewijs van bewoning meetelt.",
+          "office_schedule_enabled": "Een gebruikelijk patroon naast je persoon. Thuisblijven wordt niet overschreven door het rooster; onbekende locatie wordt niet als bewezen afwezig gelogd.",
+          "office_days": "Dagen waarop je meestal naar kantoor gaat.",
+          "office_start": "Lokale Home Assistant-tijd; alleen verwachting.",
+          "office_end": "Lokale Home Assistant-tijd; thuiskomst blijft gebaseerd op de persoon/beweging.",
+          "decision_log_enabled": "Legt gewijzigde adviezen en periodieke meetmomenten vast, ook in Shadow. Dit geeft geen fysieke bevoegdheid en bewijst nog geen optimale werking.",
+          "decision_sheets_entry": "Kies een bestaande Google Sheets-koppeling. Andere tabbladen en dagtotalen blijven intact.",
+          "decision_sheet_tab": "Een apart tabblad voor deze integratie. Het wordt alleen bij ingeschakeld loggen aangemaakt als het nog ontbreekt.",
+          "decision_log_interval": "Naast relevante besliswijzigingen maximaal dit interval tussen meetmomenten. Kleine meetfluctuaties maken niet steeds een nieuwe regel."
         }
       }
     },
@@ -211,7 +233,18 @@
           "shower_hot_threshold": "Warmwaterdrempel",
           "shower_min_flow": "Minimaal woningdebiet als aanwijzing",
           "shower_rise_threshold": "Minimale vochtstijging",
-          "ventilation_focus": "Regelfase"
+          "ventilation_focus": "Regelfase",
+          "presence_strategy": "Aanwezigheid bepalen",
+          "presence_motion_sources": "Beweging binnenshuis",
+          "presence_motion_minutes": "Recente beweging",
+          "office_schedule_enabled": "Verwacht kantoorpatroon",
+          "office_days": "Gebruikelijke kantoordagen",
+          "office_start": "Verwacht weg vanaf",
+          "office_end": "Verwacht terug om",
+          "decision_log_enabled": "Beslislog naar spreadsheet",
+          "decision_sheets_entry": "Spreadsheet voor beslislog",
+          "decision_sheet_tab": "Tabblad beslislog",
+          "decision_log_interval": "Periodieke logregel"
         },
         "data_description": {
           "mode": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
@@ -276,7 +309,18 @@
           "shower_hot_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
           "shower_min_flow": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
           "shower_rise_threshold": "Instellen zonder onbeperkte detectieduur. Een maximumbereik moet eerst rustig worden voordat een nieuwe episode mag starten.",
-          "ventilation_focus": "Eerst douche en vocht: alleen de doucheruimte bepaalt het ventilatieadvies. CO₂, koken, tarieven en andere ruimtes worden wel gemeten maar sturen dit advies nog niet. Alle factoren voegt deze later weer toe. Automatische bevoegdheid blijft apart."
+          "ventilation_focus": "Eerst douche en vocht: alleen de doucheruimte bepaalt het ventilatieadvies. CO₂, koken, tarieven en andere ruimtes worden wel gemeten maar sturen dit advies nog niet. Alle factoren voegt deze later weer toe. Automatische bevoegdheid blijft apart.",
+          "presence_strategy": "Persoon met beweging: jouw persoon bepaalt of jij thuis bent. Recente binnenbeweging kan bewoning aantonen, ook door iemand anders. Een kantoorpatroon is een verwachting, geen bewijs van afwezigheid.",
+          "presence_motion_sources": "Alleen echte beweging of bezetting binnen. Gebruik geen buiten-, camera-, batterij- of storingsmeldingen. Een overgang naar uit telt niet als beweging.",
+          "presence_motion_minutes": "Hoe lang een positieve beweging als aanvullend bewijs van bewoning meetelt.",
+          "office_schedule_enabled": "Een gebruikelijk patroon naast je persoon. Thuisblijven wordt niet overschreven door het rooster; onbekende locatie wordt niet als bewezen afwezig gelogd.",
+          "office_days": "Dagen waarop je meestal naar kantoor gaat.",
+          "office_start": "Lokale Home Assistant-tijd; alleen verwachting.",
+          "office_end": "Lokale Home Assistant-tijd; thuiskomst blijft gebaseerd op de persoon/beweging.",
+          "decision_log_enabled": "Legt gewijzigde adviezen en periodieke meetmomenten vast, ook in Shadow. Dit geeft geen fysieke bevoegdheid en bewijst nog geen optimale werking.",
+          "decision_sheets_entry": "Kies een bestaande Google Sheets-koppeling. Andere tabbladen en dagtotalen blijven intact.",
+          "decision_sheet_tab": "Een apart tabblad voor deze integratie. Het wordt alleen bij ingeschakeld loggen aangemaakt als het nog ontbreekt.",
+          "decision_log_interval": "Naast relevante besliswijzigingen maximaal dit interval tussen meetmomenten. Kleine meetfluctuaties maken niet steeds een nieuwe regel."
         }
       }
     },

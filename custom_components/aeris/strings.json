@@ -67,7 +67,18 @@
           "shower_hot_threshold": "hot threshold",
           "shower_min_flow": "min flow",
           "shower_rise_threshold": "rise threshold",
-          "ventilation_focus": "Control phase"
+          "ventilation_focus": "Control phase",
+          "presence_strategy": "Presence strategy",
+          "presence_motion_sources": "Indoor motion",
+          "presence_motion_minutes": "Recent motion",
+          "office_schedule_enabled": "Expected office pattern",
+          "office_days": "Usual office days",
+          "office_start": "Expected away from",
+          "office_end": "Expected return at",
+          "decision_log_enabled": "Decision log to spreadsheet",
+          "decision_sheets_entry": "Decision log spreadsheet",
+          "decision_sheet_tab": "Decision log worksheet",
+          "decision_log_interval": "Periodic log row"
         },
         "data_description": {
           "mode": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it.",
@@ -132,7 +143,18 @@
           "shower_hot_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
           "shower_min_flow": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
           "shower_rise_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
-          "ventilation_focus": "Shower and humidity first: only the shower room determines ventilation advice. CO₂, cooking, prices and other rooms remain observed but do not drive this advice yet. All factors adds them later. Physical authority remains separate."
+          "ventilation_focus": "Shower and humidity first: only the shower room determines ventilation advice. CO₂, cooking, prices and other rooms remain observed but do not drive this advice yet. All factors adds them later. Physical authority remains separate.",
+          "presence_strategy": "Person with motion: your person determines whether you are home. Recent indoor motion can establish occupancy by someone else. Office hours are an expectation, not proof of absence.",
+          "presence_motion_sources": "Use actual indoor motion or occupancy, not outdoor/camera/battery/fault entities. An off transition does not count as movement.",
+          "presence_motion_minutes": "How long positive motion supports household occupancy.",
+          "office_schedule_enabled": "A usual pattern alongside your person. Staying home overrides the schedule; unknown location is not logged as proven absence.",
+          "office_days": "Days when you usually go to the office.",
+          "office_start": "Local Home Assistant time; expectation only.",
+          "office_end": "Local Home Assistant time; actual return still uses person/motion evidence.",
+          "decision_log_enabled": "Records changed advice and periodic observations, including Shadow. This never grants physical authority or proves optimal operation.",
+          "decision_sheets_entry": "Choose an existing Google Sheets integration. Other tabs and day totals are retained.",
+          "decision_sheet_tab": "A dedicated tab for this integration. Created only when logging is enabled and the tab does not yet exist.",
+          "decision_log_interval": "In addition to decision changes, the maximum time between observations. Small fluctuations do not create a row each time."
         }
       }
     },
@@ -211,7 +233,18 @@
           "shower_hot_threshold": "hot threshold",
           "shower_min_flow": "min flow",
           "shower_rise_threshold": "rise threshold",
-          "ventilation_focus": "Control phase"
+          "ventilation_focus": "Control phase",
+          "presence_strategy": "Presence strategy",
+          "presence_motion_sources": "Indoor motion",
+          "presence_motion_minutes": "Recent motion",
+          "office_schedule_enabled": "Expected office pattern",
+          "office_days": "Usual office days",
+          "office_start": "Expected away from",
+          "office_end": "Expected return at",
+          "decision_log_enabled": "Decision log to spreadsheet",
+          "decision_sheets_entry": "Decision log spreadsheet",
+          "decision_sheet_tab": "Decision log worksheet",
+          "decision_log_interval": "Periodic log row"
         },
         "data_description": {
           "mode": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it.",
@@ -276,7 +309,18 @@
           "shower_hot_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
           "shower_min_flow": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
           "shower_rise_threshold": "Bounded motion-supported shower inference. Whole-house water never proves a shower by itself.",
-          "ventilation_focus": "Shower and humidity first: only the shower room determines ventilation advice. CO₂, cooking, prices and other rooms remain observed but do not drive this advice yet. All factors adds them later. Physical authority remains separate."
+          "ventilation_focus": "Shower and humidity first: only the shower room determines ventilation advice. CO₂, cooking, prices and other rooms remain observed but do not drive this advice yet. All factors adds them later. Physical authority remains separate.",
+          "presence_strategy": "Person with motion: your person determines whether you are home. Recent indoor motion can establish occupancy by someone else. Office hours are an expectation, not proof of absence.",
+          "presence_motion_sources": "Use actual indoor motion or occupancy, not outdoor/camera/battery/fault entities. An off transition does not count as movement.",
+          "presence_motion_minutes": "How long positive motion supports household occupancy.",
+          "office_schedule_enabled": "A usual pattern alongside your person. Staying home overrides the schedule; unknown location is not logged as proven absence.",
+          "office_days": "Days when you usually go to the office.",
+          "office_start": "Local Home Assistant time; expectation only.",
+          "office_end": "Local Home Assistant time; actual return still uses person/motion evidence.",
+          "decision_log_enabled": "Records changed advice and periodic observations, including Shadow. This never grants physical authority or proves optimal operation.",
+          "decision_sheets_entry": "Choose an existing Google Sheets integration. Other tabs and day totals are retained.",
+          "decision_sheet_tab": "A dedicated tab for this integration. Created only when logging is enabled and the tab does not yet exist.",
+          "decision_log_interval": "In addition to decision changes, the maximum time between observations. Small fluctuations do not create a row each time."
         }
       }
     },

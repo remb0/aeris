@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import copy
 import hashlib
 import json
 import logging
@@ -22,6 +23,7 @@ from .conflicts import ownership_report
 from .const import DOMAIN, VERSION
 from .control import Control
 from .core.absence import Absence
+from .core.decision_log import DecisionLog
 from .core.drying_model import Episodes
 from .core.environment_model import fit_environment, predict_environment
 from .core.forecast_validation import capture, evaluate
@@ -39,13 +41,14 @@ from .core.tariffs import Tariff, allocate, cost
 from .core.ventilation import Drying, heat_loss, psychrometrics, shared_demand
 from .core.zephyr_prices import from_plan
 from .dates import normalize_dates
+from .decision_services import DecisionServices
 from .observability import Observability, actual_value
 from .sources import Sources
 
 LOGGER = logging.getLogger(__name__)
 
 
-class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
+class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateCoordinator):
     def __init__(self, hass, entry):
         super().__init__(hass, LOGGER, name=DOMAIN, update_interval=timedelta(minutes=1), config_entry=entry)
         self.entry = entry
@@ -53,6 +56,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
         self.learning_context = self.context_key(self.settings)
         self.gate = Gate()
         self.init_control()
+        self.init_decision_services()
         self.init_observability()
         self.quality = Quality()
         self.absence = Absence()
@@ -121,6 +125,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             self.action_audit = saved.get("action_audit", [])[-500:]
             self.water_records = saved.get("water_records", [])[-20000:]
             self.practice = saved.get("practice", {})
+            self.decision_log = DecisionLog(saved.get("decision_log"))
+            self.presence_motion = saved.get("presence_motion", {})
             self.absence = Absence(saved.get("absence"))
             self.shower_detector = Shower(saved.get("shower_detector"))
             now = dt_util.utcnow().timestamp()
@@ -153,6 +159,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             "action_audit": self.action_audit,
             "water_records": self.water_records,
             "practice": self.practice,
+            "decision_log": self.decision_log.data,
+            "presence_motion": self.presence_motion,
             "absence": self.absence.dump(),
             "shower_detector": self.shower_detector.data,
         }
@@ -162,6 +170,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
 
     async def flush_on_stop(self, event=None):
         self.disarm()
+        await self.stop_decision_delivery()
         task = getattr(self, "journal_task", None)
         if task and not task.done():
             task.cancel()
@@ -407,7 +416,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
         await self.get_weather(now)
         now = dt_util.utcnow()
         local = dt_util.as_local(now)
-        presence = self.boolean(self.settings["presence"])
+        presence = self.effective_presence(now)
         vacation = self.vacation(now)
         outside = self.read(self.settings["outdoor_temperature"], now, "temperature")
         outside_rh = self.read(self.settings["outdoor_humidity"], now, "humidity")
@@ -522,6 +531,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                 elapsed = (now.timestamp() - previous[-1]["at"]) / 60
                 if 0 < elapsed <= 10:
                     gradient = (humidity - previous[-1]["humidity"]) / elapsed
+            policy_decision = None
             if DOMAIN == "thermis":
                 workday = self.boolean(self.settings["workday"])
                 decision = asdict(
@@ -555,6 +565,22 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                 prediction = qualified or prediction
             else:
                 dry = self.drying.setdefault(z["id"], Drying())
+                policy_decision = copy.deepcopy(dry).evaluate(
+                    self.settings,
+                    now.timestamp(),
+                    rh=samples["humidity"]["peak"]
+                    if samples["humidity"]["peak"] is not None and samples["humidity"]["peak"] >= self.settings["humidity_high"]
+                    else humidity,
+                    gradient=gradient,
+                    shower=local_shower,
+                    co2=None if focused else samples["co2"]["peak"],
+                    voc=None if focused else samples["voc"]["peak"],
+                    cooking=False if focused else self.boolean(self.settings["cooking"]),
+                    manual=False,
+                    actual=actual,
+                    outside_absolute=outside_abs,
+                    inside_absolute=psych["absolute_humidity"],
+                )
                 decision = dry.evaluate(
                     self.settings,
                     now.timestamp(),
@@ -577,6 +603,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                 scheduled_target = scheduled(z, local)
                 if not focused and scheduled_target is not None and decision["reason"] in ("base_ventilation", "dry"):
                     decision.update(desired=max(self.settings["base_percentage"], scheduled_target), reason="weekly_schedule")
+                if not paused and not (override and now.timestamp() < override["until"]):
+                    policy_decision = copy.deepcopy(decision)
                 drying_model = self.episodes.update(
                     z["id"],
                     {
@@ -595,6 +623,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                 )
                 rates = {}
                 prediction = drying_model["forecast"]
+            policy_decision = policy_decision or copy.deepcopy(decision)
             st = self.hass.states.get(z.get("actuator", ""))
             heating = st.attributes.get("hvac_action") == "heating" if st else None
             if paused:
@@ -674,6 +703,8 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                     "calendar_status": {"available": calendar["available"], "active": calendar["active"], "policy": calendar["policy"]},
                     "humidity_gradient": gradient,
                     "decision": decision,
+                    "policy_decision": policy_decision,
+                    "actuator_state": st.state if st else None,
                     "rates": rates,
                     "shower_source": "configured_sensor" if self.settings["shower"] else "not_configured",
                     "forecast": prediction,
@@ -695,6 +726,13 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                     zone["decision"]["blocked"] = "observation_only"
         else:
             shared_demand(zones)
+        policy_zones = [{**z, "decision": copy.deepcopy(z["policy_decision"])} for z in zones]
+        if self.settings.get("ventilation_focus") == "shower_first":
+            shared_demand([z for z in policy_zones if z["id"] == self.settings["shower_zone"]])
+        else:
+            shared_demand(policy_zones)
+        for z, policy in zip(zones, policy_zones):
+            z["policy_decision"] = policy["decision"]
         for observation in list(self.observations)[-len(zones) :] if zones else []:
             matched = next((z for z in zones if z["id"] == observation["zone"]), None)
             if matched:
@@ -811,6 +849,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             "armed": self.gate.armed,
             "outside": outside,
             "presence": presence,
+            "presence_status": self.presence_status,
             "vacation": vacation,
             "absence_status": self.absence_status,
             "shower": shower,
@@ -847,6 +886,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
             "action_audit": self.action_audit[-50:],
             "practice": self.practice,
         }
+        data["decision_log"] = await self.record_decisions(data, now)
         await self.process_control(data)
         data["proposals"] = self.proposal_list(now)
         self.store.async_delay_save(self.snapshot, 60)
@@ -890,7 +930,7 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
         async with self.dispatch_lock:
             return await self._request_locked(zone_id, value, approved=approved, snapshot=snapshot)
 
-    async def _request_locked(self, zone_id, value, *, approved=False, snapshot=None):
+    async def _request_locked(self, zone_id, value, *, approved=False, snapshot=None, dry_run=False):
         """The only physical path; no service names accepted from the caller."""
         zone = next((z for z in self.settings["zones"] if z["id"] == zone_id), None)
         if zone is None:
@@ -990,6 +1030,27 @@ class Coordinator(Control, Sources, Observability, DataUpdateCoordinator):
                 audit["status"] = "failed"
                 raise
 
+        if dry_run:
+            from .core.safety import Gate
+
+            async def no_device_command(target_entity, desired):
+                return None
+
+            reason = await Gate(armed=True).dispatch(
+                mode="automatic",
+                approved=True,
+                target=actuator,
+                value=value,
+                minimum=minimum,
+                maximum=maximum,
+                fresh=fresh,
+                conflict=bool(conflicts),
+                last_action=self.last_actions.get(zone_id),
+                now=now,
+                minimum_interval=self.settings["min_switch_seconds"],
+                send=no_device_command,
+            )
+            return {"sent": False, "would_send": reason is None, "blocked": reason}
         reason = await self.gate.dispatch(
             mode=self.mode,
             approved=approved,

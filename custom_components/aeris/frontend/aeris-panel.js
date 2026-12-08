@@ -1,4 +1,4 @@
-const L = globalThis, ie = L.ShadowRoot && (L.ShadyCSS === void 0 || L.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, se = /* @__PURE__ */ Symbol(), ce = /* @__PURE__ */ new WeakMap();
+const q = globalThis, ie = q.ShadowRoot && (q.ShadyCSS === void 0 || q.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, se = /* @__PURE__ */ Symbol(), ce = /* @__PURE__ */ new WeakMap();
 let ze = class {
   constructor(e, t, n) {
     if (this._$cssResult$ = !0, n !== se) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -17,17 +17,17 @@ let ze = class {
     return this.cssText;
   }
 };
-const Pe = (l) => new ze(typeof l == "string" ? l : l + "", void 0, se), O = (l, ...e) => {
+const Pe = (l) => new ze(typeof l == "string" ? l : l + "", void 0, se), N = (l, ...e) => {
   const t = l.length === 1 ? l[0] : e.reduce((n, i, o) => n + ((s) => {
     if (s._$cssResult$ === !0) return s.cssText;
     if (typeof s == "number") return s;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + s + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(i) + l[o + 1], l[0]);
   return new ze(t, l, se);
-}, Te = (l, e) => {
+}, Re = (l, e) => {
   if (ie) l.adoptedStyleSheets = e.map((t) => t instanceof CSSStyleSheet ? t : t.styleSheet);
   else for (const t of e) {
-    const n = document.createElement("style"), i = L.litNonce;
+    const n = document.createElement("style"), i = q.litNonce;
     i !== void 0 && n.setAttribute("nonce", i), n.textContent = t.cssText, l.appendChild(n);
   }
 }, he = ie ? (l) => l : (l) => l instanceof CSSStyleSheet ? ((e) => {
@@ -35,7 +35,7 @@ const Pe = (l) => new ze(typeof l == "string" ? l : l + "", void 0, se), O = (l,
   for (const n of e.cssRules) t += n.cssText;
   return Pe(t);
 })(l) : l;
-const { is: Ve, defineProperty: Re, getOwnPropertyDescriptor: He, getOwnPropertyNames: Ue, getOwnPropertySymbols: Ie, getPrototypeOf: Be } = Object, Y = globalThis, ue = Y.trustedTypes, We = ue ? ue.emptyScript : "", Ze = Y.reactiveElementPolyfillSupport, T = (l, e) => l, ne = { toAttribute(l, e) {
+const { is: Te, defineProperty: Ve, getOwnPropertyDescriptor: He, getOwnPropertyNames: Ue, getOwnPropertySymbols: Be, getPrototypeOf: Ie } = Object, K = globalThis, pe = K.trustedTypes, We = pe ? pe.emptyScript : "", Le = K.reactiveElementPolyfillSupport, R = (l, e) => l, ne = { toAttribute(l, e) {
   switch (e) {
     case Boolean:
       l = l ? We : null;
@@ -63,8 +63,8 @@ const { is: Ve, defineProperty: Re, getOwnPropertyDescriptor: He, getOwnProperty
       }
   }
   return t;
-} }, Se = (l, e) => !Ve(l, e), pe = { attribute: !0, type: String, converter: ne, reflect: !1, useDefault: !1, hasChanged: Se };
-Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), Y.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+} }, Se = (l, e) => !Te(l, e), ue = { attribute: !0, type: String, converter: ne, reflect: !1, useDefault: !1, hasChanged: Se };
+Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), K.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let C = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
@@ -72,10 +72,10 @@ let C = class extends HTMLElement {
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(e, t = pe) {
+  static createProperty(e, t = ue) {
     if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
       const n = /* @__PURE__ */ Symbol(), i = this.getPropertyDescriptor(e, n, t);
-      i !== void 0 && Re(this.prototype, e, i);
+      i !== void 0 && Ve(this.prototype, e, i);
     }
   }
   static getPropertyDescriptor(e, t, n) {
@@ -90,17 +90,17 @@ let C = class extends HTMLElement {
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(e) {
-    return this.elementProperties.get(e) ?? pe;
+    return this.elementProperties.get(e) ?? ue;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(T("elementProperties"))) return;
-    const e = Be(this);
+    if (this.hasOwnProperty(R("elementProperties"))) return;
+    const e = Ie(this);
     e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(T("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(T("properties"))) {
-      const t = this.properties, n = [...Ue(t), ...Ie(t)];
+    if (this.hasOwnProperty(R("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(R("properties"))) {
+      const t = this.properties, n = [...Ue(t), ...Be(t)];
       for (const i of n) this.createProperty(i, t[i]);
     }
     const e = this[Symbol.metadata];
@@ -146,7 +146,7 @@ let C = class extends HTMLElement {
   }
   createRenderRoot() {
     const e = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Te(e, this.constructor.elementStyles), e;
+    return Re(e, this.constructor.elementStyles), e;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((e) => e.hostConnected?.());
@@ -246,23 +246,23 @@ let C = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-C.elementStyles = [], C.shadowRootOptions = { mode: "open" }, C[T("elementProperties")] = /* @__PURE__ */ new Map(), C[T("finalized")] = /* @__PURE__ */ new Map(), Ze?.({ ReactiveElement: C }), (Y.reactiveElementVersions ??= []).push("2.1.2");
-const ae = globalThis, me = (l) => l, F = ae.trustedTypes, ge = F ? F.createPolicy("lit-html", { createHTML: (l) => l }) : void 0, Ae = "$lit$", k = `lit$${Math.random().toFixed(9).slice(2)}$`, Ee = "?" + k, Le = `<${Ee}>`, E = document, V = () => E.createComment(""), R = (l) => l === null || typeof l != "object" && typeof l != "function", oe = Array.isArray, qe = (l) => oe(l) || typeof l?.[Symbol.iterator] == "function", Q = `[ 	
-\f\r]`, P = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, fe = /-->/g, ve = />/g, S = RegExp(`>|${Q}(?:([^\\s"'>=/]+)(${Q}*=${Q}*(?:[^ 	
+C.elementStyles = [], C.shadowRootOptions = { mode: "open" }, C[R("elementProperties")] = /* @__PURE__ */ new Map(), C[R("finalized")] = /* @__PURE__ */ new Map(), Le?.({ ReactiveElement: C }), (K.reactiveElementVersions ??= []).push("2.1.2");
+const ae = globalThis, ge = (l) => l, J = ae.trustedTypes, me = J ? J.createPolicy("lit-html", { createHTML: (l) => l }) : void 0, Ae = "$lit$", k = `lit$${Math.random().toFixed(9).slice(2)}$`, Ee = "?" + k, Ze = `<${Ee}>`, E = document, T = () => E.createComment(""), V = (l) => l === null || typeof l != "object" && typeof l != "function", oe = Array.isArray, qe = (l) => oe(l) || typeof l?.[Symbol.iterator] == "function", ee = `[ 	
+\f\r]`, P = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, fe = /-->/g, ve = />/g, S = RegExp(`>|${ee}(?:([^\\s"'>=/]+)(${ee}*=${ee}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), $e = /'/g, _e = /"/g, je = /^(?:script|style|textarea|title)$/i, Ce = (l) => (e, ...t) => ({ _$litType$: l, strings: e, values: t }), a = Ce(1), v = Ce(2), M = /* @__PURE__ */ Symbol.for("lit-noChange"), c = /* @__PURE__ */ Symbol.for("lit-nothing"), be = /* @__PURE__ */ new WeakMap(), A = E.createTreeWalker(E, 129);
 function Me(l, e) {
   if (!oe(l) || !l.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return ge !== void 0 ? ge.createHTML(e) : e;
+  return me !== void 0 ? me.createHTML(e) : e;
 }
 const Ge = (l, e) => {
   const t = l.length - 1, n = [];
   let i, o = e === 2 ? "<svg>" : e === 3 ? "<math>" : "", s = P;
   for (let d = 0; d < t; d++) {
     const h = l[d];
-    let p, u, m = -1, $ = 0;
-    for (; $ < h.length && (s.lastIndex = $, u = s.exec(h), u !== null); ) $ = s.lastIndex, s === P ? u[1] === "!--" ? s = fe : u[1] !== void 0 ? s = ve : u[2] !== void 0 ? (je.test(u[2]) && (i = RegExp("</" + u[2], "g")), s = S) : u[3] !== void 0 && (s = S) : s === S ? u[0] === ">" ? (s = i ?? P, m = -1) : u[1] === void 0 ? m = -2 : (m = s.lastIndex - u[2].length, p = u[1], s = u[3] === void 0 ? S : u[3] === '"' ? _e : $e) : s === _e || s === $e ? s = S : s === fe || s === ve ? s = P : (s = S, i = void 0);
+    let u, p, g = -1, $ = 0;
+    for (; $ < h.length && (s.lastIndex = $, p = s.exec(h), p !== null); ) $ = s.lastIndex, s === P ? p[1] === "!--" ? s = fe : p[1] !== void 0 ? s = ve : p[2] !== void 0 ? (je.test(p[2]) && (i = RegExp("</" + p[2], "g")), s = S) : p[3] !== void 0 && (s = S) : s === S ? p[0] === ">" ? (s = i ?? P, g = -1) : p[1] === void 0 ? g = -2 : (g = s.lastIndex - p[2].length, u = p[1], s = p[3] === void 0 ? S : p[3] === '"' ? _e : $e) : s === _e || s === $e ? s = S : s === fe || s === ve ? s = P : (s = S, i = void 0);
     const _ = s === S && l[d + 1].startsWith("/>") ? " " : "";
-    o += s === P ? h + Le : m >= 0 ? (n.push(p), h.slice(0, m) + Ae + h.slice(m) + k + _) : h + k + (m === -2 ? d : _);
+    o += s === P ? h + Ze : g >= 0 ? (n.push(u), h.slice(0, g) + Ae + h.slice(g) + k + _) : h + k + (g === -2 ? d : _);
   }
   return [Me(l, o + (l[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), n];
 };
@@ -271,29 +271,29 @@ class H {
     let i;
     this.parts = [];
     let o = 0, s = 0;
-    const d = e.length - 1, h = this.parts, [p, u] = Ge(e, t);
-    if (this.el = H.createElement(p, n), A.currentNode = this.el.content, t === 2 || t === 3) {
-      const m = this.el.content.firstChild;
-      m.replaceWith(...m.childNodes);
+    const d = e.length - 1, h = this.parts, [u, p] = Ge(e, t);
+    if (this.el = H.createElement(u, n), A.currentNode = this.el.content, t === 2 || t === 3) {
+      const g = this.el.content.firstChild;
+      g.replaceWith(...g.childNodes);
     }
     for (; (i = A.nextNode()) !== null && h.length < d; ) {
       if (i.nodeType === 1) {
-        if (i.hasAttributes()) for (const m of i.getAttributeNames()) if (m.endsWith(Ae)) {
-          const $ = u[s++], _ = i.getAttribute(m).split(k), j = /([.?@])?(.*)/.exec($);
-          h.push({ type: 1, index: o, name: j[2], strings: _, ctor: j[1] === "." ? Je : j[1] === "?" ? Ye : j[1] === "@" ? Ke : K }), i.removeAttribute(m);
-        } else m.startsWith(k) && (h.push({ type: 6, index: o }), i.removeAttribute(m));
+        if (i.hasAttributes()) for (const g of i.getAttributeNames()) if (g.endsWith(Ae)) {
+          const $ = p[s++], _ = i.getAttribute(g).split(k), j = /([.?@])?(.*)/.exec($);
+          h.push({ type: 1, index: o, name: j[2], strings: _, ctor: j[1] === "." ? Je : j[1] === "?" ? Ye : j[1] === "@" ? Ke : Q }), i.removeAttribute(g);
+        } else g.startsWith(k) && (h.push({ type: 6, index: o }), i.removeAttribute(g));
         if (je.test(i.tagName)) {
-          const m = i.textContent.split(k), $ = m.length - 1;
+          const g = i.textContent.split(k), $ = g.length - 1;
           if ($ > 0) {
-            i.textContent = F ? F.emptyScript : "";
-            for (let _ = 0; _ < $; _++) i.append(m[_], V()), A.nextNode(), h.push({ type: 2, index: ++o });
-            i.append(m[$], V());
+            i.textContent = J ? J.emptyScript : "";
+            for (let _ = 0; _ < $; _++) i.append(g[_], T()), A.nextNode(), h.push({ type: 2, index: ++o });
+            i.append(g[$], T());
           }
         }
       } else if (i.nodeType === 8) if (i.data === Ee) h.push({ type: 2, index: o });
       else {
-        let m = -1;
-        for (; (m = i.data.indexOf(k, m + 1)) !== -1; ) h.push({ type: 7, index: o }), m += k.length - 1;
+        let g = -1;
+        for (; (g = i.data.indexOf(k, g + 1)) !== -1; ) h.push({ type: 7, index: o }), g += k.length - 1;
       }
       o++;
     }
@@ -303,11 +303,11 @@ class H {
     return n.innerHTML = e, n;
   }
 }
-function N(l, e, t = l, n) {
+function O(l, e, t = l, n) {
   if (e === M) return e;
   let i = n !== void 0 ? t._$Co?.[n] : t._$Cl;
-  const o = R(e) ? void 0 : e._$litDirective$;
-  return i?.constructor !== o && (i?._$AO?.(!1), o === void 0 ? i = void 0 : (i = new o(l), i._$AT(l, t, n)), n !== void 0 ? (t._$Co ??= [])[n] = i : t._$Cl = i), i !== void 0 && (e = N(l, i._$AS(l, e.values), i, n)), e;
+  const o = V(e) ? void 0 : e._$litDirective$;
+  return i?.constructor !== o && (i?._$AO?.(!1), o === void 0 ? i = void 0 : (i = new o(l), i._$AT(l, t, n)), n !== void 0 ? (t._$Co ??= [])[n] = i : t._$Cl = i), i !== void 0 && (e = O(l, i._$AS(l, e.values), i, n)), e;
 }
 class Fe {
   constructor(e, t) {
@@ -325,8 +325,8 @@ class Fe {
     let o = A.nextNode(), s = 0, d = 0, h = n[0];
     for (; h !== void 0; ) {
       if (s === h.index) {
-        let p;
-        h.type === 2 ? p = new U(o, o.nextSibling, this, e) : h.type === 1 ? p = new h.ctor(o, h.name, h.strings, this, e) : h.type === 6 && (p = new Xe(o, this, e)), this._$AV.push(p), h = n[++d];
+        let u;
+        h.type === 2 ? u = new U(o, o.nextSibling, this, e) : h.type === 1 ? u = new h.ctor(o, h.name, h.strings, this, e) : h.type === 6 && (u = new Qe(o, this, e)), this._$AV.push(u), h = n[++d];
       }
       s !== h?.index && (o = A.nextNode(), s++);
     }
@@ -356,7 +356,7 @@ class U {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = N(this, e, t), R(e) ? e === c || e == null || e === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : e !== this._$AH && e !== M && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : qe(e) ? this.k(e) : this._(e);
+    e = O(this, e, t), V(e) ? e === c || e == null || e === "" ? (this._$AH !== c && this._$AR(), this._$AH = c) : e !== this._$AH && e !== M && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : qe(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -365,7 +365,7 @@ class U {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== c && R(this._$AH) ? this._$AA.nextSibling.data = e : this.T(E.createTextNode(e)), this._$AH = e;
+    this._$AH !== c && V(this._$AH) ? this._$AA.nextSibling.data = e : this.T(E.createTextNode(e)), this._$AH = e;
   }
   $(e) {
     const { values: t, _$litType$: n } = e, i = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = H.createElement(Me(n.h, n.h[0]), this.options)), n);
@@ -383,20 +383,20 @@ class U {
     oe(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
     let n, i = 0;
-    for (const o of e) i === t.length ? t.push(n = new U(this.O(V()), this.O(V()), this, this.options)) : n = t[i], n._$AI(o), i++;
+    for (const o of e) i === t.length ? t.push(n = new U(this.O(T()), this.O(T()), this, this.options)) : n = t[i], n._$AI(o), i++;
     i < t.length && (this._$AR(n && n._$AB.nextSibling, i), t.length = i);
   }
   _$AR(e = this._$AA.nextSibling, t) {
     for (this._$AP?.(!1, !0, t); e !== this._$AB; ) {
-      const n = me(e).nextSibling;
-      me(e).remove(), e = n;
+      const n = ge(e).nextSibling;
+      ge(e).remove(), e = n;
     }
   }
   setConnected(e) {
     this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
   }
 }
-class K {
+class Q {
   get tagName() {
     return this.element.tagName;
   }
@@ -409,11 +409,11 @@ class K {
   _$AI(e, t = this, n, i) {
     const o = this.strings;
     let s = !1;
-    if (o === void 0) e = N(this, e, t, 0), s = !R(e) || e !== this._$AH && e !== M, s && (this._$AH = e);
+    if (o === void 0) e = O(this, e, t, 0), s = !V(e) || e !== this._$AH && e !== M, s && (this._$AH = e);
     else {
       const d = e;
-      let h, p;
-      for (e = o[0], h = 0; h < o.length - 1; h++) p = N(this, d[n + h], t, h), p === M && (p = this._$AH[h]), s ||= !R(p) || p !== this._$AH[h], p === c ? e = c : e !== c && (e += (p ?? "") + o[h + 1]), this._$AH[h] = p;
+      let h, u;
+      for (e = o[0], h = 0; h < o.length - 1; h++) u = O(this, d[n + h], t, h), u === M && (u = this._$AH[h]), s ||= !V(u) || u !== this._$AH[h], u === c ? e = c : e !== c && (e += (u ?? "") + o[h + 1]), this._$AH[h] = u;
     }
     s && !i && this.j(e);
   }
@@ -421,7 +421,7 @@ class K {
     e === c ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 }
-class Je extends K {
+class Je extends Q {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -429,7 +429,7 @@ class Je extends K {
     this.element[this.name] = e === c ? void 0 : e;
   }
 }
-class Ye extends K {
+class Ye extends Q {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -437,12 +437,12 @@ class Ye extends K {
     this.element.toggleAttribute(this.name, !!e && e !== c);
   }
 }
-class Ke extends K {
+class Ke extends Q {
   constructor(e, t, n, i, o) {
     super(e, t, n, i, o), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = N(this, e, t, 0) ?? c) === M) return;
+    if ((e = O(this, e, t, 0) ?? c) === M) return;
     const n = this._$AH, i = e === c && n !== c || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, o = e !== c && (n === c || i);
     i && this.element.removeEventListener(this.name, this, n), o && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
@@ -450,7 +450,7 @@ class Ke extends K {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
   }
 }
-class Xe {
+class Qe {
   constructor(e, t, n) {
     this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
   }
@@ -458,17 +458,17 @@ class Xe {
     return this._$AM._$AU;
   }
   _$AI(e) {
-    N(this, e);
+    O(this, e);
   }
 }
-const Qe = ae.litHtmlPolyfillSupport;
-Qe?.(H, U), (ae.litHtmlVersions ??= []).push("3.3.3");
+const Xe = ae.litHtmlPolyfillSupport;
+Xe?.(H, U), (ae.litHtmlVersions ??= []).push("3.3.3");
 const et = (l, e, t) => {
   const n = t?.renderBefore ?? e;
   let i = n._$litPart$;
   if (i === void 0) {
     const o = t?.renderBefore ?? null;
-    n._$litPart$ = i = new U(e.insertBefore(V(), o), o, void 0, t ?? {});
+    n._$litPart$ = i = new U(e.insertBefore(T(), o), o, void 0, t ?? {});
   }
   return i._$AI(l), i;
 };
@@ -502,9 +502,9 @@ tt?.({ LitElement: w });
 function nt(l) {
   return l === "thermis" ? v`<svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="THERMIS logo"><path d="M22 3c3 10-7 12-4 20 1-4 4-6 7-8 0 5 8 8 7 15C30 42 7 39 8 26 8 16 19 14 22 3Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 24c-7 7-4 12 1 12 6 0 7-7 2-10" fill="currentColor" opacity=".55"/></svg>` : v`<svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="AERIS logo"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 15h23c10 0 10-12 3-12-5 0-7 5-4 7"/><path d="M6 22h26c9 0 9 13 1 13-5 0-7-5-4-7"/><path d="M2 29h15c7 0 7 8 1 8"/></g></svg>`;
 }
-const it = O`
+const it = N`
 :host{font-size:15px}main{max-width:1600px;padding:26px 48px 64px}h1,h2,h3{font-family:var(--z-font)}h2{font-size:22px;letter-spacing:-.3px}.app-header{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:12px 26px;margin:0;background:var(--z-card);border-bottom:1px solid var(--z-border)}.brand{display:flex;align-items:center;gap:13px;flex-shrink:0}.brand-mark{display:block;width:34px;height:40px;color:var(--accent)}.brand h1{font-size:23px;letter-spacing:3px;line-height:1;margin:0;font-weight:650}.app-tabs{display:flex;gap:2px;align-items:center;flex:1;padding:0;margin:0;border:0;border-radius:0;background:none;min-width:0;overflow:auto}.app-tabs button{flex:0 0 auto;padding:12px 17px;border-radius:30px;font-size:15px;background:none;color:var(--z-text)}.app-tabs button.active{background:var(--z-text);color:var(--z-card);font-weight:600}.header-tools{display:flex;align-items:center;gap:12px;flex-shrink:0}.header-status{font-size:13px;border:1px solid var(--z-border);border-radius:24px;padding:9px 14px;white-space:nowrap}.header-refresh{min-height:36px;width:36px;padding:0;border-radius:50%;background:none}.version-details{position:relative}.version-details>summary{width:auto;height:auto;border:0;line-height:1.4;border-radius:6px;padding:7px 0;color:var(--z-muted);font-size:13px;font-weight:400;white-space:nowrap}.version-details[open]{grid-column:auto}.version-popover{position:absolute;z-index:10;right:0;top:100%;width:300px;max-width:80vw;padding:16px;background:var(--z-card);border:1px solid var(--z-border);border-radius:14px;box-shadow:0 8px 25px #0002;overflow-wrap:anywhere}.version-popover p{background:none;padding:0;margin:8px 0}.settings-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}.settings-nav{display:flex;flex-direction:column;gap:0;position:sticky;top:18px;max-height:calc(100vh - 40px);overflow-y:auto;border:1px solid var(--z-border);border-radius:20px;padding:10px;background:var(--z-card);margin:0;overflow-x:hidden;overflow-y:auto}.settings-nav button{flex:none;display:block;text-align:left;width:100%;padding:14px 15px;border:0;border-radius:12px;background:none;color:var(--z-text);white-space:normal;line-height:1.4}.settings-nav button strong{display:block;font-weight:500;font-size:15px}.settings-nav button small{display:block;font-size:12px;color:var(--z-muted);margin-top:2px}.settings-nav button.active{background:var(--z-text);color:var(--z-card)}.settings-nav button.active strong{font-weight:650}.settings-nav button.active small{color:inherit;opacity:.72}.settings-content{min-width:0}.settings-content>.card{padding:26px;border-radius:20px}.settings-content>.card>h2{margin-bottom:20px}.settings-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}.settings-top .search{margin:0;max-width:360px}.settings-top h2{margin-bottom:5px}.settings-top p{margin:0}.settings-tools{margin-bottom:18px}.settings-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0;margin-top:8px;border-top:1px solid var(--z-border)}.field{grid-template-columns:minmax(0,1fr) minmax(150px,240px);gap:24px;padding:22px 0;align-items:start}.field:first-of-type{padding-top:10px}.field:last-child{border-bottom:0}.field-copy{min-width:0}.field-title{display:flex;gap:9px;align-items:center;margin-bottom:7px;font-size:16px;font-weight:600}.field-title label{font-size:inherit;font-weight:inherit}.field-help{margin:0;color:var(--z-muted);font-size:14px;line-height:1.5}.field-default{display:block;color:var(--z-muted);font-size:12px;margin-top:6px}.field .reset-field{min-height:24px;padding:0;font-size:12px;color:var(--z-muted);background:none;border:0}.field-control{display:flex;align-items:start;gap:10px;justify-content:flex-end;min-width:0}.field-control>div{flex:1;min-width:0}.field-control .field-unit{padding-top:12px;color:var(--z-muted);font-size:13px;white-space:nowrap}.field-control input:not([type=checkbox]){text-align:right;min-height:44px}.field-control:has(input[type=checkbox])>div{flex:0 0 auto}.field-control input[type=checkbox]{margin-top:10px;appearance:none;width:42px;height:24px;border-radius:20px;background:var(--z-track);position:relative;cursor:pointer}.field-control input[type=checkbox]::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--z-muted);transition:transform .15s}.field-control input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}.field-control input[type=checkbox]:checked::after{transform:translateX(18px);background:#fff}.field-control ha-selector{display:block;width:100%}.field-info{display:inline-block}.field-info>summary{width:24px;height:24px;line-height:22px;border-color:#668eb8;color:#668eb8;font-family:serif;font-style:italic;font-weight:500}.field-info[open]{grid-column:auto}.field-info p{margin:8px 0;font-weight:400}.settings-content>.banner{margin-bottom:16px}.primary{background:var(--z-text);color:var(--z-card);border-color:var(--z-text)}
-.plan-details>summary{width:auto;height:auto;line-height:1.5;text-align:left;border:0;border-radius:0;font:600 16px var(--z-font);padding:4px 0}.plan-details[open]>summary{margin-bottom:20px}.plan-details>section{margin-top:16px}.shower-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.shower-summary .card{margin-bottom:0}.shower-plan .source-summary{margin-top:16px}@media(max-width:1150px){.app-header{gap:12px 20px}.app-tabs{order:3;flex-basis:100%}.header-tools{margin-left:auto}main{padding:24px}.settings-layout{grid-template-columns:220px minmax(0,1fr);gap:18px}}
+.plan-details>summary{width:auto;height:auto;line-height:1.5;text-align:left;border:0;border-radius:0;font:600 16px var(--z-font);padding:4px 0}.plan-details[open]>summary{margin-bottom:20px}.plan-details>section{margin-top:16px}.shower-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.shower-summary .card{margin-bottom:0}.shower-plan .source-summary{margin-top:16px}.weekday-choices{display:flex;flex-wrap:wrap;gap:8px}.weekday-choices label{display:flex;align-items:center;gap:5px}.weekday-choices input[type=checkbox]{appearance:auto;width:18px;height:18px;min-height:18px;margin:0;padding:0}.weekday-choices input[type=checkbox]::after{display:none}@media(max-width:1150px){.app-header{gap:12px 20px}.app-tabs{order:3;flex-basis:100%}.header-tools{margin-left:auto}main{padding:24px}.settings-layout{grid-template-columns:220px minmax(0,1fr);gap:18px}}
 @media(max-width:700px){.shower-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}.shower-summary .card{padding:12px}.shower-summary .value{font-size:20px}.shower-summary .muted{font-size:12px}.app-header{padding:14px 16px;flex-direction:row;align-items:center}.brand h1{font-size:20px}.brand-mark{width:29px;height:32px}.header-tools{gap:8px}.header-status{font-size:11px;padding:7px 9px}.header-refresh{display:none}.version-details>summary{font-size:12px}.app-tabs{gap:2px}.app-tabs button{padding:10px 13px;font-size:14px}main{padding:20px 14px 40px}.settings-layout{grid-template-columns:minmax(0,1fr);gap:18px}.settings-nav{position:static;flex-direction:row;overflow-x:auto;border-radius:14px;padding:5px;max-width:100%}.settings-nav button{flex:0 0 auto;width:auto;padding:10px 13px;white-space:nowrap}.settings-nav button small{display:none}.settings-nav button strong{font-size:13px}.settings-content>.card{padding:20px}.field{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0}.field>div{grid-column:1}.field-control{max-width:100%;justify-content:flex-start}.field-control>div{max-width:none}.field-control input:not([type=checkbox]){text-align:left}.settings-top{display:block}.settings-top .search{margin-top:16px;max-width:none}.field-title{font-size:15px}.settings-actions .primary{flex:1}.version-popover{right:0}}
 @media(max-width:390px){.header-status{max-width:100px;overflow:hidden;text-overflow:ellipsis}.app-header{gap:10px}.brand{gap:8px}.header-tools{gap:7px}.brand h1{font-size:18px;letter-spacing:2px}}
 `;
@@ -516,7 +516,7 @@ class st extends w {
     this.properties = { hass: { attribute: !1 }, entity: {}, busy: { state: !0 }, error: { state: !0 } };
   }
   static {
-    this.styles = O`:host{display:block;margin:16px 0}section{border:1px solid var(--z-border,#ddd);border-radius:12px;padding:16px}button{font:inherit;min-height:44px;padding:10px 14px;border:1px solid var(--z-border,#bbb);border-radius:8px;color:var(--z-text,#222);background:var(--z-card,#fff);cursor:pointer}button[aria-pressed=true]{border:2px solid var(--accent,#2082ad)}.actions{display:flex;flex-wrap:wrap;gap:8px}p{line-height:1.5}.error{color:#b00020}`;
+    this.styles = N`:host{display:block;margin:16px 0}section{border:1px solid var(--z-border,#ddd);border-radius:12px;padding:16px}button{font:inherit;min-height:44px;padding:10px 14px;border:1px solid var(--z-border,#bbb);border-radius:8px;color:var(--z-text,#222);background:var(--z-card,#fff);cursor:pointer}button[aria-pressed=true]{border:2px solid var(--accent,#2082ad)}.actions{display:flex;flex-wrap:wrap;gap:8px}p{line-height:1.5}.error{color:#b00020}`;
   }
   async apply(e) {
     const t = this.hass?.states[this.entity], n = t?.attributes.options;
@@ -545,7 +545,7 @@ class at extends w {
     this.properties = { hass: { attribute: !1 }, entities: { attribute: !1 }, cvEntities: { attribute: !1 }, cards: { state: !0 } };
   }
   static {
-    this.styles = O`:host{display:block}section{margin:18px 0;border:1px solid var(--z-border,#ddd);border-radius:14px;padding:18px}table{width:100%;border-collapse:collapse;font-size:13px;overflow-wrap:anywhere}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--z-border,#ddd)}.scroll{overflow:auto}p{line-height:1.5}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}`;
+    this.styles = N`:host{display:block}section{margin:18px 0;border:1px solid var(--z-border,#ddd);border-radius:14px;padding:18px}table{width:100%;border-collapse:collapse;font-size:13px;overflow-wrap:anywhere}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--z-border,#ddd)}.scroll{overflow:auto}p{line-height:1.5}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}`;
   }
   updated(e) {
     for (const n of this.cards) n.hass = this.hass;
@@ -581,7 +581,7 @@ class at extends w {
   }
 }
 customElements.get("aeris-context-sources") || customElements.define("aeris-context-sources", at);
-const ot = O`
+const ot = N`
   :host {
     --z-bg: #f4f5f2;
     --z-card: #ffffff;
@@ -656,16 +656,16 @@ const ot = O`
     --h-box: #202523;
     --h-pill: #191d1b;
   }
-`, rt = "Plan", lt = "Control", dt = "Savings", ct = "Settings", ht = "Diagnostics", ut = "Shadow Mode · automatic control off", pt = "Refresh", mt = "Connecting to Home Assistant…", gt = "Connection failed. Retry or check Diagnostics.", ft = "No zones configured. Add sources and zones in Settings.", vt = "Measured history", $t = "Prediction", _t = "No qualified prediction yet. Requires weather coverage and enough valid learning samples.", bt = "Outside", wt = "Current tariff", yt = "Presence", xt = "Shower", kt = "Vacation", zt = "Unknown", St = "Yes", At = "No", Et = "Temperature", jt = "Humidity", Ct = "CO₂", Mt = "VOC", Nt = "Proposed target", Ot = "Actual target", Dt = "Reason", Pt = "Blocked by", Tt = "Temporary proposal", Vt = "Duration (minutes)", Rt = "Apply", Ht = "Clear override", Ut = "Save settings", It = "Search settings", Bt = "Import configuration", Wt = "Restore defaults", Zt = "Zone", Lt = "Add zone", qt = "Remove", Gt = "Name", Ft = "Actuator", Jt = "Open window", Yt = "Select stages (low to high, comma separated)", Kt = "Number device minimum", Xt = "Number device maximum", Qt = "Area", en = "Device", tn = "Duration", nn = "Observed intervals only; this is not a complete day total.", sn = "Savings are not established yet. Reference model and uncertainty need calibration; no financial claim is made.", an = "Observed consumption today", on = "Known cost of observed intervals", rn = "Reference method", ln = "Download CSV", dn = "Anonymous diagnostics", cn = "Mode", hn = "Physical authority", un = "Source checks", pn = "Decision and action log", mn = "Automatic control off", gn = "No configured-source issues detected.", fn = "No action requests recorded.", vn = "Now", $n = "Source", _n = "Information", bn = "Unit", wn = "Initial value", yn = "Allowed range", xn = "Configuration imported in Shadow Mode.", kn = "Settings saved. Physical authority remains disabled.", zn = "Request failed", Sn = "Restore defaults? Source selections and zones will be cleared. History remains stored.", An = "No loaded integration entry. Add the integration under Devices & services.", En = "Future", jn = "Past", Cn = "Estimated sensible heat loss", Mn = "Outdoor air is drier", Nn = "Thermal learning", On = "samples", Dn = "Ready", Pn = "Not ready", Tn = "Observations and proposals", Vn = "Beta · observe and validate", Rn = "Tariff validity", Hn = "Available weather forecast", Un = "Existing manual override has priority.", In = "New zone", Bn = "Changing mode never arms physical control in this beta.", Wn = "Prediction is a simplified model, not an observed outcome. The band describes empirical rate spread.", Zn = { comfort: "Comfort period", night: "Night setback", away: "Confirmed absence", vacation: "Vacation", manual_override: "Manual override", summer: "Summer mode", open_window: "Open window", frost: "Frost protection", missing_temperature: "Temperature unavailable", air_quality: "Air quality priority", shower_or_humidity: "Shower, cooking or humidity demand", drying: "Drying in progress", dry: "Dry conditions confirmed", base_ventilation: "Necessary base ventilation", missing_sensors: "Sensor failure fallback", boost_limit_check_sensors: "Boost timer limit: check sensors", minimum_switch_interval: "Minimum switching interval", shadow: "Shadow mode", monitoring: "Monitoring", paused: "Paused", not_armed: "Physical authority not granted", advice: "Advice", automatic: "Automatic", sensor_unavailable_or_stale: "Missing or stale measurement", competing_controller: "Another controller owns this actuator", entity: "Sensor or manual price", zephyr: "ZEPHYR · all-in quarter prices", source_missing: "Source does not exist", source_unavailable: "Source unknown or unavailable", source_invalid: "Invalid value or unit", source_timestamp_invalid: "Invalid sample time", source_stale: "Last report too old", insufficient_sources: "Insufficient valid sources", analysis_only: "Observation only · excluded from control", simulation: "Simulation recorded", skipped: "Skipped", approval_required: "Awaiting choice", zephyr_current_price_missing: "ZEPHYR has no valid current price", zephyr_not_loaded_or_ambiguous: "No unique loaded ZEPHYR instance", zephyr_prices_invalid: "ZEPHYR price format unusable", notification_service_unavailable: "Phone notification service unavailable; use panel", notification_delivery_failed: "Phone notification failed; use panel", service_failed: "Service failed; authority revoked", source_jump: "Sudden measurement jump", source_flatline_suspected: "Unchanged for a long time; check source", source_outlier: "Outlier against agreeing peers", source_disagreement: "Sources disagree", shared_physical_source: "Same device; not counted twice", sustained_source_outage: "Sustained source outage", manual_control: "Manual control temporarily has priority", manual_user: "Manual user action", external_or_device: "External system or device control", none: "No external controller declared", unknown: "Unknown; review first", node_red: "Node-RED (declared)", other: "Other external system (declared)", observation_only: "Observation only", weekly_schedule: "Weekly schedule", predictive_start: "Learned preheating", predictive_stop: "Learned early stop", learning: "Learning", insufficient_response_samples: "More heating and cooling samples needed", insufficient_temperature_spread: "More temperature variation needed", model_not_identifiable: "Model parameters not yet identifiable", response_coefficients_unphysical: "Model does not yet satisfy physical constraints", heating: "Heating", loss: "Heat loss", wind_loss: "Wind-dependent loss", cloud_solar_proxy: "Solar proxy from clouds", insufficient_drying_samples: "More qualified drying observations needed", drying_conditions_changed: "Fan stage or observation coverage changed", drying_trend_unreliable: "No reliable drying trend yet", no_drying_episode: "No suitable wet episode yet", observed_drying: "Expected drying at current observed fan stage", shower_sensor: "Existing shower detection", humidity_inferred: "Inferred from humidity; shower not proven", observation_gap: "Observation gap", episode_timeout: "Episode exceeded four hours; check conditions", drying_slower_than_reference: "Drying slower than learned reference", ventilator_power_anomaly: "Abnormal power at the same fan stage", insufficient_complete_days: "Not enough complete comparable days", outliers_reduce_coverage: "Insufficient days after outlier checking", no_fit: "No usable reference model yet", nonpositive_slope: "Reference model not plausible yet", learn_stage_power_first: "Learning fan power by stage", phone: "Phone", panel: "Panel", pending: "Awaiting feedback", confirmed: "Actual target confirmed", unconfirmed: "Target not confirmed; check device", failed: "Service failed", authority_revoked: "Automatic authority will be revoked", existing_controllers_retained: "Existing controllers are retained", recorded_history_retained: "Recorded history is retained", learning_context_changed: "Model context changes; recalibration required", observe: "Observe only", planned_return: "Planned return", calendar: "Calendar", manual_operations: "Manual operations", manual_raised_with_advice: "Raised manually with advice", manual_raised_without_advice: "Raised manually without advice", proposals: "Advice proposals", accepted: "Accepted", expired: "No response / expired", external_journal_writer: "Another journal or export writer is active", export_outcome_uncertain: "Export receipt uncertain; verify worksheet", tariff_unavailable: "Tariff is not available yet", tariff_source_missing: "The selected tariff source is missing", tariff_unit_invalid: "The tariff source has an invalid unit", tariff_source_unavailable: "The tariff source is unavailable; no price is assumed", tariff_validity_unknown: "The tariff validity period is unknown or expired", tariff_value_invalid: "The tariff source has no valid amount", motion_supported: "Motion supported", external: "External source", motion_supported_shower: "Motion and wet evidence", shower_maximum_reached: "Maximum shower duration reached", shower_no_recent_motion: "No recent positive occupancy", shower_wet_evidence_ended: "Water/humidity rise ended", awaiting_motion: "No recent motion", awaiting_wet_evidence: "Insufficient wet evidence", shower_first: "Shower and humidity first", all_factors: "All factors" }, Ln = "Floor", qn = "Ground floor", Gn = "First floor", Fn = "Attic", Jn = "Unassigned", Yn = "Use this zone for control", Kn = "Control using these zones", Xn = "Empty selection: all enabled zones participate.", Qn = "Combine sensors", ei = "Mean", ti = "Median", ni = "Minimum valid sources", ii = "Maximum age per source in seconds. Stale or invalid sources are excluded. The average requires a quorum of valid sources. A high local humidity or CO₂ peak retains priority.", si = "Example: 20 Dec 2026 08:00. Start and end required; nonexistent or ambiguous DST times are rejected.", ai = "Choices in this panel only", oi = "Installed", ri = "Latest", li = "Update available", di = "Up to date", ci = "Marketplace version check unavailable", hi = "Release notes", ui = "Authority applies to this session. Restart, mode or configuration changes revoke it. Notifications require Execute before control. Shadow test choices remain simulations.", pi = "Shadow Mode · simulation only", mi = "Physical control without notifications", gi = "Physical control with actionable notifications", fi = "Active choice", vi = "Proposal", $i = "Shadow test", _i = "Simulate", bi = "Execute", wi = "Skip", yi = "Expires", xi = "Test actionable notification (simulation)", ki = "Included", zi = "Excluded", Si = "Sample age / allowed", Ai = "Electricity · ZEPHYR", Ei = "Physical control is enabled with the selected authority.", ji = "Display floor", Ci = "All floors", Mi = "Source confidence (lowest)", Ni = "Manual control until", Oi = "Next planned target", Di = "Preheat lead", Pi = "Room response", Ti = "Drying model", Vi = "completed wet episodes", Ri = "Learned drying time", Hi = "Forecast validation", Ui = "Within uncertainty band", Ii = "Controller/owner", Bi = "Reviewed", Wi = "Not reviewed", Zi = "Possible controllers", Li = "Resume program", qi = "Sources by room and floor", Gi = "spread", Fi = "Notification practice test", Ji = "Use a zone notification test. Simulate and Skip never change devices. Let a test expire too. Phone interaction is verified only after a response arrives from the phone.", Yi = "Submitted to notification service", Ki = "Simulation chosen", Xi = "Skip chosen", Qi = "Expired proposal", es = "Not tested", ts = "A successful notify call does not prove receipt on the phone. Panel and phone choices are recorded separately.", ns = "Proposed and observed execution", is = "Status", ss = "No automatic device commands have been sent. Manual control is tracked separately.", as = "Shower and wet episode history", os = "Peak", rs = "Drying time", ls = "Consumption and reference", ds = "Only complete days with sufficient meter, weather and context coverage qualify. Reference training uses earlier days with comparable presence and comfort. A difference is not proven savings; without a reference consumption profile the euro difference remains unknown.", cs = "qualified days", hs = "Reference difference", us = "Reference before", ps = "Reference uncertainty band", ms = "Validation without future training data", gs = "days", fs = "Day", vs = "Daily data coverage", $s = "Meter", _s = "Weather", bs = "Presence/comfort", ws = "Complete", ys = "Partial", xs = "Observed power by ventilation stage", ks = "Weekly schedule, return and ownership", zs = "Calendar for this zone", Ss = "Meaning of active calendar event", As = "Planned return", Es = "Return target", js = "External controller", Cs = "I reviewed this device’s controller ownership", Ms = "Observe-only is the default. An event means absence or comfort only when explicitly selected here. Dates use the Home Assistant timezone.", Ns = "Existing HA actions are checked by entity, group, device, area, floor and label. Declare Node-RED and other external systems yourself; unreviewed ownership blocks automatic control.", Os = "Zone weekly schedule", Ds = "Add schedule interval", Ps = "From", Ts = "Until", Vs = "Mon", Rs = "Tue", Hs = "Wed", Us = "Thu", Is = "Fri", Bs = "Sat", Ws = "Sun", Zs = "Setup wizard", Ls = "All settings", qs = "Sources", Gs = "Rooms", Fs = "Controllers", Js = "Source checks", Ys = "Impact", Ks = "The wizard proposes settings and enables nothing. Save explicitly to persist changes; automatic control remains off after saving.", Xs = "Discovered rooms and sources", Qs = "No suitable room sources found", ea = "Previous", ta = "Next", na = "items", ia = "Settings impact", sa = "Preview changes", aa = "No changes", oa = "Maintenance and attention", ra = "No maintenance signals from available observations.", la = "Thermostat · manual control", da = "This card controls the existing thermostat directly when you change a setting. Automatic THERMIS control is separate. Manual changes take priority.", ca = "Manual target", ha = "Set existing thermostat", ua = "Water consumption and shower", pa = "This is the whole-house water meter, not a dedicated shower measurement. The chart shows flow and both shower sources.", ma = "Water today", ga = "Water flow", fa = "Shower text status", va = "Shower detection", $a = { general: "General", advanced: "Advanced", sources: "Sources", tariffs: "Tariffs", comfort: "Comfort and planning", model: "Learning and reference", zones: "Zones", ventilation: "Ventilation", drying: "Drying", air_quality: "Air quality", physics: "House and airflow", airflow: "Airflow", safety: "Safety", journal: "Gas journal and export", previous_model: "Compare previous models", shower: "Shower inference and motion evidence" }, _a = {
+`, rt = "Plan", lt = "Control", dt = "Savings", ct = "Settings", ht = "Diagnostics", pt = "Shadow Mode · automatic control off", ut = "Refresh", gt = "Connecting to Home Assistant…", mt = "Connection failed. Retry or check Diagnostics.", ft = "No zones configured. Add sources and zones in Settings.", vt = "Measured history", $t = "Prediction", _t = "No qualified prediction yet. Requires weather coverage and enough valid learning samples.", bt = "Outside", wt = "Current tariff", yt = "Presence", xt = "Shower", kt = "Vacation", zt = "Unknown", St = "Yes", At = "No", Et = "Temperature", jt = "Humidity", Ct = "CO₂", Mt = "VOC", Ot = "Proposed target", Nt = "Actual target", Dt = "Reason", Pt = "Blocked by", Rt = "Temporary proposal", Tt = "Duration (minutes)", Vt = "Apply", Ht = "Clear override", Ut = "Save settings", Bt = "Search settings", It = "Import configuration", Wt = "Restore defaults", Lt = "Zone", Zt = "Add zone", qt = "Remove", Gt = "Name", Ft = "Actuator", Jt = "Open window", Yt = "Select stages (low to high, comma separated)", Kt = "Number device minimum", Qt = "Number device maximum", Xt = "Area", en = "Device", tn = "Duration", nn = "Observed intervals only; this is not a complete day total.", sn = "Savings are not established yet. Reference model and uncertainty need calibration; no financial claim is made.", an = "Observed consumption today", on = "Known cost of observed intervals", rn = "Reference method", ln = "Download CSV", dn = "Anonymous diagnostics", cn = "Mode", hn = "Physical authority", pn = "Source checks", un = "Decision and action log", gn = "Automatic control off", mn = "No configured-source issues detected.", fn = "No action requests recorded.", vn = "Now", $n = "Source", _n = "Information", bn = "Unit", wn = "Initial value", yn = "Allowed range", xn = "Configuration imported in Shadow Mode.", kn = "Settings saved. Physical authority remains disabled.", zn = "Request failed", Sn = "Restore defaults? Source selections and zones will be cleared. History remains stored.", An = "No loaded integration entry. Add the integration under Devices & services.", En = "Future", jn = "Past", Cn = "Estimated sensible heat loss", Mn = "Outdoor air is drier", On = "Thermal learning", Nn = "samples", Dn = "Ready", Pn = "Not ready", Rn = "Observations and proposals", Tn = "Beta · observe and validate", Vn = "Tariff validity", Hn = "Available weather forecast", Un = "Existing manual override has priority.", Bn = "New zone", In = "Changing mode never arms physical control in this beta.", Wn = "Prediction is a simplified model, not an observed outcome. The band describes empirical rate spread.", Ln = { comfort: "Comfort period", night: "Night setback", away: "Confirmed absence", vacation: "Vacation", manual_override: "Manual override", summer: "Summer mode", open_window: "Open window", frost: "Frost protection", missing_temperature: "Temperature unavailable", air_quality: "Air quality priority", shower_or_humidity: "Shower, cooking or humidity demand", drying: "Drying in progress", dry: "Dry conditions confirmed", base_ventilation: "Necessary base ventilation", missing_sensors: "Sensor failure fallback", boost_limit_check_sensors: "Boost timer limit: check sensors", minimum_switch_interval: "Minimum switching interval", shadow: "Shadow mode", monitoring: "Monitoring", paused: "Paused", not_armed: "Physical authority not granted", advice: "Advice", automatic: "Automatic", sensor_unavailable_or_stale: "Missing or stale measurement", competing_controller: "Another controller owns this actuator", entity: "Sensor or manual price", zephyr: "ZEPHYR · all-in quarter prices", source_missing: "Source does not exist", source_unavailable: "Source unknown or unavailable", source_invalid: "Invalid value or unit", source_timestamp_invalid: "Invalid sample time", source_stale: "Last report too old", insufficient_sources: "Insufficient valid sources", analysis_only: "Observation only · excluded from control", simulation: "Simulation recorded", skipped: "Skipped", approval_required: "Awaiting choice", zephyr_current_price_missing: "ZEPHYR has no valid current price", zephyr_not_loaded_or_ambiguous: "No unique loaded ZEPHYR instance", zephyr_prices_invalid: "ZEPHYR price format unusable", notification_service_unavailable: "Phone notification service unavailable; use panel", notification_delivery_failed: "Phone notification failed; use panel", service_failed: "Service failed; authority revoked", source_jump: "Sudden measurement jump", source_flatline_suspected: "Unchanged for a long time; check source", source_outlier: "Outlier against agreeing peers", source_disagreement: "Sources disagree", shared_physical_source: "Same device; not counted twice", sustained_source_outage: "Sustained source outage", manual_control: "Manual control temporarily has priority", manual_user: "Manual user action", external_or_device: "External system or device control", none: "No external controller declared", unknown: "Unknown; review first", node_red: "Node-RED (declared)", other: "Other external system (declared)", observation_only: "Observation only", weekly_schedule: "Weekly schedule", predictive_start: "Learned preheating", predictive_stop: "Learned early stop", learning: "Learning", insufficient_response_samples: "More heating and cooling samples needed", insufficient_temperature_spread: "More temperature variation needed", model_not_identifiable: "Model parameters not yet identifiable", response_coefficients_unphysical: "Model does not yet satisfy physical constraints", heating: "Heating", loss: "Heat loss", wind_loss: "Wind-dependent loss", cloud_solar_proxy: "Solar proxy from clouds", insufficient_drying_samples: "More qualified drying observations needed", drying_conditions_changed: "Fan stage or observation coverage changed", drying_trend_unreliable: "No reliable drying trend yet", no_drying_episode: "No suitable wet episode yet", observed_drying: "Expected drying at current observed fan stage", shower_sensor: "Existing shower detection", humidity_inferred: "Inferred from humidity; shower not proven", observation_gap: "Observation gap", episode_timeout: "Episode exceeded four hours; check conditions", drying_slower_than_reference: "Drying slower than learned reference", ventilator_power_anomaly: "Abnormal power at the same fan stage", insufficient_complete_days: "Not enough complete comparable days", outliers_reduce_coverage: "Insufficient days after outlier checking", no_fit: "No usable reference model yet", nonpositive_slope: "Reference model not plausible yet", learn_stage_power_first: "Learning fan power by stage", phone: "Phone", panel: "Panel", pending: "Awaiting feedback", confirmed: "Actual target confirmed", unconfirmed: "Target not confirmed; check device", failed: "Service failed", authority_revoked: "Automatic authority will be revoked", existing_controllers_retained: "Existing controllers are retained", recorded_history_retained: "Recorded history is retained", learning_context_changed: "Model context changes; recalibration required", observe: "Observe only", planned_return: "Planned return", calendar: "Calendar", manual_operations: "Manual operations", manual_raised_with_advice: "Raised manually with advice", manual_raised_without_advice: "Raised manually without advice", proposals: "Advice proposals", accepted: "Accepted", expired: "No response / expired", external_journal_writer: "Another journal or export writer is active", export_outcome_uncertain: "Export receipt uncertain; verify worksheet", tariff_unavailable: "Tariff is not available yet", tariff_source_missing: "The selected tariff source is missing", tariff_unit_invalid: "The tariff source has an invalid unit", tariff_source_unavailable: "The tariff source is unavailable; no price is assumed", tariff_validity_unknown: "The tariff validity period is unknown or expired", tariff_value_invalid: "The tariff source has no valid amount", motion_supported: "Motion supported", external: "External source", motion_supported_shower: "Motion and wet evidence", shower_maximum_reached: "Maximum shower duration reached", shower_no_recent_motion: "No recent positive occupancy", shower_wet_evidence_ended: "Water/humidity rise ended", awaiting_motion: "No recent motion", awaiting_wet_evidence: "Insufficient wet evidence", shower_first: "Shower and humidity first", all_factors: "All factors", configured: "Configured presence source", person_with_motion: "Person with supporting motion" }, Zn = "Floor", qn = "Ground floor", Gn = "First floor", Fn = "Attic", Jn = "Unassigned", Yn = "Use this zone for control", Kn = "Control using these zones", Qn = "Empty selection: all enabled zones participate.", Xn = "Combine sensors", ei = "Mean", ti = "Median", ni = "Minimum valid sources", ii = "Maximum age per source in seconds. Stale or invalid sources are excluded. The average requires a quorum of valid sources. A high local humidity or CO₂ peak retains priority.", si = "Example: 20 Dec 2026 08:00. Start and end required; nonexistent or ambiguous DST times are rejected.", ai = "Choices in this panel only", oi = "Installed", ri = "Latest", li = "Update available", di = "Up to date", ci = "Marketplace version check unavailable", hi = "Release notes", pi = "Authority applies to this session. Restart, mode or configuration changes revoke it. Notifications require Execute before control. Shadow test choices remain simulations.", ui = "Shadow Mode · simulation only", gi = "Physical control without notifications", mi = "Physical control with actionable notifications", fi = "Active choice", vi = "Proposal", $i = "Shadow test", _i = "Simulate", bi = "Execute", wi = "Skip", yi = "Expires", xi = "Test actionable notification (simulation)", ki = "Included", zi = "Excluded", Si = "Sample age / allowed", Ai = "Electricity · ZEPHYR", Ei = "Physical control is enabled with the selected authority.", ji = "Display floor", Ci = "All floors", Mi = "Source confidence (lowest)", Oi = "Manual control until", Ni = "Next planned target", Di = "Preheat lead", Pi = "Room response", Ri = "Drying model", Ti = "completed wet episodes", Vi = "Learned drying time", Hi = "Forecast validation", Ui = "Within uncertainty band", Bi = "Controller/owner", Ii = "Reviewed", Wi = "Not reviewed", Li = "Possible controllers", Zi = "Resume program", qi = "Sources by room and floor", Gi = "spread", Fi = "Notification practice test", Ji = "Use a zone notification test. Simulate and Skip never change devices. Let a test expire too. Phone interaction is verified only after a response arrives from the phone.", Yi = "Submitted to notification service", Ki = "Simulation chosen", Qi = "Skip chosen", Xi = "Expired proposal", es = "Not tested", ts = "A successful notify call does not prove receipt on the phone. Panel and phone choices are recorded separately.", ns = "Proposed and observed execution", is = "Status", ss = "No automatic device commands have been sent. Manual control is tracked separately.", as = "Shower and wet episode history", os = "Peak", rs = "Drying time", ls = "Consumption and reference", ds = "Only complete days with sufficient meter, weather and context coverage qualify. Reference training uses earlier days with comparable presence and comfort. A difference is not proven savings; without a reference consumption profile the euro difference remains unknown.", cs = "qualified days", hs = "Reference difference", ps = "Reference before", us = "Reference uncertainty band", gs = "Validation without future training data", ms = "days", fs = "Day", vs = "Daily data coverage", $s = "Meter", _s = "Weather", bs = "Presence/comfort", ws = "Complete", ys = "Partial", xs = "Observed power by ventilation stage", ks = "Weekly schedule, return and ownership", zs = "Calendar for this zone", Ss = "Meaning of active calendar event", As = "Planned return", Es = "Return target", js = "External controller", Cs = "I reviewed this device’s controller ownership", Ms = "Observe-only is the default. An event means absence or comfort only when explicitly selected here. Dates use the Home Assistant timezone.", Os = "Existing HA actions are checked by entity, group, device, area, floor and label. Declare Node-RED and other external systems yourself; unreviewed ownership blocks automatic control.", Ns = "Zone weekly schedule", Ds = "Add schedule interval", Ps = "From", Rs = "Until", Ts = "Mon", Vs = "Tue", Hs = "Wed", Us = "Thu", Bs = "Fri", Is = "Sat", Ws = "Sun", Ls = "Setup wizard", Zs = "All settings", qs = "Sources", Gs = "Rooms", Fs = "Controllers", Js = "Source checks", Ys = "Impact", Ks = "The wizard proposes settings and enables nothing. Save explicitly to persist changes; automatic control remains off after saving.", Qs = "Discovered rooms and sources", Xs = "No suitable room sources found", ea = "Previous", ta = "Next", na = "items", ia = "Settings impact", sa = "Preview changes", aa = "No changes", oa = "Maintenance and attention", ra = "No maintenance signals from available observations.", la = "Thermostat · manual control", da = "This card controls the existing thermostat directly when you change a setting. Automatic THERMIS control is separate. Manual changes take priority.", ca = "Manual target", ha = "Set existing thermostat", pa = "Water consumption and shower", ua = "This is the whole-house water meter, not a dedicated shower measurement. The chart shows flow and both shower sources.", ga = "Water today", ma = "Water flow", fa = "Shower text status", va = "Shower detection", $a = { general: "General", advanced: "Advanced", sources: "Sources", tariffs: "Tariffs", comfort: "Comfort and planning", model: "Learning and reference", zones: "Zones", ventilation: "Ventilation", drying: "Drying", air_quality: "Air quality", physics: "House and airflow", airflow: "Airflow", safety: "Safety", journal: "Gas journal and export", previous_model: "Compare previous models", shower: "Shower inference and motion evidence", presence: "Presence", decision_log: "Decision log and spreadsheet" }, _a = {
   plan: rt,
   control: lt,
   savings: dt,
   settings: ct,
   diagnostics: ht,
-  shadow: ut,
-  refresh: pt,
-  loading: mt,
-  error: gt,
+  shadow: pt,
+  refresh: ut,
+  loading: gt,
+  error: mt,
   empty: ft,
   observed: vt,
   predicted: $t,
@@ -682,29 +682,29 @@ const ot = O`
   humidity: jt,
   co2: Ct,
   voc: Mt,
-  desired: Nt,
-  actual: Ot,
+  desired: Ot,
+  actual: Nt,
   reason: Dt,
   blocked: Pt,
-  override: Tt,
-  minutes: Vt,
-  apply: Rt,
+  override: Rt,
+  minutes: Tt,
+  apply: Vt,
   clear: Ht,
   save: Ut,
-  search: It,
+  search: Bt,
   export: "Export configuration",
-  import_config: Bt,
+  import_config: It,
   reset: Wt,
-  zone: Zt,
-  add: Lt,
+  zone: Lt,
+  add: Zt,
   remove: qt,
   name: Gt,
   actuator: Ft,
   window: Jt,
   select_options: Yt,
   number_min: Kt,
-  number_max: Xt,
-  area: Qt,
+  number_max: Qt,
+  area: Xt,
   device: en,
   duration: tn,
   coverage: nn,
@@ -716,10 +716,10 @@ const ot = O`
   diagnostic_export: dn,
   mode: cn,
   armed: hn,
-  issues: un,
-  events: pn,
-  safe: mn,
-  no_issues: gn,
+  issues: pn,
+  events: un,
+  safe: gn,
+  no_issues: mn,
   no_events: fn,
   now: vn,
   source: $n,
@@ -736,28 +736,28 @@ const ot = O`
   past: jn,
   heat_loss: Cn,
   drying: Mn,
-  model: Nn,
-  samples: On,
+  model: On,
+  samples: Nn,
   ready: Dn,
   not_ready: Pn,
-  table: Tn,
-  beta: Vn,
-  tariff_period: Rn,
+  table: Rn,
+  beta: Tn,
+  tariff_period: Vn,
   weather: Hn,
   manual: Un,
-  default_name: In,
-  mode_notice: Bn,
+  default_name: Bn,
+  mode_notice: In,
   forecast_disclaimer: Wn,
-  reasons: Zn,
-  floor: Ln,
+  reasons: Ln,
+  floor: Zn,
   begane_grond: qn,
   eerste_verdieping: Gn,
   zolder: Fn,
   unassigned: Jn,
   control_enabled: Yn,
   control_zones: Kn,
-  all_when_empty: Xn,
-  aggregation: Qn,
+  all_when_empty: Qn,
+  aggregation: Xn,
   mean: ei,
   median: ti,
   minimum_sources: ni,
@@ -770,10 +770,10 @@ const ot = O`
   up_to_date: di,
   version_unavailable: ci,
   release_notes: hi,
-  authority_help: ui,
-  authority_shadow: pi,
-  authority_without_notifications: mi,
-  authority_with_notifications: gi,
+  authority_help: pi,
+  authority_shadow: ui,
+  authority_without_notifications: gi,
+  authority_with_notifications: mi,
   active_authority: fi,
   proposal: vi,
   simulation: $i,
@@ -790,28 +790,28 @@ const ot = O`
   display_floor: ji,
   all_floors: Ci,
   source_confidence: Mi,
-  manual_until: Ni,
-  next_target: Oi,
+  manual_until: Oi,
+  next_target: Ni,
   preheat_lead: Di,
   response_model: Pi,
-  drying_model: Ti,
-  completed_episodes: Vi,
-  learned_tail: Ri,
+  drying_model: Ri,
+  completed_episodes: Ti,
+  learned_tail: Vi,
   forecast_validation: Hi,
   band_coverage: Ui,
-  control_owner: Ii,
-  reviewed: Bi,
+  control_owner: Bi,
+  reviewed: Ii,
   not_reviewed: Wi,
-  uncertain_targets: Zi,
-  resume_program: Li,
+  uncertain_targets: Li,
+  resume_program: Zi,
   source_overview: qi,
   spread: Gi,
   practice: Fi,
   practice_help: Ji,
   practice_sent: Yi,
   practice_accepted: Ki,
-  practice_skipped: Xi,
-  practice_expired: Qi,
+  practice_skipped: Qi,
+  practice_expired: Xi,
   not_tested: es,
   phone_delivery_meaning: ts,
   action_verification: ns,
@@ -824,10 +824,10 @@ const ot = O`
   reference_help: ds,
   qualified_days: cs,
   reference_difference: hs,
-  reference_before: us,
-  reference_band: ps,
-  walk_forward: ms,
-  days: gs,
+  reference_before: ps,
+  reference_band: us,
+  walk_forward: gs,
+  days: ms,
   day: fs,
   data_coverage: vs,
   meter_coverage: $s,
@@ -844,28 +844,28 @@ const ot = O`
   external_controller: js,
   ownership_reviewed: Cs,
   calendar_help: Ms,
-  ownership_help: Ns,
-  weekly_schedule: Os,
+  ownership_help: Os,
+  weekly_schedule: Ns,
   add_schedule: Ds,
   from: Ps,
-  until: Ts,
-  mon: Vs,
-  tue: Rs,
+  until: Rs,
+  mon: Ts,
+  tue: Vs,
   wed: Hs,
   thu: Us,
-  fri: Is,
-  sat: Bs,
+  fri: Bs,
+  sat: Is,
   sun: Ws,
-  setup_wizard: Zs,
-  all_settings: Ls,
+  setup_wizard: Ls,
+  all_settings: Zs,
   wizard_sources: qs,
   wizard_zones: Gs,
   wizard_owners: Fs,
   wizard_check: Js,
   wizard_review: Ys,
   wizard_unsaved: Ks,
-  discovered_rooms: Xs,
-  no_candidates: Qs,
+  discovered_rooms: Qs,
+  no_candidates: Xs,
   previous: ea,
   next: ta,
   items: na,
@@ -878,14 +878,14 @@ const ot = O`
   direct_thermostat_help: da,
   manual_temperature: ca,
   set_existing_thermostat: ha,
-  water_consumption: ua,
-  household_water_help: pa,
-  water_today: ma,
-  water_flow: ga,
+  water_consumption: pa,
+  household_water_help: ua,
+  water_today: ga,
+  water_flow: ma,
   shower_status: fa,
   shower_detection: va,
   groups: $a
-}, ba = "Plan", wa = "Regeling", ya = "Besparing", xa = "Instellingen", ka = "Diagnose", za = "Shadow Mode · automatische aansturing uit", Sa = "Vernieuwen", Aa = "Verbinden met Home Assistant…", Ea = "Verbinding mislukt. Probeer opnieuw of controleer Diagnose.", ja = "Nog geen zones ingesteld. Voeg bronnen en zones toe via Instellingen.", Ca = "Gemeten historie", Ma = "Voorspelling", Na = "Nog geen onderbouwde voorspelling. Weersgegevens en voldoende geldige leermonsters zijn vereist.", Oa = "Buiten", Da = "Actueel tarief", Pa = "Aanwezigheid", Ta = "Douche", Va = "Vakantie", Ra = "Onbekend", Ha = "Ja", Ua = "Nee", Ia = "Temperatuur", Ba = "Vochtigheid", Wa = "CO₂", Za = "VOC", La = "Voorgesteld doel", qa = "Werkelijk doel", Ga = "Reden", Fa = "Geblokkeerd door", Ja = "Tijdelijk voorstel", Ya = "Duur (minuten)", Ka = "Toepassen", Xa = "Override opheffen", Qa = "Instellingen opslaan", eo = "Instellingen zoeken", to = "Configuratie importeren", no = "Standaardwaarden herstellen", io = "Zone", so = "Zone toevoegen", ao = "Verwijderen", oo = "Naam", ro = "Apparaat voor aansturing", lo = "Open raam", co = "Select-standen (laag naar hoog, met komma’s)", ho = "Minimum number-apparaat", uo = "Maximum number-apparaat", po = "Ruimte", mo = "Apparaat", go = "Duur", fo = "Alleen geobserveerde intervallen; dit is geen volledig dagtotaal.", vo = "Besparing is nog niet vastgesteld. Het referentiemodel en de onzekerheid moeten worden gekalibreerd; er wordt geen financiële claim gedaan.", $o = "Geobserveerd verbruik vandaag", _o = "Bekende kosten van geobserveerde intervallen", bo = "Referentiemethode", wo = "CSV downloaden", yo = "Anonieme diagnose", xo = "Bedrijfsmodus", ko = "Fysieke aanstuurbevoegdheid", zo = "Broncontroles", So = "Beslissingen en acties", Ao = "Automatische aansturing uit", Eo = "Geen problemen bij geconfigureerde bronnen gevonden.", jo = "Nog geen aanstuurverzoeken vastgelegd.", Co = "Nu", Mo = "Bron", No = "Informatie", Oo = "Eenheid", Do = "Beginwaarde", Po = "Toegestaan bereik", To = "Configuratie geïmporteerd in Shadow Mode.", Vo = "Instellingen opgeslagen. Fysieke aansturing blijft geblokkeerd.", Ro = "Verzoek mislukt", Ho = "Standaardwaarden herstellen? Bronselecties en zones worden gewist. Historie blijft bewaard.", Uo = "Geen geladen integratie. Voeg deze toe via Apparaten & diensten.", Io = "Toekomst", Bo = "Verleden", Wo = "Geschat voelbaar warmteverlies", Zo = "Buitenlucht is droger", Lo = "Thermisch leren", qo = "monsters", Go = "Gereed", Fo = "Nog niet gereed", Jo = "Metingen en voorstellen", Yo = "Bèta · observeren en valideren", Ko = "Tarief geldig", Xo = "Beschikbare weersverwachting", Qo = "Bestaande handmatige override houdt voorrang.", er = "Nieuwe zone", tr = "Een andere modus geeft in deze bèta nooit fysieke aanstuurbevoegdheid.", nr = "Voorspelling uit een vereenvoudigd model, geen meting. De band toont empirische spreiding in geleerde snelheden.", ir = { comfort: "Comfortperiode", night: "Nachtverlaging", away: "Bevestigd afwezig", vacation: "Vakantie", manual_override: "Handmatige override", summer: "Zomerstand", open_window: "Open raam", frost: "Vorstbescherming", missing_temperature: "Temperatuur ontbreekt", air_quality: "Luchtkwaliteit heeft voorrang", shower_or_humidity: "Douche, koken of vochtvraag", drying: "Badkamer droogt", dry: "Droge toestand bevestigd", base_ventilation: "Noodzakelijke basisventilatie", missing_sensors: "Terugval bij sensorstoring", boost_limit_check_sensors: "Boosttimer bereikt: controleer sensoren", minimum_switch_interval: "Minimale schakeltijd", shadow: "Shadow Mode", monitoring: "Monitoring", paused: "Gepauzeerd", not_armed: "Geen fysieke aanstuurbevoegdheid", advice: "Advies", automatic: "Automatisch", sensor_unavailable_or_stale: "Ontbrekende of oude meting", competing_controller: "Andere regeling bezit dit apparaat", entity: "Sensor of handmatige prijs", zephyr: "ZEPHYR · all-in kwartierprijzen", source_missing: "Bron bestaat niet", source_unavailable: "Bron is onbekend of niet beschikbaar", source_invalid: "Ongeldige waarde of eenheid", source_timestamp_invalid: "Ongeldige meettijd", source_stale: "Laatste rapportage is te oud", insufficient_sources: "Onvoldoende geldige bronnen", analysis_only: "Alleen meten · telt niet mee voor sturing", simulation: "Simulatie geregistreerd", skipped: "Overgeslagen", approval_required: "Wacht op keuze", zephyr_current_price_missing: "ZEPHYR heeft geen geldig actueel tarief", zephyr_not_loaded_or_ambiguous: "Geen unieke geladen ZEPHYR-installatie", zephyr_prices_invalid: "ZEPHYR-prijzen niet bruikbaar", notification_service_unavailable: "Telefoonnotificatiedienst niet beschikbaar; gebruik paneel", notification_delivery_failed: "Telefoonnotificatie mislukt; gebruik paneel", service_failed: "Aanroep mislukt; bevoegdheid ingetrokken", source_jump: "Plotselinge meetsprong", source_flatline_suspected: "Langdurig exact gelijk; controleer bron", source_outlier: "Uitschieter tegenover overeenstemmende bronnen", source_disagreement: "Bronnen verschillen sterk", shared_physical_source: "Zelfde apparaat; niet dubbel meegeteld", sustained_source_outage: "Bron langdurig onbruikbaar", manual_control: "Handbediening heeft tijdelijk voorrang", manual_user: "Handmatig door gebruiker", external_or_device: "Ander systeem of apparaatbediening", none: "Geen externe regeling opgegeven", unknown: "Onbekend; eerst controleren", node_red: "Node-RED (opgegeven)", other: "Ander extern systeem (opgegeven)", observation_only: "Alleen meten", weekly_schedule: "Weekprogramma", predictive_start: "Geleerd voorverwarmen", predictive_stop: "Geleerd eerder stoppen", learning: "Nog aan het leren", insufficient_response_samples: "Meer opwarm- en afkoelmetingen nodig", insufficient_temperature_spread: "Meer variatie in temperatuur nodig", model_not_identifiable: "Modelparameters nog niet onderscheidbaar", response_coefficients_unphysical: "Model voldoet nog niet aan natuurkundige grenzen", heating: "Verwarming", loss: "Warmteverlies", wind_loss: "Windafhankelijk verlies", cloud_solar_proxy: "Zonbenadering uit bewolking", insufficient_drying_samples: "Meer betrouwbare droogmetingen nodig", drying_conditions_changed: "Ventilatiestand of meetdekking veranderde", drying_trend_unreliable: "Nog geen betrouwbare droogtrend", no_drying_episode: "Nog geen geschikte vocht-episode", observed_drying: "Verwachte daling bij huidige gemeten ventilatie", shower_sensor: "Bestaande douche-detectie", humidity_inferred: "Afgeleid uit vocht; douche niet bewezen", observation_gap: "Onderbroken meetreeks", episode_timeout: "Episode langer dan vier uur; controle nodig", drying_slower_than_reference: "Drogen duurt langer dan de geleerde referentie", ventilator_power_anomaly: "Afwijkend ventilatorvermogen bij dezelfde stand", insufficient_complete_days: "Nog onvoldoende volledige, vergelijkbare dagen", outliers_reduce_coverage: "Te weinig dagen na uitschietercontrole", no_fit: "Nog geen bruikbaar referentiemodel", nonpositive_slope: "Referentiemodel nog niet plausibel", learn_stage_power_first: "Ventilatorvermogen per stand wordt nog geleerd", phone: "Telefoon", panel: "Paneel", pending: "Wacht op terugmelding", confirmed: "Werkelijke instelling bevestigd", unconfirmed: "Instelling niet bevestigd; controleer apparaat", failed: "Aanroep mislukt", authority_revoked: "Automatische bevoegdheid wordt ingetrokken", existing_controllers_retained: "Bestaande regelingen blijven bestaan", recorded_history_retained: "Gemeten historie blijft bewaard", learning_context_changed: "Modelcontext verandert; nieuwe kalibratie nodig", observe: "Alleen observeren", planned_return: "Geplande thuiskomst", calendar: "Agenda", manual_operations: "Handmatige bedieningen", manual_raised_with_advice: "Zelf hoger gezet met advies", manual_raised_without_advice: "Zelf hoger gezet zonder advies", proposals: "Adviesvoorstellen", accepted: "Geaccepteerd", expired: "Geen reactie / verlopen", external_journal_writer: "Andere dagboek- of exportschrijver actief", export_outcome_uncertain: "Exportontvangst onzeker; controleer werkblad", tariff_unavailable: "Tarief nog niet beschikbaar", tariff_source_missing: "De ingestelde tariefbron ontbreekt", tariff_unit_invalid: "De tariefbron heeft een onjuiste eenheid", tariff_source_unavailable: "De tariefbron is nog niet beschikbaar; er wordt geen prijs aangenomen", tariff_validity_unknown: "De geldigheidsperiode van dit tarief is onbekend of verlopen", tariff_value_invalid: "De tariefbron levert geen geldig bedrag", motion_supported: "Met bewegingsbewijs", external: "Externe bron", motion_supported_shower: "Beweging en natte aanwijzingen", shower_maximum_reached: "Maximale doucheduur bereikt", shower_no_recent_motion: "Geen recente positieve beweging", shower_wet_evidence_ended: "Water/vochtstijging gestopt", awaiting_motion: "Geen recente beweging", awaiting_wet_evidence: "Geen voldoende natte aanwijzingen", shower_first: "Eerst douche en vocht", all_factors: "Alle factoren" }, sr = "Verdieping", ar = "Begane grond", or = "Eerste verdieping", rr = "Zolder", lr = "Niet ingedeeld", dr = "Deze zone gebruiken voor aansturing", cr = "Sturen op deze zones", hr = "Geen selectie: alle ingeschakelde zones tellen mee.", ur = "Sensoren combineren", pr = "Gemiddelde", mr = "Mediaan", gr = "Minimaal geldige bronnen", fr = "Maximale meetleeftijd per bron in seconden. Oudere of ongeldige bronnen tellen niet mee. De gemiddelde waarde wordt alleen gebruikt bij voldoende geldige bronnen. Een hoge lokale vocht- of CO₂-piek houdt voorrang.", vr = "Voorbeeld: 20-12-2026 08:00. Begin en einde verplicht; ongeldige of dubbelzinnige zomertijd wordt geweigerd.", $r = "Alleen keuzes in dit paneel", _r = "Geïnstalleerd", br = "Nieuwste", wr = "Update beschikbaar", yr = "Bijgewerkt", xr = "Versiecontrole via Marketplace niet beschikbaar", kr = "Wijzigingen", zr = "Aanvragen gelden voor deze sessie. Herstart, modus- of configuratiewijziging trekt de bevoegdheid in. Met notificaties wordt pas na Uitvoeren gestuurd. Shadow-testkeuzes blijven simulaties.", Sr = "Shadow Mode · alleen simulatie", Ar = "Fysieke aanstuurbevoegdheid zonder notificaties", Er = "Fysieke aanstuurbevoegdheid met notificaties (actionable)", jr = "Actieve keuze", Cr = "Voorstel", Mr = "Shadow-test", Nr = "Simuleren", Or = "Uitvoeren", Dr = "Overslaan", Pr = "Geldig tot", Tr = "Keuzenotificatie testen (simulatie)", Vr = "Telt mee", Rr = "Telt niet mee", Hr = "Meetleeftijd / toegestaan", Ur = "Elektriciteit · ZEPHYR", Ir = "Fysieke aansturing is ingeschakeld met de gekozen bevoegdheid.", Br = "Verdieping weergeven", Wr = "Alle verdiepingen", Zr = "Bronvertrouwen (laagste)", Lr = "Handbediening tot", qr = "Volgende geplande instelling", Gr = "Voorverwarmen", Fr = "Woningrespons", Jr = "Droogmodel", Yr = "voltooide vocht-episoden", Kr = "Geleerde nadroogtijd", Xr = "Voorspelling getoetst", Qr = "Binnen onzekerheidsband", el = "Regeling/eigenaar", tl = "Gecontroleerd", nl = "Nog niet gecontroleerd", il = "Mogelijke sturing", sl = "Handpauze opheffen", al = "Bronnen per ruimte en verdieping", ol = "spreiding", rl = "Praktijktest meldingen", ll = "Gebruik een keuzenotificatie-test bij een zone. Simuleren en overslaan veranderen geen apparaten. Laat ook een test verlopen. De telefoontest is pas bevestigd als de keuze vanaf de telefoon is ontvangen.", dl = "Aan meldingsdienst afgegeven", cl = "Simulatie gekozen", hl = "Overslaan gekozen", ul = "Verlopen voorstel", pl = "Nog niet getest", ml = "Een geslaagde notify-aanroep bewijst nog geen ontvangst op de telefoon. Paneelkeuzes en telefoonkeuzes worden apart gelogd.", gl = "Voorstel en werkelijke uitvoering", fl = "Status", vl = "Nog geen automatische apparaatopdrachten verstuurd. Handbediening blijft apart herkenbaar.", $l = "Douche- en vochtgeschiedenis", _l = "Piek", bl = "Droogtijd", wl = "Verbruik en referentie", yl = "Alleen volledige dagen met voldoende meter-, weer- en contextdekking tellen mee. De referentie gebruikt eerdere dagen met vergelijkbare aanwezigheid en comfort. Een verschil is geen bewezen besparing; zonder referentieprofiel blijft het euroverschil onbekend.", xl = "gekwalificeerde dagen", kl = "Verschil met referentie", zl = "Referentie vóór", Sl = "Onzekerheidsband referentie", Al = "Toetsing zonder toekomstige trainingsdata", El = "dagen", jl = "Dag", Cl = "Meetdekking per dag", Ml = "Meter", Nl = "Weer", Ol = "Aanwezigheid/comfort", Dl = "Volledig", Pl = "Onvolledig", Tl = "Gemeten vermogen per ventilatiestand", Vl = "Weekprogramma, thuiskomst en eigenaarschap", Rl = "Agenda voor deze zone", Hl = "Betekenis actieve agenda-afspraak", Ul = "Geplande thuiskomst", Il = "Gewenst bij thuiskomst", Bl = "Externe aansturing", Wl = "Ik heb het eigenaarschap van dit apparaat gecontroleerd", Zl = "Alleen observeren is standaard. Een afspraak betekent pas afwezigheid of comfort als je dat hier expliciet kiest. Datums volgen de Home Assistant-tijdzone.", Ll = "Bestaande HA-acties worden op entiteit, groep, apparaat, ruimte, verdieping en label gecontroleerd. Node-RED en andere externe systemen moet je zelf aangeven; onbekend eigenaarschap blokkeert automatische sturing.", ql = "Weekprogramma van deze zone", Gl = "Tijdvak toevoegen", Fl = "Vanaf", Jl = "Tot", Yl = "Ma", Kl = "Di", Xl = "Wo", Ql = "Do", ed = "Vr", td = "Za", nd = "Zo", id = "Installatiewizard", sd = "Alle instellingen", ad = "Bronnen", od = "Ruimtes", rd = "Regelingen", ld = "Broncontrole", dd = "Gevolgen", cd = "De wizard geeft voorstellen en schakelt niets in. Instellingen worden pas bewaard met Instellingen opslaan; automatische aansturing blijft daarna uit.", hd = "Gevonden ruimtes en bronnen", ud = "Geen bruikbare ruimtebronnen gevonden", pd = "Vorige", md = "Volgende", gd = "onderdelen", fd = "Gevolgen van wijzigingen", vd = "Wijzigingen bekijken", $d = "Geen wijzigingen", _d = "Onderhoud en aandachtspunten", bd = "Geen onderhoudssignalen uit de beschikbare metingen.", wd = "Thermostaat · handbediening", yd = "Deze kaart bedient de bestaande thermostaat rechtstreeks wanneer jij iets instelt. Automatische THERMIS-sturing blijft apart geregeld. Een handmatige wijziging krijgt voorrang.", xd = "Handmatig gewenst", kd = "Bestaande thermostaat instellen", zd = "Waterverbruik en douche", Sd = "Dit is de watermeter van de hele woning, geen afzonderlijke douchemeting. De grafiek toont debiet en beide douchebronnen.", Ad = "Water vandaag", Ed = "Waterstroom", jd = "Tekststatus douche", Cd = "Douche-detectie", Md = { general: "Algemeen", advanced: "Geavanceerd", sources: "Bronnen", tariffs: "Tarieven", comfort: "Comfort en planning", model: "Leren en referentie", zones: "Zones", ventilation: "Ventilatie", drying: "Drogen", air_quality: "Luchtkwaliteit", physics: "Woning en luchtstromen", airflow: "Luchtstromen", safety: "Veiligheid", journal: "Gasdagboek en export", previous_model: "Vorige modellen vergelijken", shower: "Douche-inschatting en bewegingsbewijs" }, Nd = {
+}, ba = "Plan", wa = "Regeling", ya = "Besparing", xa = "Instellingen", ka = "Diagnose", za = "Shadow Mode · automatische aansturing uit", Sa = "Vernieuwen", Aa = "Verbinden met Home Assistant…", Ea = "Verbinding mislukt. Probeer opnieuw of controleer Diagnose.", ja = "Nog geen zones ingesteld. Voeg bronnen en zones toe via Instellingen.", Ca = "Gemeten historie", Ma = "Voorspelling", Oa = "Nog geen onderbouwde voorspelling. Weersgegevens en voldoende geldige leermonsters zijn vereist.", Na = "Buiten", Da = "Actueel tarief", Pa = "Aanwezigheid", Ra = "Douche", Ta = "Vakantie", Va = "Onbekend", Ha = "Ja", Ua = "Nee", Ba = "Temperatuur", Ia = "Vochtigheid", Wa = "CO₂", La = "VOC", Za = "Voorgesteld doel", qa = "Werkelijk doel", Ga = "Reden", Fa = "Geblokkeerd door", Ja = "Tijdelijk voorstel", Ya = "Duur (minuten)", Ka = "Toepassen", Qa = "Override opheffen", Xa = "Instellingen opslaan", eo = "Instellingen zoeken", to = "Configuratie importeren", no = "Standaardwaarden herstellen", io = "Zone", so = "Zone toevoegen", ao = "Verwijderen", oo = "Naam", ro = "Apparaat voor aansturing", lo = "Open raam", co = "Select-standen (laag naar hoog, met komma’s)", ho = "Minimum number-apparaat", po = "Maximum number-apparaat", uo = "Ruimte", go = "Apparaat", mo = "Duur", fo = "Alleen geobserveerde intervallen; dit is geen volledig dagtotaal.", vo = "Besparing is nog niet vastgesteld. Het referentiemodel en de onzekerheid moeten worden gekalibreerd; er wordt geen financiële claim gedaan.", $o = "Geobserveerd verbruik vandaag", _o = "Bekende kosten van geobserveerde intervallen", bo = "Referentiemethode", wo = "CSV downloaden", yo = "Anonieme diagnose", xo = "Bedrijfsmodus", ko = "Fysieke aanstuurbevoegdheid", zo = "Broncontroles", So = "Beslissingen en acties", Ao = "Automatische aansturing uit", Eo = "Geen problemen bij geconfigureerde bronnen gevonden.", jo = "Nog geen aanstuurverzoeken vastgelegd.", Co = "Nu", Mo = "Bron", Oo = "Informatie", No = "Eenheid", Do = "Beginwaarde", Po = "Toegestaan bereik", Ro = "Configuratie geïmporteerd in Shadow Mode.", To = "Instellingen opgeslagen. Fysieke aansturing blijft geblokkeerd.", Vo = "Verzoek mislukt", Ho = "Standaardwaarden herstellen? Bronselecties en zones worden gewist. Historie blijft bewaard.", Uo = "Geen geladen integratie. Voeg deze toe via Apparaten & diensten.", Bo = "Toekomst", Io = "Verleden", Wo = "Geschat voelbaar warmteverlies", Lo = "Buitenlucht is droger", Zo = "Thermisch leren", qo = "monsters", Go = "Gereed", Fo = "Nog niet gereed", Jo = "Metingen en voorstellen", Yo = "Bèta · observeren en valideren", Ko = "Tarief geldig", Qo = "Beschikbare weersverwachting", Xo = "Bestaande handmatige override houdt voorrang.", er = "Nieuwe zone", tr = "Een andere modus geeft in deze bèta nooit fysieke aanstuurbevoegdheid.", nr = "Voorspelling uit een vereenvoudigd model, geen meting. De band toont empirische spreiding in geleerde snelheden.", ir = { comfort: "Comfortperiode", night: "Nachtverlaging", away: "Bevestigd afwezig", vacation: "Vakantie", manual_override: "Handmatige override", summer: "Zomerstand", open_window: "Open raam", frost: "Vorstbescherming", missing_temperature: "Temperatuur ontbreekt", air_quality: "Luchtkwaliteit heeft voorrang", shower_or_humidity: "Douche, koken of vochtvraag", drying: "Badkamer droogt", dry: "Droge toestand bevestigd", base_ventilation: "Noodzakelijke basisventilatie", missing_sensors: "Terugval bij sensorstoring", boost_limit_check_sensors: "Boosttimer bereikt: controleer sensoren", minimum_switch_interval: "Minimale schakeltijd", shadow: "Shadow Mode", monitoring: "Monitoring", paused: "Gepauzeerd", not_armed: "Geen fysieke aanstuurbevoegdheid", advice: "Advies", automatic: "Automatisch", sensor_unavailable_or_stale: "Ontbrekende of oude meting", competing_controller: "Andere regeling bezit dit apparaat", entity: "Sensor of handmatige prijs", zephyr: "ZEPHYR · all-in kwartierprijzen", source_missing: "Bron bestaat niet", source_unavailable: "Bron is onbekend of niet beschikbaar", source_invalid: "Ongeldige waarde of eenheid", source_timestamp_invalid: "Ongeldige meettijd", source_stale: "Laatste rapportage is te oud", insufficient_sources: "Onvoldoende geldige bronnen", analysis_only: "Alleen meten · telt niet mee voor sturing", simulation: "Simulatie geregistreerd", skipped: "Overgeslagen", approval_required: "Wacht op keuze", zephyr_current_price_missing: "ZEPHYR heeft geen geldig actueel tarief", zephyr_not_loaded_or_ambiguous: "Geen unieke geladen ZEPHYR-installatie", zephyr_prices_invalid: "ZEPHYR-prijzen niet bruikbaar", notification_service_unavailable: "Telefoonnotificatiedienst niet beschikbaar; gebruik paneel", notification_delivery_failed: "Telefoonnotificatie mislukt; gebruik paneel", service_failed: "Aanroep mislukt; bevoegdheid ingetrokken", source_jump: "Plotselinge meetsprong", source_flatline_suspected: "Langdurig exact gelijk; controleer bron", source_outlier: "Uitschieter tegenover overeenstemmende bronnen", source_disagreement: "Bronnen verschillen sterk", shared_physical_source: "Zelfde apparaat; niet dubbel meegeteld", sustained_source_outage: "Bron langdurig onbruikbaar", manual_control: "Handbediening heeft tijdelijk voorrang", manual_user: "Handmatig door gebruiker", external_or_device: "Ander systeem of apparaatbediening", none: "Geen externe regeling opgegeven", unknown: "Onbekend; eerst controleren", node_red: "Node-RED (opgegeven)", other: "Ander extern systeem (opgegeven)", observation_only: "Alleen meten", weekly_schedule: "Weekprogramma", predictive_start: "Geleerd voorverwarmen", predictive_stop: "Geleerd eerder stoppen", learning: "Nog aan het leren", insufficient_response_samples: "Meer opwarm- en afkoelmetingen nodig", insufficient_temperature_spread: "Meer variatie in temperatuur nodig", model_not_identifiable: "Modelparameters nog niet onderscheidbaar", response_coefficients_unphysical: "Model voldoet nog niet aan natuurkundige grenzen", heating: "Verwarming", loss: "Warmteverlies", wind_loss: "Windafhankelijk verlies", cloud_solar_proxy: "Zonbenadering uit bewolking", insufficient_drying_samples: "Meer betrouwbare droogmetingen nodig", drying_conditions_changed: "Ventilatiestand of meetdekking veranderde", drying_trend_unreliable: "Nog geen betrouwbare droogtrend", no_drying_episode: "Nog geen geschikte vocht-episode", observed_drying: "Verwachte daling bij huidige gemeten ventilatie", shower_sensor: "Bestaande douche-detectie", humidity_inferred: "Afgeleid uit vocht; douche niet bewezen", observation_gap: "Onderbroken meetreeks", episode_timeout: "Episode langer dan vier uur; controle nodig", drying_slower_than_reference: "Drogen duurt langer dan de geleerde referentie", ventilator_power_anomaly: "Afwijkend ventilatorvermogen bij dezelfde stand", insufficient_complete_days: "Nog onvoldoende volledige, vergelijkbare dagen", outliers_reduce_coverage: "Te weinig dagen na uitschietercontrole", no_fit: "Nog geen bruikbaar referentiemodel", nonpositive_slope: "Referentiemodel nog niet plausibel", learn_stage_power_first: "Ventilatorvermogen per stand wordt nog geleerd", phone: "Telefoon", panel: "Paneel", pending: "Wacht op terugmelding", confirmed: "Werkelijke instelling bevestigd", unconfirmed: "Instelling niet bevestigd; controleer apparaat", failed: "Aanroep mislukt", authority_revoked: "Automatische bevoegdheid wordt ingetrokken", existing_controllers_retained: "Bestaande regelingen blijven bestaan", recorded_history_retained: "Gemeten historie blijft bewaard", learning_context_changed: "Modelcontext verandert; nieuwe kalibratie nodig", observe: "Alleen observeren", planned_return: "Geplande thuiskomst", calendar: "Agenda", manual_operations: "Handmatige bedieningen", manual_raised_with_advice: "Zelf hoger gezet met advies", manual_raised_without_advice: "Zelf hoger gezet zonder advies", proposals: "Adviesvoorstellen", accepted: "Geaccepteerd", expired: "Geen reactie / verlopen", external_journal_writer: "Andere dagboek- of exportschrijver actief", export_outcome_uncertain: "Exportontvangst onzeker; controleer werkblad", tariff_unavailable: "Tarief nog niet beschikbaar", tariff_source_missing: "De ingestelde tariefbron ontbreekt", tariff_unit_invalid: "De tariefbron heeft een onjuiste eenheid", tariff_source_unavailable: "De tariefbron is nog niet beschikbaar; er wordt geen prijs aangenomen", tariff_validity_unknown: "De geldigheidsperiode van dit tarief is onbekend of verlopen", tariff_value_invalid: "De tariefbron levert geen geldig bedrag", motion_supported: "Met bewegingsbewijs", external: "Externe bron", motion_supported_shower: "Beweging en natte aanwijzingen", shower_maximum_reached: "Maximale doucheduur bereikt", shower_no_recent_motion: "Geen recente positieve beweging", shower_wet_evidence_ended: "Water/vochtstijging gestopt", awaiting_motion: "Geen recente beweging", awaiting_wet_evidence: "Geen voldoende natte aanwijzingen", shower_first: "Eerst douche en vocht", all_factors: "Alle factoren", configured: "Bestaande aanwezigheidsbron", person_with_motion: "Persoon met aanvullende beweging" }, sr = "Verdieping", ar = "Begane grond", or = "Eerste verdieping", rr = "Zolder", lr = "Niet ingedeeld", dr = "Deze zone gebruiken voor aansturing", cr = "Sturen op deze zones", hr = "Geen selectie: alle ingeschakelde zones tellen mee.", pr = "Sensoren combineren", ur = "Gemiddelde", gr = "Mediaan", mr = "Minimaal geldige bronnen", fr = "Maximale meetleeftijd per bron in seconden. Oudere of ongeldige bronnen tellen niet mee. De gemiddelde waarde wordt alleen gebruikt bij voldoende geldige bronnen. Een hoge lokale vocht- of CO₂-piek houdt voorrang.", vr = "Voorbeeld: 20-12-2026 08:00. Begin en einde verplicht; ongeldige of dubbelzinnige zomertijd wordt geweigerd.", $r = "Alleen keuzes in dit paneel", _r = "Geïnstalleerd", br = "Nieuwste", wr = "Update beschikbaar", yr = "Bijgewerkt", xr = "Versiecontrole via Marketplace niet beschikbaar", kr = "Wijzigingen", zr = "Aanvragen gelden voor deze sessie. Herstart, modus- of configuratiewijziging trekt de bevoegdheid in. Met notificaties wordt pas na Uitvoeren gestuurd. Shadow-testkeuzes blijven simulaties.", Sr = "Shadow Mode · alleen simulatie", Ar = "Fysieke aanstuurbevoegdheid zonder notificaties", Er = "Fysieke aanstuurbevoegdheid met notificaties (actionable)", jr = "Actieve keuze", Cr = "Voorstel", Mr = "Shadow-test", Or = "Simuleren", Nr = "Uitvoeren", Dr = "Overslaan", Pr = "Geldig tot", Rr = "Keuzenotificatie testen (simulatie)", Tr = "Telt mee", Vr = "Telt niet mee", Hr = "Meetleeftijd / toegestaan", Ur = "Elektriciteit · ZEPHYR", Br = "Fysieke aansturing is ingeschakeld met de gekozen bevoegdheid.", Ir = "Verdieping weergeven", Wr = "Alle verdiepingen", Lr = "Bronvertrouwen (laagste)", Zr = "Handbediening tot", qr = "Volgende geplande instelling", Gr = "Voorverwarmen", Fr = "Woningrespons", Jr = "Droogmodel", Yr = "voltooide vocht-episoden", Kr = "Geleerde nadroogtijd", Qr = "Voorspelling getoetst", Xr = "Binnen onzekerheidsband", el = "Regeling/eigenaar", tl = "Gecontroleerd", nl = "Nog niet gecontroleerd", il = "Mogelijke sturing", sl = "Handpauze opheffen", al = "Bronnen per ruimte en verdieping", ol = "spreiding", rl = "Praktijktest meldingen", ll = "Gebruik een keuzenotificatie-test bij een zone. Simuleren en overslaan veranderen geen apparaten. Laat ook een test verlopen. De telefoontest is pas bevestigd als de keuze vanaf de telefoon is ontvangen.", dl = "Aan meldingsdienst afgegeven", cl = "Simulatie gekozen", hl = "Overslaan gekozen", pl = "Verlopen voorstel", ul = "Nog niet getest", gl = "Een geslaagde notify-aanroep bewijst nog geen ontvangst op de telefoon. Paneelkeuzes en telefoonkeuzes worden apart gelogd.", ml = "Voorstel en werkelijke uitvoering", fl = "Status", vl = "Nog geen automatische apparaatopdrachten verstuurd. Handbediening blijft apart herkenbaar.", $l = "Douche- en vochtgeschiedenis", _l = "Piek", bl = "Droogtijd", wl = "Verbruik en referentie", yl = "Alleen volledige dagen met voldoende meter-, weer- en contextdekking tellen mee. De referentie gebruikt eerdere dagen met vergelijkbare aanwezigheid en comfort. Een verschil is geen bewezen besparing; zonder referentieprofiel blijft het euroverschil onbekend.", xl = "gekwalificeerde dagen", kl = "Verschil met referentie", zl = "Referentie vóór", Sl = "Onzekerheidsband referentie", Al = "Toetsing zonder toekomstige trainingsdata", El = "dagen", jl = "Dag", Cl = "Meetdekking per dag", Ml = "Meter", Ol = "Weer", Nl = "Aanwezigheid/comfort", Dl = "Volledig", Pl = "Onvolledig", Rl = "Gemeten vermogen per ventilatiestand", Tl = "Weekprogramma, thuiskomst en eigenaarschap", Vl = "Agenda voor deze zone", Hl = "Betekenis actieve agenda-afspraak", Ul = "Geplande thuiskomst", Bl = "Gewenst bij thuiskomst", Il = "Externe aansturing", Wl = "Ik heb het eigenaarschap van dit apparaat gecontroleerd", Ll = "Alleen observeren is standaard. Een afspraak betekent pas afwezigheid of comfort als je dat hier expliciet kiest. Datums volgen de Home Assistant-tijdzone.", Zl = "Bestaande HA-acties worden op entiteit, groep, apparaat, ruimte, verdieping en label gecontroleerd. Node-RED en andere externe systemen moet je zelf aangeven; onbekend eigenaarschap blokkeert automatische sturing.", ql = "Weekprogramma van deze zone", Gl = "Tijdvak toevoegen", Fl = "Vanaf", Jl = "Tot", Yl = "Ma", Kl = "Di", Ql = "Wo", Xl = "Do", ed = "Vr", td = "Za", nd = "Zo", id = "Installatiewizard", sd = "Alle instellingen", ad = "Bronnen", od = "Ruimtes", rd = "Regelingen", ld = "Broncontrole", dd = "Gevolgen", cd = "De wizard geeft voorstellen en schakelt niets in. Instellingen worden pas bewaard met Instellingen opslaan; automatische aansturing blijft daarna uit.", hd = "Gevonden ruimtes en bronnen", pd = "Geen bruikbare ruimtebronnen gevonden", ud = "Vorige", gd = "Volgende", md = "onderdelen", fd = "Gevolgen van wijzigingen", vd = "Wijzigingen bekijken", $d = "Geen wijzigingen", _d = "Onderhoud en aandachtspunten", bd = "Geen onderhoudssignalen uit de beschikbare metingen.", wd = "Thermostaat · handbediening", yd = "Deze kaart bedient de bestaande thermostaat rechtstreeks wanneer jij iets instelt. Automatische THERMIS-sturing blijft apart geregeld. Een handmatige wijziging krijgt voorrang.", xd = "Handmatig gewenst", kd = "Bestaande thermostaat instellen", zd = "Waterverbruik en douche", Sd = "Dit is de watermeter van de hele woning, geen afzonderlijke douchemeting. De grafiek toont debiet en beide douchebronnen.", Ad = "Water vandaag", Ed = "Waterstroom", jd = "Tekststatus douche", Cd = "Douche-detectie", Md = { general: "Algemeen", advanced: "Geavanceerd", sources: "Bronnen", tariffs: "Tarieven", comfort: "Comfort en planning", model: "Leren en referentie", zones: "Zones", ventilation: "Ventilatie", drying: "Drogen", air_quality: "Luchtkwaliteit", physics: "Woning en luchtstromen", airflow: "Luchtstromen", safety: "Veiligheid", journal: "Gasdagboek en export", previous_model: "Vorige modellen vergelijken", shower: "Douche-inschatting en bewegingsbewijs", presence: "Aanwezigheid", decision_log: "Beslislog en spreadsheet" }, Od = {
   plan: ba,
   control: wa,
   savings: ya,
@@ -898,28 +898,28 @@ const ot = O`
   empty: ja,
   observed: Ca,
   predicted: Ma,
-  forecast_missing: Na,
-  outside: Oa,
+  forecast_missing: Oa,
+  outside: Na,
   price: Da,
   presence: Pa,
-  shower: Ta,
-  vacation: Va,
-  unknown: Ra,
+  shower: Ra,
+  vacation: Ta,
+  unknown: Va,
   yes: Ha,
   no: Ua,
-  temperature: Ia,
-  humidity: Ba,
+  temperature: Ba,
+  humidity: Ia,
   co2: Wa,
-  voc: Za,
-  desired: La,
+  voc: La,
+  desired: Za,
   actual: qa,
   reason: Ga,
   blocked: Fa,
   override: Ja,
   minutes: Ya,
   apply: Ka,
-  clear: Xa,
-  save: Qa,
+  clear: Qa,
+  save: Xa,
   search: eo,
   export: "Configuratie exporteren",
   import_config: to,
@@ -932,10 +932,10 @@ const ot = O`
   window: lo,
   select_options: co,
   number_min: ho,
-  number_max: uo,
-  area: po,
-  device: mo,
-  duration: go,
+  number_max: po,
+  area: uo,
+  device: go,
+  duration: mo,
   coverage: fo,
   no_savings: vo,
   consumption: $o,
@@ -952,28 +952,28 @@ const ot = O`
   no_events: jo,
   now: Co,
   source: Mo,
-  help: No,
-  unit: Oo,
+  help: Oo,
+  unit: No,
   recommended: Do,
   allowed: Po,
-  imported: To,
-  saved: Vo,
-  failed: Ro,
+  imported: Ro,
+  saved: To,
+  failed: Vo,
   confirm_reset: Ho,
   no_entry: Uo,
-  future: Io,
-  past: Bo,
+  future: Bo,
+  past: Io,
   heat_loss: Wo,
-  drying: Zo,
-  model: Lo,
+  drying: Lo,
+  model: Zo,
   samples: qo,
   ready: Go,
   not_ready: Fo,
   table: Jo,
   beta: Yo,
   tariff_period: Ko,
-  weather: Xo,
-  manual: Qo,
+  weather: Qo,
+  manual: Xo,
   default_name: er,
   mode_notice: tr,
   forecast_disclaimer: nr,
@@ -986,10 +986,10 @@ const ot = O`
   control_enabled: dr,
   control_zones: cr,
   all_when_empty: hr,
-  aggregation: ur,
-  mean: pr,
-  median: mr,
-  minimum_sources: gr,
+  aggregation: pr,
+  mean: ur,
+  median: gr,
+  minimum_sources: mr,
   source_age_help: fr,
   date_example: vr,
   panel_only: $r,
@@ -1006,28 +1006,28 @@ const ot = O`
   active_authority: jr,
   proposal: Cr,
   simulation: Mr,
-  simulate: Nr,
-  execute: Or,
+  simulate: Or,
+  execute: Nr,
   skip: Dr,
   expires: Pr,
-  test_notification: Tr,
-  included: Vr,
-  excluded: Rr,
+  test_notification: Rr,
+  included: Tr,
+  excluded: Vr,
   sample_age: Hr,
   electricity_zephyr: Ur,
-  active_control_notice: Ir,
-  display_floor: Br,
+  active_control_notice: Br,
+  display_floor: Ir,
   all_floors: Wr,
-  source_confidence: Zr,
-  manual_until: Lr,
+  source_confidence: Lr,
+  manual_until: Zr,
   next_target: qr,
   preheat_lead: Gr,
   response_model: Fr,
   drying_model: Jr,
   completed_episodes: Yr,
   learned_tail: Kr,
-  forecast_validation: Xr,
-  band_coverage: Qr,
+  forecast_validation: Qr,
+  band_coverage: Xr,
   control_owner: el,
   reviewed: tl,
   not_reviewed: nl,
@@ -1040,10 +1040,10 @@ const ot = O`
   practice_sent: dl,
   practice_accepted: cl,
   practice_skipped: hl,
-  practice_expired: ul,
-  not_tested: pl,
-  phone_delivery_meaning: ml,
-  action_verification: gl,
+  practice_expired: pl,
+  not_tested: ul,
+  phone_delivery_meaning: gl,
+  action_verification: ml,
   status: fl,
   no_physical_actions: vl,
   shower_history: $l,
@@ -1060,28 +1060,28 @@ const ot = O`
   day: jl,
   data_coverage: Cl,
   meter_coverage: Ml,
-  weather_coverage: Nl,
-  context_coverage: Ol,
+  weather_coverage: Ol,
+  context_coverage: Nl,
   complete: Dl,
   partial: Pl,
-  stage_power: Tl,
-  planning_and_ownership: Vl,
-  zone_calendar: Rl,
+  stage_power: Rl,
+  planning_and_ownership: Tl,
+  zone_calendar: Vl,
   calendar_policy: Hl,
   planned_return: Ul,
-  return_target: Il,
-  external_controller: Bl,
+  return_target: Bl,
+  external_controller: Il,
   ownership_reviewed: Wl,
-  calendar_help: Zl,
-  ownership_help: Ll,
+  calendar_help: Ll,
+  ownership_help: Zl,
   weekly_schedule: ql,
   add_schedule: Gl,
   from: Fl,
   until: Jl,
   mon: Yl,
   tue: Kl,
-  wed: Xl,
-  thu: Ql,
+  wed: Ql,
+  thu: Xl,
   fri: ed,
   sat: td,
   sun: nd,
@@ -1094,10 +1094,10 @@ const ot = O`
   wizard_review: dd,
   wizard_unsaved: cd,
   discovered_rooms: hd,
-  no_candidates: ud,
-  previous: pd,
-  next: md,
-  items: gd,
+  no_candidates: pd,
+  previous: ud,
+  next: gd,
+  items: md,
   settings_impact: fd,
   preview_changes: vd,
   no_changes: $d,
@@ -1114,11 +1114,11 @@ const ot = O`
   shower_status: jd,
   shower_detection: Cd,
   groups: Md
-}, we = { nl: Nd, en: _a };
-function q(l) {
+}, we = { nl: Od, en: _a };
+function G(l) {
   return l?.toLowerCase().startsWith("nl") ? "nl" : "en";
 }
-function G(l, e, t = {}) {
+function F(l, e, t = {}) {
   const n = (o) => {
     let s = o;
     for (const d of e.split(".")) {
@@ -1132,7 +1132,7 @@ function G(l, e, t = {}) {
     (o, s) => s in t ? String(t[s]) : o
   );
 }
-function Od(l, e) {
+function Nd(l, e) {
   let t = l.trim().replace(/\s/g, "");
   if (!t || ((new Intl.NumberFormat(e).format(1.5).includes(",") ? "," : ".") === "," ? t = t.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".") : t = t.replace(/,(?=\d{3}(\D|$))/g, ""), !/^[-+]?\d*\.?\d+$/.test(t))) return null;
   const i = Number(t);
@@ -1153,25 +1153,25 @@ function ye(l, e) {
   }).formatToParts(t).map((i) => [i.type, i.value]));
   return `${n.year}-${n.month}-${n.day}T${n.hour}:${n.minute}`;
 }
-function ee(l, e, t, n, i, o = 900, s = 300) {
+function te(l, e, t, n, i, o = 900, s = 300) {
   const d = [];
-  let h = [], p = null;
-  for (const u of l)
-    u.at < e || u.at > t || ((u.value === null || !Number.isFinite(u.value) || p !== null && u.at - p > s) && (h.length && d.push(h.join(" ")), h = []), u.value !== null && Number.isFinite(u.value) && h.push(`${((u.at - e) / (t - e) * o).toFixed(2)},${(180 - (u.value - n) / (i - n || 1) * 160).toFixed(2)}`), p = u.at);
+  let h = [], u = null;
+  for (const p of l)
+    p.at < e || p.at > t || ((p.value === null || !Number.isFinite(p.value) || u !== null && p.at - u > s) && (h.length && d.push(h.join(" ")), h = []), p.value !== null && Number.isFinite(p.value) && h.push(`${((p.at - e) / (t - e) * o).toFixed(2)},${(180 - (p.value - n) / (i - n || 1) * 160).toFixed(2)}`), u = p.at);
   return h.length && d.push(h.join(" ")), d;
 }
 function xe(l, e, t, n = 900, i = 300) {
   const o = [];
   let s = [], d = null;
-  const h = (u) => ((u - e) / (t - e) * n).toFixed(2), p = (u) => (330 - u / 100 * 62).toFixed(2);
-  for (const u of l) {
-    if (u.at < e) continue;
-    if (u.at > t) {
-      d && u.at - d.at <= i && s.push(`${h(t)},${p(d.value)}`);
+  const h = (p) => ((p - e) / (t - e) * n).toFixed(2), u = (p) => (330 - p / 100 * 62).toFixed(2);
+  for (const p of l) {
+    if (p.at < e) continue;
+    if (p.at > t) {
+      d && p.at - d.at <= i && s.push(`${h(t)},${u(d.value)}`);
       break;
     }
-    const m = u.value !== null && Number.isFinite(u.value) && u.value >= 0 && u.value <= 100;
-    (!m || d && u.at - d.at > i) && (s.length && o.push(s.join(" ")), s = [], d = null), m && (d && s.push(`${h(u.at)},${p(d.value)}`), s.push(`${h(u.at)},${p(u.value)}`), d = { at: u.at, value: u.value });
+    const g = p.value !== null && Number.isFinite(p.value) && p.value >= 0 && p.value <= 100;
+    (!g || d && p.at - d.at > i) && (s.length && o.push(s.join(" ")), s = [], d = null), g && (d && s.push(`${h(p.at)},${u(d.value)}`), s.push(`${h(p.at)},${u(p.value)}`), d = { at: p.at, value: p.value });
   }
   return s.length && o.push(s.join(" ")), o;
 }
@@ -1191,40 +1191,40 @@ class Dd extends w {
     super.disconnectedCallback(), this.resize?.disconnect();
   }
   static {
-    this.styles = O`:host{display:block}svg{width:100%;height:auto;min-height:240px;overflow:visible}.measured{stroke:var(--accent,#2082ad);stroke-width:2.5;fill:none}.predicted{stroke:var(--accent,#2082ad);stroke-width:2;stroke-dasharray:6 5;fill:none}.target{stroke:#788a89;stroke-dasharray:3 5;fill:none}.fan{stroke:#65a69a;stroke-width:2.5;fill:none}.fan.predicted{stroke:#65a69a}.band{fill:var(--accent,#2082ad);opacity:.12}.now{stroke:var(--z-muted);stroke-dasharray:3 4}.axis{fill:var(--z-muted);font:12px Inter,system-ui}.event{fill:#2082ad;opacity:.1}.footer{font-size:12px;min-height:1.5em;color:var(--z-muted)}`;
+    this.styles = N`:host{display:block}svg{width:100%;height:auto;min-height:240px;overflow:visible}.measured{stroke:var(--accent,#2082ad);stroke-width:2.5;fill:none}.predicted{stroke:var(--accent,#2082ad);stroke-width:2;stroke-dasharray:6 5;fill:none}.target{stroke:#788a89;stroke-dasharray:3 5;fill:none}.fan{stroke:#65a69a;stroke-width:2.5;fill:none}.fan.predicted{stroke:#65a69a}.band{fill:var(--accent,#2082ad);opacity:.12}.now{stroke:var(--z-muted);stroke-dasharray:3 4}.axis{fill:var(--z-muted);font:12px Inter,system-ui}.event{fill:#2082ad;opacity:.1}.footer{font-size:12px;min-height:1.5em;color:var(--z-muted)}`;
   }
   render() {
-    const e = this.plotWidth, t = this.locale.startsWith("nl"), n = this.history.filter((r) => r.zone === this.zone).sort((r, f) => r.at - f.at), i = this.forecast, o = this.metric === "water_flow" ? this.now : this.now + this.hours * 3600 / 4, s = o - this.hours * 3600, d = n.map((r) => ({ at: r.at, value: this.metric === "temperature" ? r.temperature ?? null : this.metric === "water_flow" ? r.water_flow ?? null : r.humidity ?? null })), h = i.map((r) => ({ at: Date.parse(r.at) / 1e3, value: (this.metric === "temperature" ? r.temperature : r.humidity) ?? null })), p = [...d, ...h, ...i.flatMap((r) => [{ at: Date.parse(r.at) / 1e3, value: r.low }, { at: Date.parse(r.at) / 1e3, value: r.high }])].filter((r) => r.at >= s && r.at <= o).flatMap((r) => r.value === null ? [] : [r.value]), u = p.length ? Math.floor(Math.min(...p) - 2) : 0, m = p.length ? Math.ceil(Math.max(...p) + 2) : 100, $ = ee(d, s, o, u, m, e), _ = ee(h, s, o, u, m, e, 1 / 0), j = ee(n.map((r) => ({ at: r.at, value: this.metric === "temperature" ? r.desired : this.metric === "water_flow" ? null : r.humidity_target ?? null })), s, o, u, m, e), le = i.filter((r) => Date.parse(r.at) / 1e3 >= s && Date.parse(r.at) / 1e3 <= o), de = le.map((r) => ({ at: Date.parse(r.at) / 1e3, value: r.high })).concat([...le].reverse().map((r) => ({ at: Date.parse(r.at) / 1e3, value: r.low }))).map((r) => `${(r.at - s) / (o - s) * e},${180 - (r.value - u) / (m - u || 1) * 160}`).join(" "), y = (r) => (r - s) / (o - s) * e, I = [];
+    const e = this.plotWidth, t = this.locale.startsWith("nl"), n = this.history.filter((r) => r.zone === this.zone).sort((r, f) => r.at - f.at), i = this.forecast, o = this.metric === "water_flow" ? this.now : this.now + this.hours * 3600 / 4, s = o - this.hours * 3600, d = n.map((r) => ({ at: r.at, value: this.metric === "temperature" ? r.temperature ?? null : this.metric === "water_flow" ? r.water_flow ?? null : r.humidity ?? null })), h = i.map((r) => ({ at: Date.parse(r.at) / 1e3, value: (this.metric === "temperature" ? r.temperature : r.humidity) ?? null })), u = [...d, ...h, ...i.flatMap((r) => [{ at: Date.parse(r.at) / 1e3, value: r.low }, { at: Date.parse(r.at) / 1e3, value: r.high }])].filter((r) => r.at >= s && r.at <= o).flatMap((r) => r.value === null ? [] : [r.value]), p = u.length ? Math.floor(Math.min(...u) - 2) : 0, g = u.length ? Math.ceil(Math.max(...u) + 2) : 100, $ = te(d, s, o, p, g, e), _ = te(h, s, o, p, g, e, 1 / 0), j = te(n.map((r) => ({ at: r.at, value: this.metric === "temperature" ? r.desired : this.metric === "water_flow" ? null : r.humidity_target ?? null })), s, o, p, g, e), le = i.filter((r) => Date.parse(r.at) / 1e3 >= s && Date.parse(r.at) / 1e3 <= o), de = le.map((r) => ({ at: Date.parse(r.at) / 1e3, value: r.high })).concat([...le].reverse().map((r) => ({ at: Date.parse(r.at) / 1e3, value: r.low }))).map((r) => `${(r.at - s) / (o - s) * e},${180 - (r.value - p) / (g - p || 1) * 160}`).join(" "), y = (r) => (r - s) / (o - s) * e, B = [];
     for (let r = 0; r < n.length; r++) {
       const f = n[r], D = Math.min(this.now, f.at + 180, n[r + 1]?.at ?? this.now);
       if (D <= s || f.at > o) continue;
-      const x = I.at(-1), z = f.shower_evidence === "motion_supported_inference" ? f.shower : null, Z = f.shower_status ?? null;
-      x && x.shower === z && x.status === Z && f.at - x.end <= 1 ? x.end = D : I.push({ at: Math.max(s, f.at), end: D, shower: z, status: Z });
+      const x = B.at(-1), z = f.shower_evidence === "motion_supported_inference" ? f.shower : null, L = f.shower_status ?? null;
+      x && x.shower === z && x.status === L && f.at - x.end <= 1 ? x.end = D : B.push({ at: Math.max(s, f.at), end: D, shower: z, status: L });
     }
-    const Ne = (r) => r == null ? t ? "Onbekend" : "Unknown" : this.stageOptions.length ? this.stageOptions[Math.min(this.stageOptions.length - 1, Math.max(0, Math.ceil(r / 100 * this.stageOptions.length) - 1))] : `${r.toFixed(0)} %`, X = n.map((r) => ({ at: r.at, value: r.actual ?? null })), B = X.at(-1);
-    B && B.at < this.now && this.now - B.at <= 180 && X.push({ at: this.now, value: B.value });
-    const Oe = xe(X, s, o, e), De = xe(this.fanForecast.map((r) => ({ at: Date.parse(r.at) / 1e3, value: r.percentage })), s, o, e, 1 / 0), W = (r) => new Date(r * 1e3).toLocaleString(this.locale, { timeZone: this.timezone, weekday: "short", hour: "2-digit", minute: "2-digit" });
+    const Oe = (r) => r == null ? t ? "Onbekend" : "Unknown" : this.stageOptions.length ? this.stageOptions[Math.min(this.stageOptions.length - 1, Math.max(0, Math.ceil(r / 100 * this.stageOptions.length) - 1))] : `${r.toFixed(0)} %`, X = n.map((r) => ({ at: r.at, value: r.actual ?? null })), I = X.at(-1);
+    I && I.at < this.now && this.now - I.at <= 180 && X.push({ at: this.now, value: I.value });
+    const Ne = xe(X, s, o, e), De = xe(this.fanForecast.map((r) => ({ at: Date.parse(r.at) / 1e3, value: r.percentage })), s, o, e, 1 / 0), W = (r) => new Date(r * 1e3).toLocaleString(this.locale, { timeZone: this.timezone, weekday: "short", hour: "2-digit", minute: "2-digit" });
     return a`<svg viewBox=${`-52 0 ${e + 88} 380`} role="img" aria-label=${t ? "Luchtvochtigheid, douche en ventilatiestand" : "Humidity, shower and ventilation stage"} @pointermove=${(r) => {
-      const f = r.currentTarget.getBoundingClientRect(), D = Math.max(0, Math.min(1, ((r.clientX - f.left) / f.width * (e + 88) - 52) / e)), x = s + D * (o - s), b = n.filter((z) => z.at >= s && z.at <= this.now).sort((z, Z) => Math.abs(z.at - x) - Math.abs(Z.at - x))[0];
-      this.hover = b ? `${W(b.at)} · ${b.humidity === null ? "?" : b.humidity.toFixed(1) + " %"} · ${b.actual_stage ?? Ne(b.actual)} · ${b.shower_evidence === "motion_supported_inference" && b.shower ? t ? "Douche gedetecteerd" : "Shower detected" : b.shower_evidence !== "motion_supported_inference" ? t ? "Oude detectie onbeoordeeld" : "Old detection unassessed" : t ? "Geen douche" : "No shower"}` : "";
+      const f = r.currentTarget.getBoundingClientRect(), D = Math.max(0, Math.min(1, ((r.clientX - f.left) / f.width * (e + 88) - 52) / e)), x = s + D * (o - s), b = n.filter((z) => z.at >= s && z.at <= this.now).sort((z, L) => Math.abs(z.at - x) - Math.abs(L.at - x))[0];
+      this.hover = b ? `${W(b.at)} · ${b.humidity === null ? "?" : b.humidity.toFixed(1) + " %"} · ${b.actual_stage ?? Oe(b.actual)} · ${b.shower_evidence === "motion_supported_inference" && b.shower ? t ? "Douche gedetecteerd" : "Shower detected" : b.shower_evidence !== "motion_supported_inference" ? t ? "Oude detectie onbeoordeeld" : "Old detection unassessed" : t ? "Geen douche" : "No shower"}` : "";
     }}>
-   ${[0, 1, 2, 3, 4].map((r) => v`<line x1="0" x2=${e} y1=${20 + r * 40} y2=${20 + r * 40} stroke="currentColor" opacity=".07"/><text class="axis" x="-44" y=${24 + r * 40}>${(m - (m - u) * r / 4).toFixed(0)}${r === 0 ? " %" : ""}</text>`)}
-   ${I.filter((r) => r.shower === !0).map((r) => v`<rect class="event" x=${y(r.at)} y="20" width=${Math.max(1, y(r.end) - y(r.at))} height="160"/>`)}
+   ${[0, 1, 2, 3, 4].map((r) => v`<line x1="0" x2=${e} y1=${20 + r * 40} y2=${20 + r * 40} stroke="currentColor" opacity=".07"/><text class="axis" x="-44" y=${24 + r * 40}>${(g - (g - p) * r / 4).toFixed(0)}${r === 0 ? " %" : ""}</text>`)}
+   ${B.filter((r) => r.shower === !0).map((r) => v`<rect class="event" x=${y(r.at)} y="20" width=${Math.max(1, y(r.end) - y(r.at))} height="160"/>`)}
    ${de ? v`<polygon class="band" points=${de}/>` : ""}
    ${j.map((r) => v`<polyline class="target" points=${r}/>`)}${$.map((r) => v`<polyline class="measured" points=${r}/>`)}${_.map((r) => v`<polyline class="predicted" points=${r}/>`)}
    <line class="now" x1=${y(this.now)} x2=${y(this.now)} y1="16" y2="335"/>
    <text class="axis" x="0" y="205">${t ? "Douchemomenten" : "Shower events"}</text>
-   ${I.map((r) => v`<rect class="shower-span" x=${y(r.at)} y="214" width=${Math.max(1, y(r.end) - y(r.at))} height="16" fill=${r.shower === !0 ? "#2082ad" : r.shower === !1 ? "#88918d" : "#ce9e30"} opacity=${r.shower === !1 ? ".12" : ".65"}><title>${r.shower === null ? t ? "Onbeoordeeld (oude bron)" : "Unassessed (old source)" : r.shower ? t ? "Douche gedetecteerd" : "Shower detected" : t ? "Geen douche" : "No shower"} · ${r.status ?? "?"} · ${W(r.at)} – ${W(r.end)}</title></rect>`)}
+   ${B.map((r) => v`<rect class="shower-span" x=${y(r.at)} y="214" width=${Math.max(1, y(r.end) - y(r.at))} height="16" fill=${r.shower === !0 ? "#2082ad" : r.shower === !1 ? "#88918d" : "#ce9e30"} opacity=${r.shower === !1 ? ".12" : ".65"}><title>${r.shower === null ? t ? "Onbeoordeeld (oude bron)" : "Unassessed (old source)" : r.shower ? t ? "Douche gedetecteerd" : "Shower detected" : t ? "Geen douche" : "No shower"} · ${r.status ?? "?"} · ${W(r.at)} – ${W(r.end)}</title></rect>`)}
    <text class="axis" x="0" y="253">${t ? "Ventilatiestand · gemeten" : "Ventilation stage · observed"}</text>
    ${(this.stageOptions.length ? this.stageOptions.map((r, f) => ({ label: r.replace(/^Stand /, "S"), value: 100 * (f + 1) / this.stageOptions.length })) : [{ label: "100%", value: 100 }, { label: "50%", value: 50 }, { label: "0%", value: 0 }]).map((r) => v`<text class="axis" x="-44" y=${334 - r.value / 100 * 62}>${r.label}</text><line x1="0" x2=${e} y1=${330 - r.value / 100 * 62} y2=${330 - r.value / 100 * 62} stroke="currentColor" opacity=".06"/>`)}
-   ${Oe.map((r) => v`<polyline class="fan actual-stage" points=${r}/>`)}${De.map((r) => v`<polyline class="fan predicted conditional-stage" points=${r}><title>${t ? "Alleen bij gelijkblijvende stand en droogtrend" : "Only at unchanged fan operation and drying trend"}</title></polyline>`)}
+   ${Ne.map((r) => v`<polyline class="fan actual-stage" points=${r}/>`)}${De.map((r) => v`<polyline class="fan predicted conditional-stage" points=${r}><title>${t ? "Alleen bij gelijkblijvende stand en droogtrend" : "Only at unchanged fan operation and drying trend"}</title></polyline>`)}
    ${(e < 500 ? [0, 2, 4] : [0, 1, 2, 3, 4]).map((r) => v`<text class="axis" x=${r * e / 4} y="360" text-anchor=${r === 0 ? "start" : r === 4 ? "end" : "middle"}>${W(s + (o - s) * r / 4)}</text>`)}
   </svg><div class="footer" aria-live="polite">${this.hover}</div>`;
   }
 }
 customElements.get("aeris-timeline") || customElements.define("aeris-timeline", Dd);
-const g = "aeris", ke = g;
-function te(l, e, t) {
+const m = "aeris", ke = m;
+function Z(l, e, t) {
   const n = URL.createObjectURL(new Blob([e], { type: t })), i = document.createElement("a");
   i.href = n, i.download = l, i.click(), setTimeout(() => URL.revokeObjectURL(n), 2e3);
 }
@@ -1236,10 +1236,10 @@ class Pd extends w {
     this.properties = { hass: { attribute: !1 }, narrow: { type: Boolean }, panel: { attribute: !1 }, data: { state: !0 }, view: { state: !0 }, entry: { state: !0 }, error: { state: !0 }, settingsView: { state: !0 }, draft: { state: !0 }, query: { state: !0 }, hours: { state: !0 }, notice: { state: !0 }, busy: { state: !0 }, selectedControl: { state: !0 }, floorFilter: { state: !0 }, wizardStep: { state: !0 }, impact: { state: !0 }, setupView: { state: !0 }, settingsSection: { state: !0 } };
   }
   get lang() {
-    return q(this.hass?.language);
+    return G(this.hass?.language);
   }
   tr(e) {
-    return G(this.lang, e);
+    return F(this.lang, e);
   }
   reason(e) {
     return e ? this.tr("reasons." + e) : "—";
@@ -1263,7 +1263,7 @@ class Pd extends w {
   }
   async ws(e, t = {}) {
     if (!this.hass) throw Error("Home Assistant unavailable");
-    return this.hass.callWS({ type: g + "/" + e, ...this.entry ? { entry_id: this.entry } : {}, ...t });
+    return this.hass.callWS({ type: m + "/" + e, ...this.entry ? { entry_id: this.entry } : {}, ...t });
   }
   async load() {
     if (!(!this.hass || this.fetching)) {
@@ -1313,7 +1313,7 @@ class Pd extends w {
     this.change("zones", this.zones().map((i, o) => o === e ? { ...i, [t]: n } : i));
   }
   static {
-    this.styles = [ot, O`
+    this.styles = [ot, N`
  :host{display:block;background:var(--z-bg);color:var(--z-text);font-family:var(--z-font);min-height:100vh;--accent:#2475bb;--tint:#eaf3ff}*{box-sizing:border-box}main{max-width:1440px;margin:auto;padding:28px 32px 64px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}h1,h2,h3{font-family:var(--z-font-head);margin:0 0 12px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}h3{font-size:16px}p{line-height:1.55}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:7px}.badge{display:inline-flex;align-items:center;gap:8px;background:var(--z-card);border:1px solid var(--z-border);border-radius:24px;padding:8px 13px;font-size:12px}.badge::before{content:'';width:7px;height:7px;background:var(--accent);border-radius:50%}nav{display:flex;gap:4px;padding:6px;border:1px solid var(--z-border);border-radius:14px;background:var(--z-card);margin-bottom:26px;overflow:auto}button{font:inherit;cursor:pointer;border:1px solid var(--z-border);border-radius:9px;background:var(--z-card);color:var(--z-text);padding:10px 15px;min-height:42px}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.5;cursor:wait}nav button{flex:1;border:0;white-space:nowrap}nav button.active,.primary{background:var(--accent);color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:var(--z-card);border:1px solid var(--z-border);border-radius:16px;padding:22px;margin-bottom:18px;min-width:0}.metric .value{font-family:var(--z-font-head);font-size:30px;letter-spacing:-1px;margin:12px 0}.muted{color:var(--z-muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.actions{display:flex;flex-wrap:wrap;gap:8px}.pill{border-radius:8px;padding:5px 9px;background:var(--z-info-bg);font-size:12px}.legend{display:flex;gap:18px;font-size:12px;color:var(--z-muted);flex-wrap:wrap}.line{display:inline-block;width:25px;border-top:3px solid var(--accent);margin-right:6px}.dash{border-top-style:dashed}.banner{border-left:3px solid var(--accent);background:var(--z-card);padding:12px 16px;border-radius:8px;margin-bottom:18px}.error{color:var(--z-bad-text);background:var(--z-bad-bg);padding:14px;border-radius:10px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--z-border)}th{color:var(--z-muted);font-weight:500}.table-scroll{overflow:auto}input,select{font:inherit;background:var(--z-bg);color:var(--z-text);border:1px solid var(--z-border);border-radius:8px;padding:10px;min-height:42px;max-width:100%;width:100%}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--accent)}label{display:block;font-size:13px;line-height:1.5}.field{display:grid;grid-template-columns:minmax(180px,1fr) minmax(160px,1fr) 32px;gap:16px;align-items:start;padding:15px 0;border-bottom:1px solid var(--z-border)}details{position:relative}summary{cursor:pointer;list-style:none;border:1px solid var(--z-border);border-radius:50%;width:25px;height:25px;text-align:center;line-height:23px;font-weight:bold}details p{background:var(--z-info-bg);padding:14px;border-radius:10px;font-size:13px}details[open]{grid-column:1/-1}details[open] p{width:100%}.zone-editor{border:1px solid var(--z-border);border-radius:12px;padding:16px;margin:16px 0}.zone-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.search{max-width:460px;margin:16px 0}.empty{padding:40px 20px;text-align:center;color:var(--z-muted)}footer{color:var(--z-muted);font-size:11px;margin-top:24px}.good{color:var(--z-good-text)}.source-ok{color:var(--z-good-text);font-weight:600}.source-attention{color:var(--z-bad-text);font-weight:600}.reset-field{min-height:28px;padding:2px 6px;font-size:12px;border:0;text-decoration:underline}.owner-details>summary{width:auto;height:auto;border-radius:8px;padding:8px;text-align:left}.automatic-advice{border-left:3px solid var(--z-border);padding-left:12px;margin:18px 0}.control-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.control-row label{min-width:120px}.stat{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--z-border)}.preview{color:var(--accent)}a{color:var(--accent)}.source-summary summary{width:auto;height:auto;border-radius:8px;text-align:left;padding:8px;line-height:1.5}.zone-fields small{display:block}select[multiple]{min-height:110px}.field>*{min-width:0;overflow-wrap:anywhere}.advanced-zone{margin-top:16px}.advanced-zone>summary{width:auto;height:auto;border-radius:8px;padding:8px;text-align:left}.schedule-row{border:1px solid var(--z-border);border-radius:8px;padding:12px;margin:12px 0}.schedule-row .actions label{display:flex;align-items:center;gap:6px}
  @media(max-width:700px){main{padding:18px 14px 40px}header{align-items:flex-start;flex-direction:column}h1{font-size:26px}.card{padding:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric .value{font-size:24px}nav button{padding:10px}.field{grid-template-columns:1fr 32px}.field>label{grid-column:1}.field>input,.field>select,.field>div,.field>ha-selector{grid-column:1}.field>details{grid-column:2;grid-row:auto}.badge{font-size:11px}.row{align-items:flex-start}}
  @media(max-width:360px){.grid{grid-template-columns:1fr}}
@@ -1321,10 +1321,10 @@ class Pd extends w {
   }
   render() {
     const e = this.data;
-    return a`<header class="app-header"><div class="brand">${nt(g)}<h1>${g.toUpperCase()}</h1></div><nav class="app-tabs" aria-label="Navigation">${["plan", "savings", "settings", "diagnostics"].map((t) => a`<button class=${this.view === t ? "active" : ""} aria-current=${this.view === t ? "page" : c} @click=${() => this.view = t}>${t === "control" ? this.lang === "nl" ? "Ventilatie" : "Ventilation" : this.tr(t)}</button>`)}</nav><div class="header-tools"><span class="header-status" title=${e?.armed ? this.reason(e.mode) : this.tr("shadow")}>${e?.armed ? this.reason(e.mode) : "Shadow Mode"}</span><button class="header-refresh" aria-label=${this.tr("refresh")} @click=${() => this.load()}>↻</button><details class="version-details"><summary aria-label=${this.lang === "nl" ? "Versie en updates" : "Version and updates"}>v${e?.version ?? "—"}</summary><div class="version-popover"><strong>${g.toUpperCase()}</strong><p>${this.tr("beta")}</p>${this.versionCheck()}</div></details></div></header><main>
+    return a`<header class="app-header"><div class="brand">${nt(m)}<h1>${m.toUpperCase()}</h1></div><nav class="app-tabs" aria-label="Navigation">${["plan", "savings", "settings", "diagnostics"].map((t) => a`<button class=${this.view === t ? "active" : ""} aria-current=${this.view === t ? "page" : c} @click=${() => this.view = t}>${t === "control" ? this.lang === "nl" ? "Ventilatie" : "Ventilation" : this.tr(t)}</button>`)}</nav><div class="header-tools"><span class="header-status" title=${e?.armed ? this.reason(e.mode) : this.tr("shadow")}>${e?.armed ? this.reason(e.mode) : "Shadow Mode"}</span><button class="header-refresh" aria-label=${this.tr("refresh")} @click=${() => this.load()}>↻</button><details class="version-details"><summary aria-label=${this.lang === "nl" ? "Versie en updates" : "Version and updates"}>v${e?.version ?? "—"}</summary><div class="version-popover"><strong>${m.toUpperCase()}</strong><p>${this.tr("beta")}</p>${this.versionCheck()}</div></details></div></header><main>
   ${this.error ? a`<p class="error" role="alert">${this.tr("failed")}: ${this.error}</p>` : c}${this.notice ? a`<p class="banner" role="status">${this.notice}</p>` : c}
   ${e ? this.view === "plan" ? this.plan(e) : this.view === "control" ? this.control(e) : this.view === "savings" ? this.savings(e) : this.view === "settings" ? this.settings() : this.diagnostics(e) : a`<p class="empty">${this.tr("loading")}</p>`}
-  <footer>${g.toUpperCase()} · ${e?.armed ? this.reason(e.mode) : this.tr("safe")} · ${e?.at ? new Date(e.at).toLocaleString(this.lang) : ""}</footer></main>`;
+  <footer>${m.toUpperCase()} · ${e?.armed ? this.reason(e.mode) : this.tr("safe")} · ${e?.at ? new Date(e.at).toLocaleString(this.lang) : ""}</footer></main>`;
   }
   metric(e, t, n = "") {
     return a`<div class="card metric"><span class="muted">${e}</span><div class="value">${typeof t == "boolean" ? this.bool(t) : this.num(t, n)}</div></div>`;
@@ -1382,7 +1382,7 @@ class Pd extends w {
  <label>${this.tr("return_target")}<input type="number" min="5" max=${100} step="0.5" .value=${String(e.return_target ?? 25)} @change=${(i) => this.updateZone(t, "return_target", Number(i.target.value))}></label>
  ${e.actuator ? a`<label>${this.tr("external_controller")}<select @change=${(i) => this.updateZone(t, "external_controller", i.target.value)}>${["unknown", "none", "node_red", "other"].map((i) => a`<option value=${i} .selected=${(e.external_controller ?? "unknown") === i}>${this.reason(i)}</option>`)}</select></label><label><input type="checkbox" .checked=${e.ownership_reviewed === !0} @change=${(i) => this.updateZone(t, "ownership_reviewed", i.target.checked)}> ${this.tr("ownership_reviewed")}</label>` : c}
  </div><p class="muted">${this.tr("calendar_help")} ${this.tr("ownership_help")}</p><h3>${this.tr("weekly_schedule")}</h3>
- ${n.map((i, o) => a`<div class="schedule-row"><div class="actions">${["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((s, d) => a`<label><input type="checkbox" .checked=${i.days.includes(d)} @change=${(h) => this.updateZone(t, "schedule", n.map((p, u) => u === o ? { ...p, days: h.target.checked ? [...p.days, d].sort() : p.days.filter((m) => m !== d) } : p))}>${this.tr(s)}</label>`)}</div><div class="zone-fields"><label>${this.tr("from")}<input type="time" .value=${i.start} @change=${(s) => this.updateSchedule(t, o, "start", s.target.value)}></label><label>${this.tr("until")}<input type="time" .value=${i.end} @change=${(s) => this.updateSchedule(t, o, "end", s.target.value)}></label><label>${this.tr("desired")}<input type="number" min="5" max=${100} step="0.5" .value=${String(i.target)} @change=${(s) => this.updateSchedule(t, o, "target", Number(s.target.value))}></label></div><button @click=${() => this.updateZone(t, "schedule", n.filter((s, d) => d !== o))}>${this.tr("remove")}</button></div>`)}
+ ${n.map((i, o) => a`<div class="schedule-row"><div class="actions">${["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((s, d) => a`<label><input type="checkbox" .checked=${i.days.includes(d)} @change=${(h) => this.updateZone(t, "schedule", n.map((u, p) => p === o ? { ...u, days: h.target.checked ? [...u.days, d].sort() : u.days.filter((g) => g !== d) } : u))}>${this.tr(s)}</label>`)}</div><div class="zone-fields"><label>${this.tr("from")}<input type="time" .value=${i.start} @change=${(s) => this.updateSchedule(t, o, "start", s.target.value)}></label><label>${this.tr("until")}<input type="time" .value=${i.end} @change=${(s) => this.updateSchedule(t, o, "end", s.target.value)}></label><label>${this.tr("desired")}<input type="number" min="5" max=${100} step="0.5" .value=${String(i.target)} @change=${(s) => this.updateSchedule(t, o, "target", Number(s.target.value))}></label></div><button @click=${() => this.updateZone(t, "schedule", n.filter((s, d) => d !== o))}>${this.tr("remove")}</button></div>`)}
  <button @click=${() => this.updateZone(t, "schedule", [...n, { days: [0, 1, 2, 3, 4], start: "06:30", end: "21:00", target: 25 }])}>${this.tr("add_schedule")}</button></details>`;
   }
   updateSchedule(e, t, n, i) {
@@ -1437,7 +1437,7 @@ class Pd extends w {
   }
   plan(e) {
     const t = this.lang === "nl", n = e.zones.find((i) => i.id === e.shower_zone) ?? e.zones.find((i) => i.actuator) ?? e.zones[0];
-    return a`<div class="row"><div><h2>${t ? "Douche en ventilatie" : "Shower and ventilation"}</h2><p class="muted">${t ? "Eerst douchevocht betrouwbaar herkennen, passend ventileren en op tijd terugschakelen." : "First detect shower humidity reliably, ventilate appropriately and return to base in time."}</p></div><div class="actions">${[2, 6, 24].map((i) => a`<button class=${i === this.hours ? "primary" : ""} @click=${() => this.hours = i}>${i} h</button>`)}</div></div>
+    return a`${this.presenceInfo(e)}<div class="row"><div><h2>${t ? "Douche en ventilatie" : "Shower and ventilation"}</h2><p class="muted">${t ? "Eerst douchevocht betrouwbaar herkennen, passend ventileren en op tijd terugschakelen." : "First detect shower humidity reliably, ventilate appropriately and return to base in time."}</p></div><div class="actions">${[2, 6, 24].map((i) => a`<button class=${i === this.hours ? "primary" : ""} @click=${() => this.hours = i}>${i} h</button>`)}</div></div>
  ${n ? a`<div class="grid shower-summary">${this.metric(t ? "Douche" : "Shower", e.shower)}${this.metric(this.tr("humidity"), n.humidity, "%")}<div class="card metric"><span class="muted">${t ? "Werkelijke ventilatiestand" : "Actual ventilation stage"}</span><div class="value">${this.fanLabel(n, n.decision.actual)}</div><span class="muted">${t ? "Advies" : "Advice"}: ${this.fanLabel(n, n.decision.desired)}</span></div></div><section class="card shower-plan"><div class="row"><h2>${n.name || n.id}</h2><span class="pill">${e.shower_detection?.status ?? e.water?.status ?? this.tr("unknown")}</span></div><aeris-timeline .timezone=${e.timezone ?? "UTC"} .history=${e.history} .forecast=${n.forecast} .fanForecast=${n.ventilation_forecast ?? []} .stageOptions=${n.select_options ?? []} .zone=${n.id} .hours=${this.hours} .now=${Date.parse(e.at) / 1e3} .metric=${"humidity"} .locale=${this.lang}></aeris-timeline><div class="legend"><span><i class="line"></i>${t ? "Luchtvochtigheid · %" : "Humidity · %"}</span><span><i class="line" style="border-color:#65a69a"></i>${t ? "Werkelijke stand" : "Actual stage"}</span><span><i class="line dash"></i>${t ? "Verwachting · indien voldoende metingen" : "Forecast · when observations qualify"}</span></div><p>${this.reason(n.decision.reason)} · ${t ? "Voorgestelde stand" : "Proposed stage"}: <strong>${this.fanLabel(n, n.decision.desired)}</strong></p><p class="muted">${e.shower_detection ? this.reason(e.shower_detection.reason) : ""}. ${t ? "De standlijn toont gemeten bediening; een advies is geen uitgevoerde opdracht. Oranje douchevakken zijn oude, onbeoordeelde detecties." : "The stage line shows observed operation; advice is not an executed command. Amber shower spans are old, unassessed detections."}</p>${n.ventilation_forecast?.length ? a`<p class="muted">${t ? "De gestreepte standlijn geldt alleen als de huidige stand en droogtrend gelijk blijven. Terugschakelen volgt pas wanneer ook de bovengrens van de vochtverwachting laag genoeg is, met bevestigingstijd." : "The dashed stage line is conditional on unchanged fan operation and drying trend. Return to base requires the upper humidity forecast bound to be low enough, plus confirmation time."}</p>` : a`<p class="muted">${t ? "Nog geen onderbouwde terugschakeltijd. AERIS leert van de gemeten vochtpiek, stand en nadroogtijd." : "No qualified return-to-base time yet. AERIS learns from the measured humidity peak, stage and drying duration."}</p>`}${this.sourceSummary(n)}</section>` : a`<p class="card empty">${this.tr("empty")}</p>`}
  ${this.showerProgress(e)}
  <details class="plan-details card"><summary>${t ? "Bediening en automatische bevoegdheid" : "Controls and automatic authority"}</summary>${this.control(e)}</details>
@@ -1461,11 +1461,30 @@ class Pd extends w {
       this.mutate("override", { zone: t.id, value: Number(i.get("value")), minutes: Number(i.get("minutes")) });
     }}><label>${this.tr("override")}<input name="value" type="number" step="0.5" min=${10} max=${100} .value=${String(t.decision.desired ?? 30)} required></label><label>${this.tr("minutes")}<input name="minutes" type="number" min="1" max="1440" value="60" required></label><button ?disabled=${this.busy}>${this.tr("apply")}</button><button type="button" @click=${() => this.mutate("clear_override", { zone: t.id })}>${this.tr("clear")}</button></form>` : c}</section>`)}${this.auditView(e)}`;
   }
+  presenceInfo(e) {
+    const t = e.presence_status;
+    if (!t) return c;
+    const n = this.lang === "nl";
+    return a`<p class="muted presence-evidence">${n ? "Persoon thuis" : "Person home"}: <strong>${this.bool(t.person_home)}</strong> · ${n ? "Woning bezet" : "House occupied"}: ${this.bool(t.occupied)}${t.motion_recent ? a` · ${n ? "Recente binnenbeweging" : "Recent indoor motion"}` : c}${t.office_expected_away ? a` · ${n ? "Kantoor verwacht (geen bewijs van afwezigheid)" : "Office expected (not proof of absence)"}` : c}</p>`;
+  }
+  decisionLogView(e) {
+    const t = e.decision_log;
+    if (!t) return c;
+    const n = this.lang === "nl";
+    return a`<section class="card"><h2>${n ? "Beslislog en spreadsheet" : "Decision log and spreadsheet"}</h2><p>${t.enabled ? n ? "Adviezen en onderbouwing worden vastgelegd, ook in Shadow Mode." : "Advice and evidence are recorded, including in Shadow Mode." : n ? "Schakel de beslislog in via Instellingen om adviezen naar je spreadsheet te schrijven." : "Enable decision logging in Settings to write advice to your spreadsheet."}</p><p>${n ? "Bevestigd in spreadsheet" : "Confirmed in spreadsheet"}: ${t.sent} · ${n ? "Wachtrij" : "Queue"}: ${t.pending} · ${n ? "Ontvangst onzeker" : "Receipt uncertain"}: ${t.uncertain}</p>${t.last_success ? a`<p class="muted">${n ? "Laatst bevestigd" : "Last confirmed"}: ${this.clock(t.last_success)}</p>` : c}${t.last_error || t.overflow ? a`<p class="error">${t.last_error ?? ""} ${t.overflow ? `${n ? "Logregels niet opgenomen wegens volle wachtrij" : "Rows not recorded due to full queue"}: ${t.overflow}` : ""}</p>` : c}<p class="muted">${n ? "Het regeladvies, effectieve voorstel, werkelijke stand en blokkades staan apart. Het effect van een niet-uitgevoerde opdracht is niet gemeten. Bij onzekere ontvangst wordt niet blind opnieuw geschreven." : "Policy advice, effective proposal, actual operation and blockers are separate. The effect of an unexecuted command is not measured. Uncertain delivery is not blindly retried."}</p><div class="actions">${t.spreadsheet_url?.startsWith("https://docs.google.com/spreadsheets/d/") ? a`<a href=${t.spreadsheet_url} target="_blank" rel="noopener">${n ? "Open beslislog" : "Open decision log"}</a>` : c}${this.hass?.user?.is_admin ? a`<button @click=${async () => {
+      try {
+        const i = await this.ws("read", { view: "decision_log" });
+        Z(m + "-decision-evidence.json", JSON.stringify(i, null, 2), "application/json");
+      } catch (i) {
+        this.error = String(i);
+      }
+    }}>${n ? "Loggegevens downloaden" : "Download evidence"}</button>` : c}</div></section>`;
+  }
   savings(e) {
-    return a`<div class="grid">${this.metric(this.tr("consumption"), e.totals.amount_observed_today, "kWh")}${this.metric(this.tr("cost"), e.totals.cost_observed_today, "€")}</div>${this.referenceView(e)}<section class="card"><p>${this.tr("coverage")}</p><button @click=${async () => {
+    return a`${this.decisionLogView(e)}<div class="grid">${this.metric(this.tr("consumption"), e.totals.amount_observed_today, "kWh")}${this.metric(this.tr("cost"), e.totals.cost_observed_today, "€")}</div>${this.referenceView(e)}<section class="card"><p>${this.tr("coverage")}</p><button @click=${async () => {
       try {
         const t = await this.ws("read", { view: "csv" });
-        te(ke + "-intervals.csv", t.csv, "text/csv");
+        Z(ke + "-intervals.csv", t.csv, "text/csv");
       } catch (t) {
         this.error = String(t);
       }
@@ -1477,9 +1496,9 @@ class Pd extends w {
     }}></ha-selector>`;
   }
   field(e) {
-    const t = this.draft[e.key], n = e.label[this.lang], i = e.kind === "entities" ? this.entityPicker(t, e.domains ?? [], (d) => this.change(e.key, d), !0) : e.kind === "entity" ? this.entityPicker(t, e.domains ?? [], (d) => this.change(e.key, d)) : e.key === "notification_service" ? a`<select aria-label=${n} .value=${String(t ?? "")} @change=${(d) => this.change(e.key, d.target.value)}><option value="" .selected=${!t}>${this.tr("panel_only")}</option>${this.settingsView?.notification_services?.map((d) => a`<option value=${d} .selected=${t === d}>${d.replace("notify.mobile_app_", "")}</option>`)}</select>` : e.kind === "boolean" ? a`<input type="checkbox" aria-label=${n} .checked=${!!t} @change=${(d) => this.change(e.key, d.target.checked)}>` : e.kind === "select" ? a`<select aria-label=${n} .value=${String(t ?? "")} @change=${(d) => this.change(e.key, d.target.value)}>${e.options?.map((d) => a`<option value=${d} .selected=${t === d}>${this.reason(d)}</option>`)}</select>` : a`<div><input aria-label=${n} type=${e.kind === "time" ? "time" : e.kind === "datetime" ? "datetime-local" : e.kind === "number" ? "number" : "text"} step=${e.kind === "number" ? "any" : c} min=${e.minimum ?? c} max=${e.maximum ?? c} .value=${e.kind === "datetime" ? ye(String(t ?? ""), this.settingsView?.timezone ?? this.data?.timezone ?? "UTC") : String(t ?? "")} @change=${(d) => {
+    const t = this.draft[e.key], n = e.label[this.lang], i = e.kind === "sheet_entry" ? a`<ha-selector aria-label=${n} .hass=${this.hass} .selector=${{ config_entry: { integration: "google_sheets" } }} .value=${String(t ?? "")} @value-changed=${(d) => this.change(e.key, d.detail.value ?? "")}></ha-selector>` : e.kind === "weekdays" ? a`<div class="weekday-choices">${(e.options ?? []).map((d) => a`<label><input type="checkbox" .checked=${(t ?? []).includes(d)} @change=${(h) => this.change(e.key, h.target.checked ? [...t ?? [], d] : (t ?? []).filter((u) => u !== d))}>${this.tr(d)}</label>`)}</div>` : e.kind === "entities" ? this.entityPicker(t, e.domains ?? [], (d) => this.change(e.key, d), !0) : e.kind === "entity" ? this.entityPicker(t, e.domains ?? [], (d) => this.change(e.key, d)) : e.key === "notification_service" ? a`<select aria-label=${n} .value=${String(t ?? "")} @change=${(d) => this.change(e.key, d.target.value)}><option value="" .selected=${!t}>${this.tr("panel_only")}</option>${this.settingsView?.notification_services?.map((d) => a`<option value=${d} .selected=${t === d}>${d.replace("notify.mobile_app_", "")}</option>`)}</select>` : e.kind === "boolean" ? a`<input type="checkbox" aria-label=${n} .checked=${!!t} @change=${(d) => this.change(e.key, d.target.checked)}>` : e.kind === "select" ? a`<select aria-label=${n} .value=${String(t ?? "")} @change=${(d) => this.change(e.key, d.target.value)}>${e.options?.map((d) => a`<option value=${d} .selected=${t === d}>${this.reason(d)}</option>`)}</select>` : a`<div><input aria-label=${n} type=${e.kind === "time" ? "time" : e.kind === "datetime" ? "datetime-local" : e.kind === "number" ? "number" : "text"} step=${e.kind === "number" ? "any" : c} min=${e.minimum ?? c} max=${e.maximum ?? c} .value=${e.kind === "datetime" ? ye(String(t ?? ""), this.settingsView?.timezone ?? this.data?.timezone ?? "UTC") : String(t ?? "")} @change=${(d) => {
       const h = d.target.value;
-      this.change(e.key, e.kind === "number" ? Od(h, this.lang) : h);
+      this.change(e.key, e.kind === "number" ? Nd(h, this.lang) : h);
     }}>${e.kind === "datetime" ? a`<small class="muted">${this.settingsView?.timezone ?? this.data?.timezone ?? "UTC"} · ${this.tr("date_example")}</small>` : c}</div>`, o = JSON.stringify(t) !== JSON.stringify(e.default), s = typeof e.default == "boolean" ? this.lang === "nl" ? e.default ? "aan" : "uit" : e.default ? "on" : "off" : Array.isArray(e.default) ? e.default.length ? JSON.stringify(e.default) : "—" : String(e.default ?? "—");
     return a`<div class="field"><div class="field-copy"><div class="field-title"><label>${n}</label><details class="field-info"><summary aria-label=${this.tr("help")}>i</summary><p>${this.tr("recommended")}: ${s} ${e.unit ?? ""}${e.minimum !== void 0 ? a`<br>${this.tr("allowed")}: ${e.minimum}–${e.maximum} ${e.unit ?? ""}` : c}</p></details></div><p class="field-help">${e.help[this.lang]}</p><small class="field-default">${o ? this.lang === "nl" ? "Eigen waarde" : "Own value" : this.lang === "nl" ? "Standaardwaarde" : "Default value"}${o ? a` · <button type="button" class="reset-field" @click=${() => this.change(e.key, structuredClone(e.default))}>${this.lang === "nl" ? "terug naar de standaard" : "back to default"} (${s})</button>` : c}</small></div><div class="field-control"><div>${i}</div>${e.unit ? a`<span class="field-unit">${e.unit}</span>` : c}</div></div>`;
   }
@@ -1522,7 +1541,7 @@ class Pd extends w {
     return e.key.startsWith("vacation") || e.key === "home_zone" ? "vacation" : e.group;
   }
   groupDescription(e) {
-    return { general: ["modus, meldingen, pauze", "mode, notifications, pause"], sources: ["sensoren, weer en aanwezigheid", "sensors, weather and presence"], tariffs: ["leverancier, prijzen en kosten", "supplier, prices and costs"], comfort: ["temperaturen en tijdvakken", "temperatures and schedules"], ventilation: ["standen, capaciteit en grenzen", "stages, capacity and limits"], drying: ["vocht, douche en nadrogen", "humidity, shower and drying"], air_quality: ["CO₂ en luchtkwaliteit", "CO₂ and air quality"], shower: ["beweging, water en maximale duur", "motion, water and maximum duration"], vacation: ["niemand thuis, begin en einde", "nobody home, start and end"], zones: ["ruimtes, verdiepingen en apparaten", "rooms, floors and devices"], model: ["leren, kwaliteit en referentie", "learning, quality and reference"], safety: ["bevoegdheid en grenzen", "authority and limits"], journal: ["dagrecords, export en herstel", "day records, export and recovery"], previous_model: ["oude modellen en aannames", "previous models and assumptions"], arrival: ["thuiskomst en opwarmen", "arrival and warming"], physics: ["woning en luchtstromen", "house and airflow"], airflow: ["ventilatie en luchtstromen", "ventilation and airflow"], advanced: ["overige instellingen", "other settings"] }[e]?.[this.lang === "nl" ? 0 : 1] ?? "";
+    return { presence: ["persoon, beweging en kantoor", "person, motion and office"], decision_log: ["adviezen, onderbouwing en export", "advice, evidence and export"], general: ["modus, meldingen, pauze", "mode, notifications, pause"], sources: ["sensoren, weer en aanwezigheid", "sensors, weather and presence"], tariffs: ["leverancier, prijzen en kosten", "supplier, prices and costs"], comfort: ["temperaturen en tijdvakken", "temperatures and schedules"], ventilation: ["standen, capaciteit en grenzen", "stages, capacity and limits"], drying: ["vocht, douche en nadrogen", "humidity, shower and drying"], air_quality: ["CO₂ en luchtkwaliteit", "CO₂ and air quality"], shower: ["beweging, water en maximale duur", "motion, water and maximum duration"], vacation: ["niemand thuis, begin en einde", "nobody home, start and end"], zones: ["ruimtes, verdiepingen en apparaten", "rooms, floors and devices"], model: ["leren, kwaliteit en referentie", "learning, quality and reference"], safety: ["bevoegdheid en grenzen", "authority and limits"], journal: ["dagrecords, export en herstel", "day records, export and recovery"], previous_model: ["oude modellen en aannames", "previous models and assumptions"], arrival: ["thuiskomst en opwarmen", "arrival and warming"], physics: ["woning en luchtstromen", "house and airflow"], airflow: ["ventilatie en luchtstromen", "ventilation and airflow"], advanced: ["overige instellingen", "other settings"] }[e]?.[this.lang === "nl" ? 0 : 1] ?? "";
   }
   groupLabel(e) {
     return e === "vacation" ? this.tr("vacation") : e === "zones" ? this.lang === "nl" ? "Ruimtes en apparaten" : "Rooms and devices" : this.tr("groups." + e);
@@ -1530,7 +1549,7 @@ class Pd extends w {
   settings() {
     const e = this.settingsView;
     if (!e) return a`<p>${this.tr("loading")}</p>`;
-    const t = ["general", "sources", "tariffs", "comfort", "ventilation", "shower", "vacation", "zones", "drying", "air_quality", "model", "journal", "previous_model", "arrival", "physics", "airflow", "safety", "advanced"], n = [...new Set(e.fields.filter((s) => s.kind !== "zones").map((s) => this.settingGroup(s))), "zones"].sort((s, d) => (t.includes(s) ? t.indexOf(s) : 99) - (t.includes(d) ? t.indexOf(d) : 99)), i = n.includes(this.settingsSection) ? this.settingsSection : n[0], o = !!this.query.trim();
+    const t = ["general", "presence", "sources", "tariffs", "comfort", "ventilation", "shower", "vacation", "zones", "drying", "air_quality", "model", "journal", "decision_log", "previous_model", "arrival", "physics", "airflow", "safety", "advanced"], n = [...new Set(e.fields.filter((s) => s.kind !== "zones").map((s) => this.settingGroup(s))), "zones"].sort((s, d) => (t.includes(s) ? t.indexOf(s) : 99) - (t.includes(d) ? t.indexOf(d) : 99)), i = n.includes(this.settingsSection) ? this.settingsSection : n[0], o = !!this.query.trim();
     return a`<div class="settings-top"><div><h2>${this.tr("settings")}</h2><p class="muted">${this.lang === "nl" ? "Wijzigingen worden bewaard met Instellingen opslaan." : "Changes persist when you Save settings."}</p></div><input class="search" type="search" aria-label=${this.tr("search")} placeholder=${this.tr("search")} .value=${this.query} @input=${(s) => this.query = s.target.value}></div><div class="settings-layout"><nav class="settings-nav" aria-label=${this.lang === "nl" ? "Instellingencategorieën" : "Settings categories"}>${n.map((s) => a`<button class=${!o && i === s ? "active" : ""} aria-current=${!o && i === s ? "page" : c} @click=${() => {
       this.settingsSection = s, this.query = "", this.wizardStep = -1;
     }}><strong>${this.groupLabel(s)}</strong><small>${this.groupDescription(s)}</small></button>`)}</nav><div class="settings-content"><div class="settings-tools">${this.wizardStep >= 0 ? this.wizard() : a`<button @click=${() => this.startWizard()}>${this.tr("setup_wizard")}</button>`}</div>${this.impactView()}
@@ -1539,7 +1558,7 @@ class Pd extends w {
       return d.length ? a`<section class="card"><h2>${this.groupLabel(s)}</h2>${d.map((h) => this.field(h))}</section>` : c;
     })}
   ${this.wizardStep < 0 && (i === "zones" || o) || [1, 2].includes(this.wizardStep) ? a`<section class="card"><h2>${this.tr("zone")}</h2>${this.zones().map((s, d) => this.zoneEditor(s, d))}<button @click=${() => this.change("zones", [...this.zones(), { id: "zone_" + crypto.randomUUID().replaceAll("-", "").slice(0, 12), name: this.tr("default_name") }])}>+ ${this.tr("add")}</button></section>` : c}
-  <div class="settings-actions"><button @click=${() => this.previewSettings()}>${this.tr("preview_changes")}</button><button class="primary" ?disabled=${this.busy} @click=${() => this.mutate("settings", this.draft)}>${this.tr("save")}</button><button @click=${() => te(g + "-config.json", JSON.stringify({ domain: g, version: 1, settings: this.draft }, null, 2), "application/json")}>${this.tr("export")}</button><label><button @click=${() => this.renderRoot.querySelector("#import")?.click()}>${this.tr("import_config")}</button><input id="import" type="file" accept="application/json" hidden @change=${async (s) => {
+  <div class="settings-actions"><button @click=${() => this.previewSettings()}>${this.tr("preview_changes")}</button><button class="primary" ?disabled=${this.busy} @click=${() => this.mutate("settings", this.draft)}>${this.tr("save")}</button><button @click=${() => Z(m + "-config.json", JSON.stringify({ domain: m, version: 1, settings: this.draft }, null, 2), "application/json")}>${this.tr("export")}</button><label><button @click=${() => this.renderRoot.querySelector("#import")?.click()}>${this.tr("import_config")}</button><input id="import" type="file" accept="application/json" hidden @change=${async (s) => {
       try {
         const d = s.target.files?.[0];
         if (!d) return;
@@ -1556,7 +1575,7 @@ class Pd extends w {
     return a`${this.maintenanceView(e)}${this.ownershipDetails(e)}${this.practiceView(e)}<section class="card"><h2>${this.tr("diagnostics")}</h2><div class="stat"><span>${this.tr("mode")}</span><strong>${this.reason(e.mode)}</strong></div><div class="stat"><span>${this.tr("armed")}</span><strong>${this.tr("authority_" + (e.control ?? "shadow"))}</strong></div><button @click=${async () => {
       try {
         const t = await this.ws("read", { view: "diagnostics" });
-        te(g + "-diagnostics.json", JSON.stringify(t, null, 2), "application/json");
+        Z(m + "-diagnostics.json", JSON.stringify(t, null, 2), "application/json");
       } catch (t) {
         this.error = String(t);
       }
@@ -1564,15 +1583,15 @@ class Pd extends w {
   <section class="card"><h2>${this.tr("issues")}</h2>${e.issues.length ? e.issues.map((t) => a`<p class="banner">${this.tr(t.role ?? "source")} · ${t.entity ? this.entityName(t.entity) : t.zone ?? ""}<br><span class="muted">${this.reason(t.code)}${t.age_seconds !== void 0 ? a` · ${this.tr("sample_age")}: ${this.num(t.age_seconds / 60, "min")} / ${this.num((t.maximum_age_seconds ?? 0) / 60, "min")}` : c}${t.required_sources !== void 0 ? a` · ${t.valid_sources}/${t.required_sources}` : c}</span></p>`) : a`<p class="good">${this.tr("no_issues")}</p>`}</section><section class="card"><h2>${this.tr("events")}</h2><div class="table-scroll"><table><thead><tr><th>${this.tr("now")}</th><th>${this.tr("zone")}</th><th>${this.tr("reason")}</th></tr></thead><tbody>${[...e.events].reverse().map((t) => a`<tr><td>${new Date(t.at).toLocaleString(this.lang)}</td><td>${t.zone ?? "—"}</td><td>${t.code} · ${this.reason(t.reason ?? null)}</td></tr>`)}</tbody></table>${e.events.length ? c : a`<p class="muted">${this.tr("no_events")}</p>`}</div></section>`;
   }
 }
-function Td() {
-  const l = g + "-fonts";
+function Rd() {
+  const l = m + "-fonts";
   if (document.getElementById(l)) return;
   const e = document.createElement("style");
-  e.id = l, e.textContent = [["Inter", 400, "inter-latin-400-normal.woff2"], ["Inter", 600, "inter-latin-600-normal.woff2"], ["Inter", 700, "inter-latin-700-normal.woff2"], ["Space Grotesk", 700, "space-grotesk-latin-700-normal.woff2"]].map(([t, n, i]) => `@font-face{font-family:'${t}';font-weight:${n};font-display:swap;src:url('/${g}_static/fonts/${i}') format('woff2')}`).join(""), document.head.append(e);
+  e.id = l, e.textContent = [["Inter", 400, "inter-latin-400-normal.woff2"], ["Inter", 600, "inter-latin-600-normal.woff2"], ["Inter", 700, "inter-latin-700-normal.woff2"], ["Space Grotesk", 700, "space-grotesk-latin-700-normal.woff2"]].map(([t, n, i]) => `@font-face{font-family:'${t}';font-weight:${n};font-display:swap;src:url('/${m}_static/fonts/${i}') format('woff2')}`).join(""), document.head.append(e);
 }
-Td();
-customElements.get(g + "-panel") || customElements.define(g + "-panel", Pd);
-class Vd extends w {
+Rd();
+customElements.get(m + "-panel") || customElements.define(m + "-panel", Pd);
+class Td extends w {
   constructor() {
     super(...arguments), this.config = {}, this.error = "";
   }
@@ -1600,20 +1619,20 @@ class Vd extends w {
     if (this.hass)
       try {
         let e = this.config.entry_id;
-        e || (e = (await this.hass.callWS({ type: g + "/read" })).entries[0]?.id), e && (this.data = await this.hass.callWS({ type: g + "/read", entry_id: e }));
+        e || (e = (await this.hass.callWS({ type: m + "/read" })).entries[0]?.id), e && (this.data = await this.hass.callWS({ type: m + "/read", entry_id: e }));
       } catch (e) {
         this.error = String(e);
       }
   }
   render() {
     const e = this.data?.zones.filter((t) => !this.config.zone || t.id === this.config.zone) ?? [];
-    return a`<ha-card header=${g.toUpperCase()}><div style="padding:16px"><p>${G(q(this.hass?.language), this.data?.armed ? "reasons." + this.data.mode : "shadow")}</p>${this.error ? a`<p>${this.error}</p>` : c}${e.map((t) => a`<p><b>${t.name || t.id}</b> · ${t.temperature ?? "—"} °C · ${t.humidity ?? "—"} %<br>${G(q(this.hass?.language), "desired")}: ${t.decision.desired ?? "—"} · ${G(q(this.hass?.language), "reasons." + t.decision.reason)}</p>`)}</div></ha-card>`;
+    return a`<ha-card header=${m.toUpperCase()}><div style="padding:16px"><p>${F(G(this.hass?.language), this.data?.armed ? "reasons." + this.data.mode : "shadow")}</p>${this.error ? a`<p>${this.error}</p>` : c}${e.map((t) => a`<p><b>${t.name || t.id}</b> · ${t.temperature ?? "—"} °C · ${t.humidity ?? "—"} %<br>${F(G(this.hass?.language), "desired")}: ${t.decision.desired ?? "—"} · ${F(G(this.hass?.language), "reasons." + t.decision.reason)}</p>`)}</div></ha-card>`;
   }
 }
-customElements.get(g + "-card") || customElements.define(g + "-card", Vd);
-const J = window;
-J.customCards = J.customCards ?? [];
-J.customCards.some((l) => l.type === g + "-card") || J.customCards.push({ type: g + "-card", name: g.toUpperCase(), description: "Qualified observations and shadow proposals" });
+customElements.get(m + "-card") || customElements.define(m + "-card", Td);
+const Y = window;
+Y.customCards = Y.customCards ?? [];
+Y.customCards.some((l) => l.type === m + "-card") || Y.customCards.push({ type: m + "-card", name: m.toUpperCase(), description: "Qualified observations and shadow proposals" });
 export {
   Pd as Panel
 };
