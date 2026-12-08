@@ -1,5 +1,5 @@
-# v0.5.1-beta.1
+# v0.5.1-beta.2
 
-Both panels follow ZEPHYR header, navigation, help affordance and chart colours. Zone/floor exclusions retain observations but block commands and shared demand. Spreadsheet devices use friendly names with a separate entity ID. Automatic authority is distinct from approval per proposal; owner summaries contain only direct controllers. Presence shows configured indoor motion source health. See [current specification](CURRENT_STATUS.md), [open points](OPEN_POINTS.md) and validation evidence.
+Maintenance beta: the existing panel is rebuilt with Vite 8.4.1. Frontend lint and test dependencies were updated, and the four GitHub Actions upgrades are pinned to immutable commits. No backend control changes, settings migration, or change in physical authority is made by this release. The previous live validation record still applies only to the versions it names; this beta has not been installed or validated on a household system.
 
-Rollback: export current configuration first; disable optional AC logging and restore prior settings on this version before installing an earlier release. Reconfiguration/restart disarms physical control; existing worksheet rows remain intact.
+Installation and rollback: export the current configuration first, keep or verify Shadow/unarmed authority, and retain the prior installed beta. If reverting, reinstall the previous beta and verify the existing configuration, dashboards and history. No reconfiguration is required by this maintenance beta.
