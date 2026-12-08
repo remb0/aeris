@@ -507,6 +507,11 @@ const it = N`
 .plan-details>summary{width:auto;height:auto;line-height:1.5;text-align:left;border:0;border-radius:0;font:600 16px var(--z-font);padding:4px 0}.plan-details[open]>summary{margin-bottom:20px}.plan-details>section{margin-top:16px}.shower-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.shower-summary .card{margin-bottom:0}.shower-plan .source-summary{margin-top:16px}.weekday-choices{display:flex;flex-wrap:wrap;gap:8px}.weekday-choices label{display:flex;align-items:center;gap:5px}.weekday-choices input[type=checkbox]{appearance:auto;width:18px;height:18px;min-height:18px;margin:0;padding:0}.weekday-choices input[type=checkbox]::after{display:none}@media(max-width:1150px){.app-header{gap:12px 20px}.app-tabs{order:3;flex-basis:100%}.header-tools{margin-left:auto}main{padding:24px}.settings-layout{grid-template-columns:220px minmax(0,1fr);gap:18px}}
 @media(max-width:700px){.shower-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}.shower-summary .card{padding:12px}.shower-summary .value{font-size:20px}.shower-summary .muted{font-size:12px}.app-header{padding:14px 16px;flex-direction:row;align-items:center}.brand h1{font-size:20px}.brand-mark{width:29px;height:32px}.header-tools{gap:8px}.header-status{font-size:11px;padding:7px 9px}.header-refresh{display:none}.version-details>summary{font-size:12px}.app-tabs{gap:2px}.app-tabs button{padding:10px 13px;font-size:14px}main{padding:20px 14px 40px}.settings-layout{grid-template-columns:minmax(0,1fr);gap:18px}.settings-nav{position:static;flex-direction:row;overflow-x:auto;border-radius:14px;padding:5px;max-width:100%}.settings-nav button{flex:0 0 auto;width:auto;padding:10px 13px;white-space:nowrap}.settings-nav button small{display:none}.settings-nav button strong{font-size:13px}.settings-content>.card{padding:20px}.field{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0}.field>div{grid-column:1}.field-control{max-width:100%;justify-content:flex-start}.field-control>div{max-width:none}.field-control input:not([type=checkbox]){text-align:left}.settings-top{display:block}.settings-top .search{margin-top:16px;max-width:none}.field-title{font-size:15px}.settings-actions .primary{flex:1}.version-popover{right:0}}
 @media(max-width:390px){.header-status{max-width:100px;overflow:hidden;text-overflow:ellipsis}.app-header{gap:10px}.brand{gap:8px}.header-tools{gap:7px}.brand h1{font-size:18px;letter-spacing:2px}}
+
+/* Header, tabs and information affordance match the owning ZEPHYR components. */
+.app-header{gap:12px 28px;padding:12px 32px}.brand{gap:10px;font-family:var(--z-font-head);font-weight:700;letter-spacing:.12em}.brand h1{font-family:var(--z-font-head);font-size:22px;letter-spacing:.12em;font-weight:700}.brand-mark{width:32px;height:32px}.app-tabs{gap:4px}.app-tabs button{min-height:44px;padding:0 16px;font-size:14px;border-radius:999px}.app-tabs button:hover{background:var(--z-track)}.app-tabs button.active{background:var(--z-text);color:var(--z-on-text)}.primary{background:var(--z-text);color:var(--z-on-text)}.field-info>summary{border-color:var(--z-charge);color:var(--z-charge);font-style:italic}.field-info[open]>summary{background:var(--z-charge);color:white}.field-info[open] p{position:static;background:var(--z-info-bg);border-radius:10px;padding:12px 14px;max-width:640px;line-height:1.6}.field-title:has(.field-info[open]){flex-wrap:wrap}.field-info[open]{flex-basis:100%}.airco-units-field{grid-template-columns:1fr}.airco-units-field .field-control,.airco-units-field .field-control>div{max-width:none;width:100%}.airco-units-field .field-control>div{display:block}
+
+.plan-zone{background:linear-gradient(90deg,color-mix(in srgb,var(--z-charge) 4%,var(--z-card)),var(--z-card) 55%)}.plan-zone[data-state=hold]{background:linear-gradient(90deg,color-mix(in srgb,var(--z-hold) 6%,var(--z-card)),var(--z-card) 55%)}.plan-zone[data-state=ignored]{background:var(--z-card);border-style:dashed}.legend .line{border-color:var(--z-charge)}
 `;
 class st extends w {
   constructor() {
@@ -656,7 +661,7 @@ const ot = N`
     --h-box: #202523;
     --h-pill: #191d1b;
   }
-`, rt = "Plan", lt = "Control", dt = "Savings", ct = "Settings", ht = "Diagnostics", pt = "Shadow Mode · automatic control off", ut = "Refresh", gt = "Connecting to Home Assistant…", mt = "Connection failed. Retry or check Diagnostics.", ft = "No zones configured. Add sources and zones in Settings.", vt = "Measured history", $t = "Prediction", _t = "No qualified prediction yet. Requires weather coverage and enough valid learning samples.", bt = "Outside", wt = "Current tariff", yt = "Presence", xt = "Shower", kt = "Vacation", zt = "Unknown", St = "Yes", At = "No", Et = "Temperature", jt = "Humidity", Ct = "CO₂", Mt = "VOC", Ot = "Proposed target", Nt = "Actual target", Dt = "Reason", Pt = "Blocked by", Rt = "Temporary proposal", Tt = "Duration (minutes)", Vt = "Apply", Ht = "Clear override", Ut = "Save settings", Bt = "Search settings", It = "Import configuration", Wt = "Restore defaults", Lt = "Zone", Zt = "Add zone", qt = "Remove", Gt = "Name", Ft = "Actuator", Jt = "Open window", Yt = "Select stages (low to high, comma separated)", Kt = "Number device minimum", Qt = "Number device maximum", Xt = "Area", en = "Device", tn = "Duration", nn = "Observed intervals only; this is not a complete day total.", sn = "Savings are not established yet. Reference model and uncertainty need calibration; no financial claim is made.", an = "Observed consumption today", on = "Known cost of observed intervals", rn = "Reference method", ln = "Download CSV", dn = "Anonymous diagnostics", cn = "Mode", hn = "Physical authority", pn = "Source checks", un = "Decision and action log", gn = "Automatic control off", mn = "No configured-source issues detected.", fn = "No action requests recorded.", vn = "Now", $n = "Source", _n = "Information", bn = "Unit", wn = "Initial value", yn = "Allowed range", xn = "Configuration imported in Shadow Mode.", kn = "Settings saved. Physical authority remains disabled.", zn = "Request failed", Sn = "Restore defaults? Source selections and zones will be cleared. History remains stored.", An = "No loaded integration entry. Add the integration under Devices & services.", En = "Future", jn = "Past", Cn = "Estimated sensible heat loss", Mn = "Outdoor air is drier", On = "Thermal learning", Nn = "samples", Dn = "Ready", Pn = "Not ready", Rn = "Observations and proposals", Tn = "Beta · observe and validate", Vn = "Tariff validity", Hn = "Available weather forecast", Un = "Existing manual override has priority.", Bn = "New zone", In = "Changing mode never arms physical control in this beta.", Wn = "Prediction is a simplified model, not an observed outcome. The band describes empirical rate spread.", Ln = { comfort: "Comfort period", night: "Night setback", away: "Confirmed absence", vacation: "Vacation", manual_override: "Manual override", summer: "Summer mode", open_window: "Open window", frost: "Frost protection", missing_temperature: "Temperature unavailable", air_quality: "Air quality priority", shower_or_humidity: "Shower, cooking or humidity demand", drying: "Drying in progress", dry: "Dry conditions confirmed", base_ventilation: "Necessary base ventilation", missing_sensors: "Sensor failure fallback", boost_limit_check_sensors: "Boost timer limit: check sensors", minimum_switch_interval: "Minimum switching interval", shadow: "Shadow mode", monitoring: "Monitoring", paused: "Paused", not_armed: "Physical authority not granted", advice: "Advice", automatic: "Automatic", sensor_unavailable_or_stale: "Missing or stale measurement", competing_controller: "Another controller owns this actuator", entity: "Sensor or manual price", zephyr: "ZEPHYR · all-in quarter prices", source_missing: "Source does not exist", source_unavailable: "Source unknown or unavailable", source_invalid: "Invalid value or unit", source_timestamp_invalid: "Invalid sample time", source_stale: "Last report too old", insufficient_sources: "Insufficient valid sources", analysis_only: "Observation only · excluded from control", simulation: "Simulation recorded", skipped: "Skipped", approval_required: "Awaiting choice", zephyr_current_price_missing: "ZEPHYR has no valid current price", zephyr_not_loaded_or_ambiguous: "No unique loaded ZEPHYR instance", zephyr_prices_invalid: "ZEPHYR price format unusable", notification_service_unavailable: "Phone notification service unavailable; use panel", notification_delivery_failed: "Phone notification failed; use panel", service_failed: "Service failed; authority revoked", source_jump: "Sudden measurement jump", source_flatline_suspected: "Unchanged for a long time; check source", source_outlier: "Outlier against agreeing peers", source_disagreement: "Sources disagree", shared_physical_source: "Same device; not counted twice", sustained_source_outage: "Sustained source outage", manual_control: "Manual control temporarily has priority", manual_user: "Manual user action", external_or_device: "External system or device control", none: "No external controller declared", unknown: "Unknown; review first", node_red: "Node-RED (declared)", other: "Other external system (declared)", observation_only: "Observation only", weekly_schedule: "Weekly schedule", predictive_start: "Learned preheating", predictive_stop: "Learned early stop", learning: "Learning", insufficient_response_samples: "More heating and cooling samples needed", insufficient_temperature_spread: "More temperature variation needed", model_not_identifiable: "Model parameters not yet identifiable", response_coefficients_unphysical: "Model does not yet satisfy physical constraints", heating: "Heating", loss: "Heat loss", wind_loss: "Wind-dependent loss", cloud_solar_proxy: "Solar proxy from clouds", insufficient_drying_samples: "More qualified drying observations needed", drying_conditions_changed: "Fan stage or observation coverage changed", drying_trend_unreliable: "No reliable drying trend yet", no_drying_episode: "No suitable wet episode yet", observed_drying: "Expected drying at current observed fan stage", shower_sensor: "Existing shower detection", humidity_inferred: "Inferred from humidity; shower not proven", observation_gap: "Observation gap", episode_timeout: "Episode exceeded four hours; check conditions", drying_slower_than_reference: "Drying slower than learned reference", ventilator_power_anomaly: "Abnormal power at the same fan stage", insufficient_complete_days: "Not enough complete comparable days", outliers_reduce_coverage: "Insufficient days after outlier checking", no_fit: "No usable reference model yet", nonpositive_slope: "Reference model not plausible yet", learn_stage_power_first: "Learning fan power by stage", phone: "Phone", panel: "Panel", pending: "Awaiting feedback", confirmed: "Actual target confirmed", unconfirmed: "Target not confirmed; check device", failed: "Service failed", authority_revoked: "Automatic authority will be revoked", existing_controllers_retained: "Existing controllers are retained", recorded_history_retained: "Recorded history is retained", learning_context_changed: "Model context changes; recalibration required", observe: "Observe only", planned_return: "Planned return", calendar: "Calendar", manual_operations: "Manual operations", manual_raised_with_advice: "Raised manually with advice", manual_raised_without_advice: "Raised manually without advice", proposals: "Advice proposals", accepted: "Accepted", expired: "No response / expired", external_journal_writer: "Another journal or export writer is active", export_outcome_uncertain: "Export receipt uncertain; verify worksheet", tariff_unavailable: "Tariff is not available yet", tariff_source_missing: "The selected tariff source is missing", tariff_unit_invalid: "The tariff source has an invalid unit", tariff_source_unavailable: "The tariff source is unavailable; no price is assumed", tariff_validity_unknown: "The tariff validity period is unknown or expired", tariff_value_invalid: "The tariff source has no valid amount", motion_supported: "Motion supported", external: "External source", motion_supported_shower: "Motion and wet evidence", shower_maximum_reached: "Maximum shower duration reached", shower_no_recent_motion: "No recent positive occupancy", shower_wet_evidence_ended: "Water/humidity rise ended", awaiting_motion: "No recent motion", awaiting_wet_evidence: "Insufficient wet evidence", shower_first: "Shower and humidity first", all_factors: "All factors", configured: "Configured presence source", person_with_motion: "Person with supporting motion" }, Zn = "Floor", qn = "Ground floor", Gn = "First floor", Fn = "Attic", Jn = "Unassigned", Yn = "Use this zone for control", Kn = "Control using these zones", Qn = "Empty selection: all enabled zones participate.", Xn = "Combine sensors", ei = "Mean", ti = "Median", ni = "Minimum valid sources", ii = "Maximum age per source in seconds. Stale or invalid sources are excluded. The average requires a quorum of valid sources. A high local humidity or CO₂ peak retains priority.", si = "Example: 20 Dec 2026 08:00. Start and end required; nonexistent or ambiguous DST times are rejected.", ai = "Choices in this panel only", oi = "Installed", ri = "Latest", li = "Update available", di = "Up to date", ci = "Marketplace version check unavailable", hi = "Release notes", pi = "Authority applies to this session. Restart, mode or configuration changes revoke it. Notifications require Execute before control. Shadow test choices remain simulations.", ui = "Shadow Mode · simulation only", gi = "Physical control without notifications", mi = "Physical control with actionable notifications", fi = "Active choice", vi = "Proposal", $i = "Shadow test", _i = "Simulate", bi = "Execute", wi = "Skip", yi = "Expires", xi = "Test actionable notification (simulation)", ki = "Included", zi = "Excluded", Si = "Sample age / allowed", Ai = "Electricity · ZEPHYR", Ei = "Physical control is enabled with the selected authority.", ji = "Display floor", Ci = "All floors", Mi = "Source confidence (lowest)", Oi = "Manual control until", Ni = "Next planned target", Di = "Preheat lead", Pi = "Room response", Ri = "Drying model", Ti = "completed wet episodes", Vi = "Learned drying time", Hi = "Forecast validation", Ui = "Within uncertainty band", Bi = "Controller/owner", Ii = "Reviewed", Wi = "Not reviewed", Li = "Possible controllers", Zi = "Resume program", qi = "Sources by room and floor", Gi = "spread", Fi = "Notification practice test", Ji = "Use a zone notification test. Simulate and Skip never change devices. Let a test expire too. Phone interaction is verified only after a response arrives from the phone.", Yi = "Submitted to notification service", Ki = "Simulation chosen", Qi = "Skip chosen", Xi = "Expired proposal", es = "Not tested", ts = "A successful notify call does not prove receipt on the phone. Panel and phone choices are recorded separately.", ns = "Proposed and observed execution", is = "Status", ss = "No automatic device commands have been sent. Manual control is tracked separately.", as = "Shower and wet episode history", os = "Peak", rs = "Drying time", ls = "Consumption and reference", ds = "Only complete days with sufficient meter, weather and context coverage qualify. Reference training uses earlier days with comparable presence and comfort. A difference is not proven savings; without a reference consumption profile the euro difference remains unknown.", cs = "qualified days", hs = "Reference difference", ps = "Reference before", us = "Reference uncertainty band", gs = "Validation without future training data", ms = "days", fs = "Day", vs = "Daily data coverage", $s = "Meter", _s = "Weather", bs = "Presence/comfort", ws = "Complete", ys = "Partial", xs = "Observed power by ventilation stage", ks = "Weekly schedule, return and ownership", zs = "Calendar for this zone", Ss = "Meaning of active calendar event", As = "Planned return", Es = "Return target", js = "External controller", Cs = "I reviewed this device’s controller ownership", Ms = "Observe-only is the default. An event means absence or comfort only when explicitly selected here. Dates use the Home Assistant timezone.", Os = "Existing HA actions are checked by entity, group, device, area, floor and label. Declare Node-RED and other external systems yourself; unreviewed ownership blocks automatic control.", Ns = "Zone weekly schedule", Ds = "Add schedule interval", Ps = "From", Rs = "Until", Ts = "Mon", Vs = "Tue", Hs = "Wed", Us = "Thu", Bs = "Fri", Is = "Sat", Ws = "Sun", Ls = "Setup wizard", Zs = "All settings", qs = "Sources", Gs = "Rooms", Fs = "Controllers", Js = "Source checks", Ys = "Impact", Ks = "The wizard proposes settings and enables nothing. Save explicitly to persist changes; automatic control remains off after saving.", Qs = "Discovered rooms and sources", Xs = "No suitable room sources found", ea = "Previous", ta = "Next", na = "items", ia = "Settings impact", sa = "Preview changes", aa = "No changes", oa = "Maintenance and attention", ra = "No maintenance signals from available observations.", la = "Thermostat · manual control", da = "This card controls the existing thermostat directly when you change a setting. Automatic THERMIS control is separate. Manual changes take priority.", ca = "Manual target", ha = "Set existing thermostat", pa = "Water consumption and shower", ua = "This is the whole-house water meter, not a dedicated shower measurement. The chart shows flow and both shower sources.", ga = "Water today", ma = "Water flow", fa = "Shower text status", va = "Shower detection", $a = { general: "General", advanced: "Advanced", sources: "Sources", tariffs: "Tariffs", comfort: "Comfort and planning", model: "Learning and reference", zones: "Zones", ventilation: "Ventilation", drying: "Drying", air_quality: "Air quality", physics: "House and airflow", airflow: "Airflow", safety: "Safety", journal: "Gas journal and export", previous_model: "Compare previous models", shower: "Shower inference and motion evidence", presence: "Presence", decision_log: "Decision log and spreadsheet" }, _a = {
+`, rt = "Plan", lt = "Control", dt = "Savings", ct = "Settings", ht = "Diagnostics", pt = "Shadow Mode · automatic control off", ut = "Refresh", gt = "Connecting to Home Assistant…", mt = "Connection failed. Retry or check Diagnostics.", ft = "No zones configured. Add sources and zones in Settings.", vt = "Measured history", $t = "Prediction", _t = "No qualified prediction yet. Requires weather coverage and enough valid learning samples.", bt = "Outside", wt = "Current tariff", yt = "Presence", xt = "Shower", kt = "Vacation", zt = "Unknown", St = "Yes", At = "No", Et = "Temperature", jt = "Humidity", Ct = "CO₂", Mt = "VOC", Ot = "Proposed target", Nt = "Actual target", Dt = "Reason", Pt = "Blocked by", Rt = "Temporary proposal", Tt = "Duration (minutes)", Vt = "Apply", Ht = "Clear override", Ut = "Save settings", Bt = "Search settings", It = "Import configuration", Wt = "Restore defaults", Lt = "Zone", Zt = "Add zone", qt = "Remove", Gt = "Name", Ft = "Actuator", Jt = "Open window", Yt = "Select stages (low to high, comma separated)", Kt = "Number device minimum", Qt = "Number device maximum", Xt = "Area", en = "Device", tn = "Duration", nn = "Observed intervals only; this is not a complete day total.", sn = "Savings are not established yet. Reference model and uncertainty need calibration; no financial claim is made.", an = "Observed consumption today", on = "Known cost of observed intervals", rn = "Reference method", ln = "Download CSV", dn = "Anonymous diagnostics", cn = "Mode", hn = "Physical authority", pn = "Source checks", un = "Decision and action log", gn = "Automatic control off", mn = "No configured-source issues detected.", fn = "No action requests recorded.", vn = "Now", $n = "Source", _n = "Information", bn = "Unit", wn = "Initial value", yn = "Allowed range", xn = "Configuration imported in Shadow Mode.", kn = "Settings saved. Physical authority remains disabled.", zn = "Request failed", Sn = "Restore defaults? Source selections and zones will be cleared. History remains stored.", An = "No loaded integration entry. Add the integration under Devices & services.", En = "Future", jn = "Past", Cn = "Estimated sensible heat loss", Mn = "Outdoor air is drier", On = "Thermal learning", Nn = "samples", Dn = "Ready", Pn = "Not ready", Rn = "Observations and proposals", Tn = "Beta · observe and validate", Vn = "Tariff validity", Hn = "Available weather forecast", Un = "Existing manual override has priority.", Bn = "New zone", In = "Changing mode never arms physical control in this beta.", Wn = "Prediction is a simplified model, not an observed outcome. The band describes empirical rate spread.", Ln = { comfort: "Comfort period", night: "Night setback", away: "Confirmed absence", vacation: "Vacation", manual_override: "Manual override", summer: "Summer mode", open_window: "Open window", frost: "Frost protection", missing_temperature: "Temperature unavailable", air_quality: "Air quality priority", shower_or_humidity: "Shower, cooking or humidity demand", drying: "Drying in progress", dry: "Dry", base_ventilation: "Necessary base ventilation", missing_sensors: "Sensor failure fallback", boost_limit_check_sensors: "Boost timer limit: check sensors", minimum_switch_interval: "Minimum switching interval", shadow: "Shadow mode", monitoring: "Monitoring", paused: "Paused", not_armed: "Physical authority not granted", advice: "Advice", automatic: "Automatic", sensor_unavailable_or_stale: "Missing or stale measurement", competing_controller: "Another controller owns this actuator", entity: "Sensor or manual price", zephyr: "ZEPHYR · all-in quarter prices", source_missing: "Source does not exist", source_unavailable: "Source unknown or unavailable", source_invalid: "Invalid value or unit", source_timestamp_invalid: "Invalid sample time", source_stale: "Last report too old", insufficient_sources: "Insufficient valid sources", analysis_only: "Observation only · excluded from control", simulation: "Simulation recorded", skipped: "Skipped", approval_required: "Awaiting choice", zephyr_current_price_missing: "ZEPHYR has no valid current price", zephyr_not_loaded_or_ambiguous: "No unique loaded ZEPHYR instance", zephyr_prices_invalid: "ZEPHYR price format unusable", notification_service_unavailable: "Phone notification service unavailable; use panel", notification_delivery_failed: "Phone notification failed; use panel", service_failed: "Service failed; authority revoked", source_jump: "Sudden measurement jump", source_flatline_suspected: "Unchanged for a long time; check source", source_outlier: "Outlier against agreeing peers", source_disagreement: "Sources disagree", shared_physical_source: "Same device; not counted twice", sustained_source_outage: "Sustained source outage", manual_control: "Manual control temporarily has priority", manual_user: "Manual user action", external_or_device: "External system or device control", none: "No external controller declared", unknown: "Unknown; review first", node_red: "Node-RED (declared)", other: "Other external system (declared)", observation_only: "Observation only", weekly_schedule: "Weekly schedule", predictive_start: "Learned preheating", predictive_stop: "Learned early stop", learning: "Learning", insufficient_response_samples: "More heating and cooling samples needed", insufficient_temperature_spread: "More temperature variation needed", model_not_identifiable: "Model parameters not yet identifiable", response_coefficients_unphysical: "Model does not yet satisfy physical constraints", heating: "Heating", loss: "Heat loss", wind_loss: "Wind-dependent loss", cloud_solar_proxy: "Solar proxy from clouds", insufficient_drying_samples: "More qualified drying observations needed", drying_conditions_changed: "Fan stage or observation coverage changed", drying_trend_unreliable: "No reliable drying trend yet", no_drying_episode: "No suitable wet episode yet", observed_drying: "Expected drying at current observed fan stage", shower_sensor: "Existing shower detection", humidity_inferred: "Inferred from humidity; shower not proven", observation_gap: "Observation gap", episode_timeout: "Episode exceeded four hours; check conditions", drying_slower_than_reference: "Drying slower than learned reference", ventilator_power_anomaly: "Abnormal power at the same fan stage", insufficient_complete_days: "Not enough complete comparable days", outliers_reduce_coverage: "Insufficient days after outlier checking", no_fit: "No usable reference model yet", nonpositive_slope: "Reference model not plausible yet", learn_stage_power_first: "Learning fan power by stage", phone: "Phone", panel: "Panel", pending: "Awaiting feedback", confirmed: "Actual target confirmed", unconfirmed: "Target not confirmed; check device", failed: "Service failed", authority_revoked: "Automatic authority will be revoked", existing_controllers_retained: "Existing controllers are retained", recorded_history_retained: "Recorded history is retained", learning_context_changed: "Model context changes; recalibration required", observe: "Observe only", planned_return: "Planned return", calendar: "Calendar", manual_operations: "Manual operations", manual_raised_with_advice: "Raised manually with advice", manual_raised_without_advice: "Raised manually without advice", proposals: "Advice proposals", accepted: "Accepted", expired: "No response / expired", external_journal_writer: "Another journal or export writer is active", export_outcome_uncertain: "Export receipt uncertain; verify worksheet", tariff_unavailable: "Tariff is not available yet", tariff_source_missing: "The selected tariff source is missing", tariff_unit_invalid: "The tariff source has an invalid unit", tariff_source_unavailable: "The tariff source is unavailable; no price is assumed", tariff_validity_unknown: "The tariff validity period is unknown or expired", tariff_value_invalid: "The tariff source has no valid amount", motion_supported: "Motion supported", external: "External source", motion_supported_shower: "Motion and wet evidence", shower_maximum_reached: "Maximum shower duration reached", shower_no_recent_motion: "No recent positive occupancy", shower_wet_evidence_ended: "Water/humidity rise ended", awaiting_motion: "No recent motion", awaiting_wet_evidence: "Insufficient wet evidence", shower_first: "Shower and humidity first", all_factors: "All factors", configured: "Configured presence source", person_with_motion: "Person with supporting motion", auto: "Automatic policy", cool: "Cool", off: "Off" }, Zn = "Floor", qn = "Ground floor", Gn = "First floor", Fn = "Attic", Jn = "Unassigned", Yn = "Use this zone for control", Kn = "Control using these zones", Qn = "Empty selection: all enabled zones participate.", Xn = "Combine sensors", ei = "Mean", ti = "Median", ni = "Minimum valid sources", ii = "Maximum age per source in seconds. Stale or invalid sources are excluded. The average requires a quorum of valid sources. A high local humidity or CO₂ peak retains priority.", si = "Example: 20 Dec 2026 08:00. Start and end required; nonexistent or ambiguous DST times are rejected.", ai = "Choices in this panel only", oi = "Installed", ri = "Latest", li = "Update available", di = "Up to date", ci = "Marketplace version check unavailable", hi = "Release notes", pi = "Authority applies to this session. Restart, mode or configuration changes revoke it. Notifications require Execute before control. Shadow test choices remain simulations.", ui = "Shadow Mode · simulation only", gi = "Physical control without notifications", mi = "Physical control with actionable notifications", fi = "Active choice", vi = "Proposal", $i = "Shadow test", _i = "Simulate", bi = "Execute", wi = "Skip", yi = "Expires", xi = "Test actionable notification (simulation)", ki = "Included", zi = "Excluded", Si = "Sample age / allowed", Ai = "Electricity · ZEPHYR", Ei = "Physical control is enabled with the selected authority.", ji = "Display floor", Ci = "All floors", Mi = "Source confidence (lowest)", Oi = "Manual control until", Ni = "Next planned target", Di = "Preheat lead", Pi = "Room response", Ri = "Drying model", Ti = "completed wet episodes", Vi = "Learned drying time", Hi = "Forecast validation", Ui = "Within uncertainty band", Bi = "Controller/owner", Ii = "Reviewed", Wi = "Not reviewed", Li = "Possible controllers", Zi = "Resume program", qi = "Sources by room and floor", Gi = "spread", Fi = "Notification practice test", Ji = "Use a zone notification test. Simulate and Skip never change devices. Let a test expire too. Phone interaction is verified only after a response arrives from the phone.", Yi = "Submitted to notification service", Ki = "Simulation chosen", Qi = "Skip chosen", Xi = "Expired proposal", es = "Not tested", ts = "A successful notify call does not prove receipt on the phone. Panel and phone choices are recorded separately.", ns = "Proposed and observed execution", is = "Status", ss = "No automatic device commands have been sent. Manual control is tracked separately.", as = "Shower and wet episode history", os = "Peak", rs = "Drying time", ls = "Consumption and reference", ds = "Only complete days with sufficient meter, weather and context coverage qualify. Reference training uses earlier days with comparable presence and comfort. A difference is not proven savings; without a reference consumption profile the euro difference remains unknown.", cs = "qualified days", hs = "Reference difference", ps = "Reference before", us = "Reference uncertainty band", gs = "Validation without future training data", ms = "days", fs = "Day", vs = "Daily data coverage", $s = "Meter", _s = "Weather", bs = "Presence/comfort", ws = "Complete", ys = "Partial", xs = "Observed power by ventilation stage", ks = "Weekly schedule, return and ownership", zs = "Calendar for this zone", Ss = "Meaning of active calendar event", As = "Planned return", Es = "Return target", js = "External controller", Cs = "I reviewed this device’s controller ownership", Ms = "Observe-only is the default. An event means absence or comfort only when explicitly selected here. Dates use the Home Assistant timezone.", Os = "Existing HA actions are checked by entity, group, device, area, floor and label. Declare Node-RED and other external systems yourself; unreviewed ownership blocks automatic control.", Ns = "Zone weekly schedule", Ds = "Add schedule interval", Ps = "From", Rs = "Until", Ts = "Mon", Vs = "Tue", Hs = "Wed", Us = "Thu", Bs = "Fri", Is = "Sat", Ws = "Sun", Ls = "Setup wizard", Zs = "All settings", qs = "Sources", Gs = "Rooms", Fs = "Controllers", Js = "Source checks", Ys = "Impact", Ks = "The wizard proposes settings and enables nothing. Save explicitly to persist changes; automatic control remains off after saving.", Qs = "Discovered rooms and sources", Xs = "No suitable room sources found", ea = "Previous", ta = "Next", na = "items", ia = "Settings impact", sa = "Preview changes", aa = "No changes", oa = "Maintenance and attention", ra = "No maintenance signals from available observations.", la = "Thermostat · manual control", da = "This card controls the existing thermostat directly when you change a setting. Automatic THERMIS control is separate. Manual changes take priority.", ca = "Manual target", ha = "Set existing thermostat", pa = "Water consumption and shower", ua = "This is the whole-house water meter, not a dedicated shower measurement. The chart shows flow and both shower sources.", ga = "Water today", ma = "Water flow", fa = "Shower text status", va = "Shower detection", $a = { general: "General", advanced: "Advanced", sources: "Sources", tariffs: "Tariffs", comfort: "Comfort and planning", model: "Learning and reference", zones: "Zones", ventilation: "Ventilation", drying: "Drying", air_quality: "Air quality", physics: "House and airflow", airflow: "Airflow", safety: "Safety", journal: "Gas journal and export", previous_model: "Compare previous models", shower: "Shower inference and motion evidence", presence: "Presence", decision_log: "Decision log and spreadsheet", exclusions: "Control exclusions", airco: "AC" }, _a = "AC", ba = {
   plan: rt,
   control: lt,
   savings: dt,
@@ -884,237 +889,239 @@ const ot = N`
   water_flow: ma,
   shower_status: fa,
   shower_detection: va,
-  groups: $a
-}, ba = "Plan", wa = "Regeling", ya = "Besparing", xa = "Instellingen", ka = "Diagnose", za = "Shadow Mode · automatische aansturing uit", Sa = "Vernieuwen", Aa = "Verbinden met Home Assistant…", Ea = "Verbinding mislukt. Probeer opnieuw of controleer Diagnose.", ja = "Nog geen zones ingesteld. Voeg bronnen en zones toe via Instellingen.", Ca = "Gemeten historie", Ma = "Voorspelling", Oa = "Nog geen onderbouwde voorspelling. Weersgegevens en voldoende geldige leermonsters zijn vereist.", Na = "Buiten", Da = "Actueel tarief", Pa = "Aanwezigheid", Ra = "Douche", Ta = "Vakantie", Va = "Onbekend", Ha = "Ja", Ua = "Nee", Ba = "Temperatuur", Ia = "Vochtigheid", Wa = "CO₂", La = "VOC", Za = "Voorgesteld doel", qa = "Werkelijk doel", Ga = "Reden", Fa = "Geblokkeerd door", Ja = "Tijdelijk voorstel", Ya = "Duur (minuten)", Ka = "Toepassen", Qa = "Override opheffen", Xa = "Instellingen opslaan", eo = "Instellingen zoeken", to = "Configuratie importeren", no = "Standaardwaarden herstellen", io = "Zone", so = "Zone toevoegen", ao = "Verwijderen", oo = "Naam", ro = "Apparaat voor aansturing", lo = "Open raam", co = "Select-standen (laag naar hoog, met komma’s)", ho = "Minimum number-apparaat", po = "Maximum number-apparaat", uo = "Ruimte", go = "Apparaat", mo = "Duur", fo = "Alleen geobserveerde intervallen; dit is geen volledig dagtotaal.", vo = "Besparing is nog niet vastgesteld. Het referentiemodel en de onzekerheid moeten worden gekalibreerd; er wordt geen financiële claim gedaan.", $o = "Geobserveerd verbruik vandaag", _o = "Bekende kosten van geobserveerde intervallen", bo = "Referentiemethode", wo = "CSV downloaden", yo = "Anonieme diagnose", xo = "Bedrijfsmodus", ko = "Fysieke aanstuurbevoegdheid", zo = "Broncontroles", So = "Beslissingen en acties", Ao = "Automatische aansturing uit", Eo = "Geen problemen bij geconfigureerde bronnen gevonden.", jo = "Nog geen aanstuurverzoeken vastgelegd.", Co = "Nu", Mo = "Bron", Oo = "Informatie", No = "Eenheid", Do = "Beginwaarde", Po = "Toegestaan bereik", Ro = "Configuratie geïmporteerd in Shadow Mode.", To = "Instellingen opgeslagen. Fysieke aansturing blijft geblokkeerd.", Vo = "Verzoek mislukt", Ho = "Standaardwaarden herstellen? Bronselecties en zones worden gewist. Historie blijft bewaard.", Uo = "Geen geladen integratie. Voeg deze toe via Apparaten & diensten.", Bo = "Toekomst", Io = "Verleden", Wo = "Geschat voelbaar warmteverlies", Lo = "Buitenlucht is droger", Zo = "Thermisch leren", qo = "monsters", Go = "Gereed", Fo = "Nog niet gereed", Jo = "Metingen en voorstellen", Yo = "Bèta · observeren en valideren", Ko = "Tarief geldig", Qo = "Beschikbare weersverwachting", Xo = "Bestaande handmatige override houdt voorrang.", er = "Nieuwe zone", tr = "Een andere modus geeft in deze bèta nooit fysieke aanstuurbevoegdheid.", nr = "Voorspelling uit een vereenvoudigd model, geen meting. De band toont empirische spreiding in geleerde snelheden.", ir = { comfort: "Comfortperiode", night: "Nachtverlaging", away: "Bevestigd afwezig", vacation: "Vakantie", manual_override: "Handmatige override", summer: "Zomerstand", open_window: "Open raam", frost: "Vorstbescherming", missing_temperature: "Temperatuur ontbreekt", air_quality: "Luchtkwaliteit heeft voorrang", shower_or_humidity: "Douche, koken of vochtvraag", drying: "Badkamer droogt", dry: "Droge toestand bevestigd", base_ventilation: "Noodzakelijke basisventilatie", missing_sensors: "Terugval bij sensorstoring", boost_limit_check_sensors: "Boosttimer bereikt: controleer sensoren", minimum_switch_interval: "Minimale schakeltijd", shadow: "Shadow Mode", monitoring: "Monitoring", paused: "Gepauzeerd", not_armed: "Geen fysieke aanstuurbevoegdheid", advice: "Advies", automatic: "Automatisch", sensor_unavailable_or_stale: "Ontbrekende of oude meting", competing_controller: "Andere regeling bezit dit apparaat", entity: "Sensor of handmatige prijs", zephyr: "ZEPHYR · all-in kwartierprijzen", source_missing: "Bron bestaat niet", source_unavailable: "Bron is onbekend of niet beschikbaar", source_invalid: "Ongeldige waarde of eenheid", source_timestamp_invalid: "Ongeldige meettijd", source_stale: "Laatste rapportage is te oud", insufficient_sources: "Onvoldoende geldige bronnen", analysis_only: "Alleen meten · telt niet mee voor sturing", simulation: "Simulatie geregistreerd", skipped: "Overgeslagen", approval_required: "Wacht op keuze", zephyr_current_price_missing: "ZEPHYR heeft geen geldig actueel tarief", zephyr_not_loaded_or_ambiguous: "Geen unieke geladen ZEPHYR-installatie", zephyr_prices_invalid: "ZEPHYR-prijzen niet bruikbaar", notification_service_unavailable: "Telefoonnotificatiedienst niet beschikbaar; gebruik paneel", notification_delivery_failed: "Telefoonnotificatie mislukt; gebruik paneel", service_failed: "Aanroep mislukt; bevoegdheid ingetrokken", source_jump: "Plotselinge meetsprong", source_flatline_suspected: "Langdurig exact gelijk; controleer bron", source_outlier: "Uitschieter tegenover overeenstemmende bronnen", source_disagreement: "Bronnen verschillen sterk", shared_physical_source: "Zelfde apparaat; niet dubbel meegeteld", sustained_source_outage: "Bron langdurig onbruikbaar", manual_control: "Handbediening heeft tijdelijk voorrang", manual_user: "Handmatig door gebruiker", external_or_device: "Ander systeem of apparaatbediening", none: "Geen externe regeling opgegeven", unknown: "Onbekend; eerst controleren", node_red: "Node-RED (opgegeven)", other: "Ander extern systeem (opgegeven)", observation_only: "Alleen meten", weekly_schedule: "Weekprogramma", predictive_start: "Geleerd voorverwarmen", predictive_stop: "Geleerd eerder stoppen", learning: "Nog aan het leren", insufficient_response_samples: "Meer opwarm- en afkoelmetingen nodig", insufficient_temperature_spread: "Meer variatie in temperatuur nodig", model_not_identifiable: "Modelparameters nog niet onderscheidbaar", response_coefficients_unphysical: "Model voldoet nog niet aan natuurkundige grenzen", heating: "Verwarming", loss: "Warmteverlies", wind_loss: "Windafhankelijk verlies", cloud_solar_proxy: "Zonbenadering uit bewolking", insufficient_drying_samples: "Meer betrouwbare droogmetingen nodig", drying_conditions_changed: "Ventilatiestand of meetdekking veranderde", drying_trend_unreliable: "Nog geen betrouwbare droogtrend", no_drying_episode: "Nog geen geschikte vocht-episode", observed_drying: "Verwachte daling bij huidige gemeten ventilatie", shower_sensor: "Bestaande douche-detectie", humidity_inferred: "Afgeleid uit vocht; douche niet bewezen", observation_gap: "Onderbroken meetreeks", episode_timeout: "Episode langer dan vier uur; controle nodig", drying_slower_than_reference: "Drogen duurt langer dan de geleerde referentie", ventilator_power_anomaly: "Afwijkend ventilatorvermogen bij dezelfde stand", insufficient_complete_days: "Nog onvoldoende volledige, vergelijkbare dagen", outliers_reduce_coverage: "Te weinig dagen na uitschietercontrole", no_fit: "Nog geen bruikbaar referentiemodel", nonpositive_slope: "Referentiemodel nog niet plausibel", learn_stage_power_first: "Ventilatorvermogen per stand wordt nog geleerd", phone: "Telefoon", panel: "Paneel", pending: "Wacht op terugmelding", confirmed: "Werkelijke instelling bevestigd", unconfirmed: "Instelling niet bevestigd; controleer apparaat", failed: "Aanroep mislukt", authority_revoked: "Automatische bevoegdheid wordt ingetrokken", existing_controllers_retained: "Bestaande regelingen blijven bestaan", recorded_history_retained: "Gemeten historie blijft bewaard", learning_context_changed: "Modelcontext verandert; nieuwe kalibratie nodig", observe: "Alleen observeren", planned_return: "Geplande thuiskomst", calendar: "Agenda", manual_operations: "Handmatige bedieningen", manual_raised_with_advice: "Zelf hoger gezet met advies", manual_raised_without_advice: "Zelf hoger gezet zonder advies", proposals: "Adviesvoorstellen", accepted: "Geaccepteerd", expired: "Geen reactie / verlopen", external_journal_writer: "Andere dagboek- of exportschrijver actief", export_outcome_uncertain: "Exportontvangst onzeker; controleer werkblad", tariff_unavailable: "Tarief nog niet beschikbaar", tariff_source_missing: "De ingestelde tariefbron ontbreekt", tariff_unit_invalid: "De tariefbron heeft een onjuiste eenheid", tariff_source_unavailable: "De tariefbron is nog niet beschikbaar; er wordt geen prijs aangenomen", tariff_validity_unknown: "De geldigheidsperiode van dit tarief is onbekend of verlopen", tariff_value_invalid: "De tariefbron levert geen geldig bedrag", motion_supported: "Met bewegingsbewijs", external: "Externe bron", motion_supported_shower: "Beweging en natte aanwijzingen", shower_maximum_reached: "Maximale doucheduur bereikt", shower_no_recent_motion: "Geen recente positieve beweging", shower_wet_evidence_ended: "Water/vochtstijging gestopt", awaiting_motion: "Geen recente beweging", awaiting_wet_evidence: "Geen voldoende natte aanwijzingen", shower_first: "Eerst douche en vocht", all_factors: "Alle factoren", configured: "Bestaande aanwezigheidsbron", person_with_motion: "Persoon met aanvullende beweging" }, sr = "Verdieping", ar = "Begane grond", or = "Eerste verdieping", rr = "Zolder", lr = "Niet ingedeeld", dr = "Deze zone gebruiken voor aansturing", cr = "Sturen op deze zones", hr = "Geen selectie: alle ingeschakelde zones tellen mee.", pr = "Sensoren combineren", ur = "Gemiddelde", gr = "Mediaan", mr = "Minimaal geldige bronnen", fr = "Maximale meetleeftijd per bron in seconden. Oudere of ongeldige bronnen tellen niet mee. De gemiddelde waarde wordt alleen gebruikt bij voldoende geldige bronnen. Een hoge lokale vocht- of CO₂-piek houdt voorrang.", vr = "Voorbeeld: 20-12-2026 08:00. Begin en einde verplicht; ongeldige of dubbelzinnige zomertijd wordt geweigerd.", $r = "Alleen keuzes in dit paneel", _r = "Geïnstalleerd", br = "Nieuwste", wr = "Update beschikbaar", yr = "Bijgewerkt", xr = "Versiecontrole via Marketplace niet beschikbaar", kr = "Wijzigingen", zr = "Aanvragen gelden voor deze sessie. Herstart, modus- of configuratiewijziging trekt de bevoegdheid in. Met notificaties wordt pas na Uitvoeren gestuurd. Shadow-testkeuzes blijven simulaties.", Sr = "Shadow Mode · alleen simulatie", Ar = "Fysieke aanstuurbevoegdheid zonder notificaties", Er = "Fysieke aanstuurbevoegdheid met notificaties (actionable)", jr = "Actieve keuze", Cr = "Voorstel", Mr = "Shadow-test", Or = "Simuleren", Nr = "Uitvoeren", Dr = "Overslaan", Pr = "Geldig tot", Rr = "Keuzenotificatie testen (simulatie)", Tr = "Telt mee", Vr = "Telt niet mee", Hr = "Meetleeftijd / toegestaan", Ur = "Elektriciteit · ZEPHYR", Br = "Fysieke aansturing is ingeschakeld met de gekozen bevoegdheid.", Ir = "Verdieping weergeven", Wr = "Alle verdiepingen", Lr = "Bronvertrouwen (laagste)", Zr = "Handbediening tot", qr = "Volgende geplande instelling", Gr = "Voorverwarmen", Fr = "Woningrespons", Jr = "Droogmodel", Yr = "voltooide vocht-episoden", Kr = "Geleerde nadroogtijd", Qr = "Voorspelling getoetst", Xr = "Binnen onzekerheidsband", el = "Regeling/eigenaar", tl = "Gecontroleerd", nl = "Nog niet gecontroleerd", il = "Mogelijke sturing", sl = "Handpauze opheffen", al = "Bronnen per ruimte en verdieping", ol = "spreiding", rl = "Praktijktest meldingen", ll = "Gebruik een keuzenotificatie-test bij een zone. Simuleren en overslaan veranderen geen apparaten. Laat ook een test verlopen. De telefoontest is pas bevestigd als de keuze vanaf de telefoon is ontvangen.", dl = "Aan meldingsdienst afgegeven", cl = "Simulatie gekozen", hl = "Overslaan gekozen", pl = "Verlopen voorstel", ul = "Nog niet getest", gl = "Een geslaagde notify-aanroep bewijst nog geen ontvangst op de telefoon. Paneelkeuzes en telefoonkeuzes worden apart gelogd.", ml = "Voorstel en werkelijke uitvoering", fl = "Status", vl = "Nog geen automatische apparaatopdrachten verstuurd. Handbediening blijft apart herkenbaar.", $l = "Douche- en vochtgeschiedenis", _l = "Piek", bl = "Droogtijd", wl = "Verbruik en referentie", yl = "Alleen volledige dagen met voldoende meter-, weer- en contextdekking tellen mee. De referentie gebruikt eerdere dagen met vergelijkbare aanwezigheid en comfort. Een verschil is geen bewezen besparing; zonder referentieprofiel blijft het euroverschil onbekend.", xl = "gekwalificeerde dagen", kl = "Verschil met referentie", zl = "Referentie vóór", Sl = "Onzekerheidsband referentie", Al = "Toetsing zonder toekomstige trainingsdata", El = "dagen", jl = "Dag", Cl = "Meetdekking per dag", Ml = "Meter", Ol = "Weer", Nl = "Aanwezigheid/comfort", Dl = "Volledig", Pl = "Onvolledig", Rl = "Gemeten vermogen per ventilatiestand", Tl = "Weekprogramma, thuiskomst en eigenaarschap", Vl = "Agenda voor deze zone", Hl = "Betekenis actieve agenda-afspraak", Ul = "Geplande thuiskomst", Bl = "Gewenst bij thuiskomst", Il = "Externe aansturing", Wl = "Ik heb het eigenaarschap van dit apparaat gecontroleerd", Ll = "Alleen observeren is standaard. Een afspraak betekent pas afwezigheid of comfort als je dat hier expliciet kiest. Datums volgen de Home Assistant-tijdzone.", Zl = "Bestaande HA-acties worden op entiteit, groep, apparaat, ruimte, verdieping en label gecontroleerd. Node-RED en andere externe systemen moet je zelf aangeven; onbekend eigenaarschap blokkeert automatische sturing.", ql = "Weekprogramma van deze zone", Gl = "Tijdvak toevoegen", Fl = "Vanaf", Jl = "Tot", Yl = "Ma", Kl = "Di", Ql = "Wo", Xl = "Do", ed = "Vr", td = "Za", nd = "Zo", id = "Installatiewizard", sd = "Alle instellingen", ad = "Bronnen", od = "Ruimtes", rd = "Regelingen", ld = "Broncontrole", dd = "Gevolgen", cd = "De wizard geeft voorstellen en schakelt niets in. Instellingen worden pas bewaard met Instellingen opslaan; automatische aansturing blijft daarna uit.", hd = "Gevonden ruimtes en bronnen", pd = "Geen bruikbare ruimtebronnen gevonden", ud = "Vorige", gd = "Volgende", md = "onderdelen", fd = "Gevolgen van wijzigingen", vd = "Wijzigingen bekijken", $d = "Geen wijzigingen", _d = "Onderhoud en aandachtspunten", bd = "Geen onderhoudssignalen uit de beschikbare metingen.", wd = "Thermostaat · handbediening", yd = "Deze kaart bedient de bestaande thermostaat rechtstreeks wanneer jij iets instelt. Automatische THERMIS-sturing blijft apart geregeld. Een handmatige wijziging krijgt voorrang.", xd = "Handmatig gewenst", kd = "Bestaande thermostaat instellen", zd = "Waterverbruik en douche", Sd = "Dit is de watermeter van de hele woning, geen afzonderlijke douchemeting. De grafiek toont debiet en beide douchebronnen.", Ad = "Water vandaag", Ed = "Waterstroom", jd = "Tekststatus douche", Cd = "Douche-detectie", Md = { general: "Algemeen", advanced: "Geavanceerd", sources: "Bronnen", tariffs: "Tarieven", comfort: "Comfort en planning", model: "Leren en referentie", zones: "Zones", ventilation: "Ventilatie", drying: "Drogen", air_quality: "Luchtkwaliteit", physics: "Woning en luchtstromen", airflow: "Luchtstromen", safety: "Veiligheid", journal: "Gasdagboek en export", previous_model: "Vorige modellen vergelijken", shower: "Douche-inschatting en bewegingsbewijs", presence: "Aanwezigheid", decision_log: "Beslislog en spreadsheet" }, Od = {
-  plan: ba,
-  control: wa,
-  savings: ya,
-  settings: xa,
-  diagnostics: ka,
-  shadow: za,
-  refresh: Sa,
-  loading: Aa,
-  error: Ea,
-  empty: ja,
-  observed: Ca,
-  predicted: Ma,
-  forecast_missing: Oa,
-  outside: Na,
-  price: Da,
-  presence: Pa,
-  shower: Ra,
-  vacation: Ta,
-  unknown: Va,
-  yes: Ha,
-  no: Ua,
-  temperature: Ba,
-  humidity: Ia,
-  co2: Wa,
-  voc: La,
-  desired: Za,
-  actual: qa,
-  reason: Ga,
-  blocked: Fa,
-  override: Ja,
-  minutes: Ya,
-  apply: Ka,
-  clear: Qa,
-  save: Xa,
-  search: eo,
+  groups: $a,
+  airco: _a
+}, wa = "Plan", ya = "Regeling", xa = "Besparing", ka = "Instellingen", za = "Diagnose", Sa = "Shadow Mode · automatische aansturing uit", Aa = "Vernieuwen", Ea = "Verbinden met Home Assistant…", ja = "Verbinding mislukt. Probeer opnieuw of controleer Diagnose.", Ca = "Nog geen zones ingesteld. Voeg bronnen en zones toe via Instellingen.", Ma = "Gemeten historie", Oa = "Voorspelling", Na = "Nog geen onderbouwde voorspelling. Weersgegevens en voldoende geldige leermonsters zijn vereist.", Da = "Buiten", Pa = "Actueel tarief", Ra = "Aanwezigheid", Ta = "Douche", Va = "Vakantie", Ha = "Onbekend", Ua = "Ja", Ba = "Nee", Ia = "Temperatuur", Wa = "Vochtigheid", La = "CO₂", Za = "VOC", qa = "Voorgesteld doel", Ga = "Werkelijk doel", Fa = "Reden", Ja = "Geblokkeerd door", Ya = "Tijdelijk voorstel", Ka = "Duur (minuten)", Qa = "Toepassen", Xa = "Override opheffen", eo = "Instellingen opslaan", to = "Instellingen zoeken", no = "Configuratie importeren", io = "Standaardwaarden herstellen", so = "Zone", ao = "Zone toevoegen", oo = "Verwijderen", ro = "Naam", lo = "Apparaat voor aansturing", co = "Open raam", ho = "Select-standen (laag naar hoog, met komma’s)", po = "Minimum number-apparaat", uo = "Maximum number-apparaat", go = "Ruimte", mo = "Apparaat", fo = "Duur", vo = "Alleen geobserveerde intervallen; dit is geen volledig dagtotaal.", $o = "Besparing is nog niet vastgesteld. Het referentiemodel en de onzekerheid moeten worden gekalibreerd; er wordt geen financiële claim gedaan.", _o = "Geobserveerd verbruik vandaag", bo = "Bekende kosten van geobserveerde intervallen", wo = "Referentiemethode", yo = "CSV downloaden", xo = "Anonieme diagnose", ko = "Bedrijfsmodus", zo = "Fysieke aanstuurbevoegdheid", So = "Broncontroles", Ao = "Beslissingen en acties", Eo = "Automatische aansturing uit", jo = "Geen problemen bij geconfigureerde bronnen gevonden.", Co = "Nog geen aanstuurverzoeken vastgelegd.", Mo = "Nu", Oo = "Bron", No = "Informatie", Do = "Eenheid", Po = "Beginwaarde", Ro = "Toegestaan bereik", To = "Configuratie geïmporteerd in Shadow Mode.", Vo = "Instellingen opgeslagen. Fysieke aansturing blijft geblokkeerd.", Ho = "Verzoek mislukt", Uo = "Standaardwaarden herstellen? Bronselecties en zones worden gewist. Historie blijft bewaard.", Bo = "Geen geladen integratie. Voeg deze toe via Apparaten & diensten.", Io = "Toekomst", Wo = "Verleden", Lo = "Geschat voelbaar warmteverlies", Zo = "Buitenlucht is droger", qo = "Thermisch leren", Go = "monsters", Fo = "Gereed", Jo = "Nog niet gereed", Yo = "Metingen en voorstellen", Ko = "Bèta · observeren en valideren", Qo = "Tarief geldig", Xo = "Beschikbare weersverwachting", er = "Bestaande handmatige override houdt voorrang.", tr = "Nieuwe zone", nr = "Een andere modus geeft in deze bèta nooit fysieke aanstuurbevoegdheid.", ir = "Voorspelling uit een vereenvoudigd model, geen meting. De band toont empirische spreiding in geleerde snelheden.", sr = { comfort: "Comfortperiode", night: "Nachtverlaging", away: "Bevestigd afwezig", vacation: "Vakantie", manual_override: "Handmatige override", summer: "Zomerstand", open_window: "Open raam", frost: "Vorstbescherming", missing_temperature: "Temperatuur ontbreekt", air_quality: "Luchtkwaliteit heeft voorrang", shower_or_humidity: "Douche, koken of vochtvraag", drying: "Badkamer droogt", dry: "Ontvochtigen", base_ventilation: "Noodzakelijke basisventilatie", missing_sensors: "Terugval bij sensorstoring", boost_limit_check_sensors: "Boosttimer bereikt: controleer sensoren", minimum_switch_interval: "Minimale schakeltijd", shadow: "Shadow Mode", monitoring: "Monitoring", paused: "Gepauzeerd", not_armed: "Geen fysieke aanstuurbevoegdheid", advice: "Advies", automatic: "Automatisch", sensor_unavailable_or_stale: "Ontbrekende of oude meting", competing_controller: "Andere regeling bezit dit apparaat", entity: "Sensor of handmatige prijs", zephyr: "ZEPHYR · all-in kwartierprijzen", source_missing: "Bron bestaat niet", source_unavailable: "Bron is onbekend of niet beschikbaar", source_invalid: "Ongeldige waarde of eenheid", source_timestamp_invalid: "Ongeldige meettijd", source_stale: "Laatste rapportage is te oud", insufficient_sources: "Onvoldoende geldige bronnen", analysis_only: "Alleen meten · telt niet mee voor sturing", simulation: "Simulatie geregistreerd", skipped: "Overgeslagen", approval_required: "Wacht op keuze", zephyr_current_price_missing: "ZEPHYR heeft geen geldig actueel tarief", zephyr_not_loaded_or_ambiguous: "Geen unieke geladen ZEPHYR-installatie", zephyr_prices_invalid: "ZEPHYR-prijzen niet bruikbaar", notification_service_unavailable: "Telefoonnotificatiedienst niet beschikbaar; gebruik paneel", notification_delivery_failed: "Telefoonnotificatie mislukt; gebruik paneel", service_failed: "Aanroep mislukt; bevoegdheid ingetrokken", source_jump: "Plotselinge meetsprong", source_flatline_suspected: "Langdurig exact gelijk; controleer bron", source_outlier: "Uitschieter tegenover overeenstemmende bronnen", source_disagreement: "Bronnen verschillen sterk", shared_physical_source: "Zelfde apparaat; niet dubbel meegeteld", sustained_source_outage: "Bron langdurig onbruikbaar", manual_control: "Handbediening heeft tijdelijk voorrang", manual_user: "Handmatig door gebruiker", external_or_device: "Ander systeem of apparaatbediening", none: "Geen externe regeling opgegeven", unknown: "Onbekend; eerst controleren", node_red: "Node-RED (opgegeven)", other: "Ander extern systeem (opgegeven)", observation_only: "Alleen meten", weekly_schedule: "Weekprogramma", predictive_start: "Geleerd voorverwarmen", predictive_stop: "Geleerd eerder stoppen", learning: "Nog aan het leren", insufficient_response_samples: "Meer opwarm- en afkoelmetingen nodig", insufficient_temperature_spread: "Meer variatie in temperatuur nodig", model_not_identifiable: "Modelparameters nog niet onderscheidbaar", response_coefficients_unphysical: "Model voldoet nog niet aan natuurkundige grenzen", heating: "Verwarming", loss: "Warmteverlies", wind_loss: "Windafhankelijk verlies", cloud_solar_proxy: "Zonbenadering uit bewolking", insufficient_drying_samples: "Meer betrouwbare droogmetingen nodig", drying_conditions_changed: "Ventilatiestand of meetdekking veranderde", drying_trend_unreliable: "Nog geen betrouwbare droogtrend", no_drying_episode: "Nog geen geschikte vocht-episode", observed_drying: "Verwachte daling bij huidige gemeten ventilatie", shower_sensor: "Bestaande douche-detectie", humidity_inferred: "Afgeleid uit vocht; douche niet bewezen", observation_gap: "Onderbroken meetreeks", episode_timeout: "Episode langer dan vier uur; controle nodig", drying_slower_than_reference: "Drogen duurt langer dan de geleerde referentie", ventilator_power_anomaly: "Afwijkend ventilatorvermogen bij dezelfde stand", insufficient_complete_days: "Nog onvoldoende volledige, vergelijkbare dagen", outliers_reduce_coverage: "Te weinig dagen na uitschietercontrole", no_fit: "Nog geen bruikbaar referentiemodel", nonpositive_slope: "Referentiemodel nog niet plausibel", learn_stage_power_first: "Ventilatorvermogen per stand wordt nog geleerd", phone: "Telefoon", panel: "Paneel", pending: "Wacht op terugmelding", confirmed: "Werkelijke instelling bevestigd", unconfirmed: "Instelling niet bevestigd; controleer apparaat", failed: "Aanroep mislukt", authority_revoked: "Automatische bevoegdheid wordt ingetrokken", existing_controllers_retained: "Bestaande regelingen blijven bestaan", recorded_history_retained: "Gemeten historie blijft bewaard", learning_context_changed: "Modelcontext verandert; nieuwe kalibratie nodig", observe: "Alleen observeren", planned_return: "Geplande thuiskomst", calendar: "Agenda", manual_operations: "Handmatige bedieningen", manual_raised_with_advice: "Zelf hoger gezet met advies", manual_raised_without_advice: "Zelf hoger gezet zonder advies", proposals: "Adviesvoorstellen", accepted: "Geaccepteerd", expired: "Geen reactie / verlopen", external_journal_writer: "Andere dagboek- of exportschrijver actief", export_outcome_uncertain: "Exportontvangst onzeker; controleer werkblad", tariff_unavailable: "Tarief nog niet beschikbaar", tariff_source_missing: "De ingestelde tariefbron ontbreekt", tariff_unit_invalid: "De tariefbron heeft een onjuiste eenheid", tariff_source_unavailable: "De tariefbron is nog niet beschikbaar; er wordt geen prijs aangenomen", tariff_validity_unknown: "De geldigheidsperiode van dit tarief is onbekend of verlopen", tariff_value_invalid: "De tariefbron levert geen geldig bedrag", motion_supported: "Met bewegingsbewijs", external: "Externe bron", motion_supported_shower: "Beweging en natte aanwijzingen", shower_maximum_reached: "Maximale doucheduur bereikt", shower_no_recent_motion: "Geen recente positieve beweging", shower_wet_evidence_ended: "Water/vochtstijging gestopt", awaiting_motion: "Geen recente beweging", awaiting_wet_evidence: "Geen voldoende natte aanwijzingen", shower_first: "Eerst douche en vocht", all_factors: "Alle factoren", configured: "Bestaande aanwezigheidsbron", person_with_motion: "Persoon met aanvullende beweging", auto: "Automatisch beleid", cool: "Koelen", off: "Uit" }, ar = "Verdieping", or = "Begane grond", rr = "Eerste verdieping", lr = "Zolder", dr = "Niet ingedeeld", cr = "Deze zone gebruiken voor aansturing", hr = "Sturen op deze zones", pr = "Geen selectie: alle ingeschakelde zones tellen mee.", ur = "Sensoren combineren", gr = "Gemiddelde", mr = "Mediaan", fr = "Minimaal geldige bronnen", vr = "Maximale meetleeftijd per bron in seconden. Oudere of ongeldige bronnen tellen niet mee. De gemiddelde waarde wordt alleen gebruikt bij voldoende geldige bronnen. Een hoge lokale vocht- of CO₂-piek houdt voorrang.", $r = "Voorbeeld: 20-12-2026 08:00. Begin en einde verplicht; ongeldige of dubbelzinnige zomertijd wordt geweigerd.", _r = "Alleen keuzes in dit paneel", br = "Geïnstalleerd", wr = "Nieuwste", yr = "Update beschikbaar", xr = "Bijgewerkt", kr = "Versiecontrole via Marketplace niet beschikbaar", zr = "Wijzigingen", Sr = "Aanvragen gelden voor deze sessie. Herstart, modus- of configuratiewijziging trekt de bevoegdheid in. Met notificaties wordt pas na Uitvoeren gestuurd. Shadow-testkeuzes blijven simulaties.", Ar = "Shadow Mode · alleen simulatie", Er = "Fysieke aanstuurbevoegdheid zonder notificaties", jr = "Fysieke aanstuurbevoegdheid met notificaties (actionable)", Cr = "Actieve keuze", Mr = "Voorstel", Or = "Shadow-test", Nr = "Simuleren", Dr = "Uitvoeren", Pr = "Overslaan", Rr = "Geldig tot", Tr = "Keuzenotificatie testen (simulatie)", Vr = "Telt mee", Hr = "Telt niet mee", Ur = "Meetleeftijd / toegestaan", Br = "Elektriciteit · ZEPHYR", Ir = "Fysieke aansturing is ingeschakeld met de gekozen bevoegdheid.", Wr = "Verdieping weergeven", Lr = "Alle verdiepingen", Zr = "Bronvertrouwen (laagste)", qr = "Handbediening tot", Gr = "Volgende geplande instelling", Fr = "Voorverwarmen", Jr = "Woningrespons", Yr = "Droogmodel", Kr = "voltooide vocht-episoden", Qr = "Geleerde nadroogtijd", Xr = "Voorspelling getoetst", el = "Binnen onzekerheidsband", tl = "Regeling/eigenaar", nl = "Gecontroleerd", il = "Nog niet gecontroleerd", sl = "Mogelijke sturing", al = "Handpauze opheffen", ol = "Bronnen per ruimte en verdieping", rl = "spreiding", ll = "Praktijktest meldingen", dl = "Gebruik een keuzenotificatie-test bij een zone. Simuleren en overslaan veranderen geen apparaten. Laat ook een test verlopen. De telefoontest is pas bevestigd als de keuze vanaf de telefoon is ontvangen.", cl = "Aan meldingsdienst afgegeven", hl = "Simulatie gekozen", pl = "Overslaan gekozen", ul = "Verlopen voorstel", gl = "Nog niet getest", ml = "Een geslaagde notify-aanroep bewijst nog geen ontvangst op de telefoon. Paneelkeuzes en telefoonkeuzes worden apart gelogd.", fl = "Voorstel en werkelijke uitvoering", vl = "Status", $l = "Nog geen automatische apparaatopdrachten verstuurd. Handbediening blijft apart herkenbaar.", _l = "Douche- en vochtgeschiedenis", bl = "Piek", wl = "Droogtijd", yl = "Verbruik en referentie", xl = "Alleen volledige dagen met voldoende meter-, weer- en contextdekking tellen mee. De referentie gebruikt eerdere dagen met vergelijkbare aanwezigheid en comfort. Een verschil is geen bewezen besparing; zonder referentieprofiel blijft het euroverschil onbekend.", kl = "gekwalificeerde dagen", zl = "Verschil met referentie", Sl = "Referentie vóór", Al = "Onzekerheidsband referentie", El = "Toetsing zonder toekomstige trainingsdata", jl = "dagen", Cl = "Dag", Ml = "Meetdekking per dag", Ol = "Meter", Nl = "Weer", Dl = "Aanwezigheid/comfort", Pl = "Volledig", Rl = "Onvolledig", Tl = "Gemeten vermogen per ventilatiestand", Vl = "Weekprogramma, thuiskomst en eigenaarschap", Hl = "Agenda voor deze zone", Ul = "Betekenis actieve agenda-afspraak", Bl = "Geplande thuiskomst", Il = "Gewenst bij thuiskomst", Wl = "Externe aansturing", Ll = "Ik heb het eigenaarschap van dit apparaat gecontroleerd", Zl = "Alleen observeren is standaard. Een afspraak betekent pas afwezigheid of comfort als je dat hier expliciet kiest. Datums volgen de Home Assistant-tijdzone.", ql = "Bestaande HA-acties worden op entiteit, groep, apparaat, ruimte, verdieping en label gecontroleerd. Node-RED en andere externe systemen moet je zelf aangeven; onbekend eigenaarschap blokkeert automatische sturing.", Gl = "Weekprogramma van deze zone", Fl = "Tijdvak toevoegen", Jl = "Vanaf", Yl = "Tot", Kl = "Ma", Ql = "Di", Xl = "Wo", ed = "Do", td = "Vr", nd = "Za", id = "Zo", sd = "Installatiewizard", ad = "Alle instellingen", od = "Bronnen", rd = "Ruimtes", ld = "Regelingen", dd = "Broncontrole", cd = "Gevolgen", hd = "De wizard geeft voorstellen en schakelt niets in. Instellingen worden pas bewaard met Instellingen opslaan; automatische aansturing blijft daarna uit.", pd = "Gevonden ruimtes en bronnen", ud = "Geen bruikbare ruimtebronnen gevonden", gd = "Vorige", md = "Volgende", fd = "onderdelen", vd = "Gevolgen van wijzigingen", $d = "Wijzigingen bekijken", _d = "Geen wijzigingen", bd = "Onderhoud en aandachtspunten", wd = "Geen onderhoudssignalen uit de beschikbare metingen.", yd = "Thermostaat · handbediening", xd = "Deze kaart bedient de bestaande thermostaat rechtstreeks wanneer jij iets instelt. Automatische THERMIS-sturing blijft apart geregeld. Een handmatige wijziging krijgt voorrang.", kd = "Handmatig gewenst", zd = "Bestaande thermostaat instellen", Sd = "Waterverbruik en douche", Ad = "Dit is de watermeter van de hele woning, geen afzonderlijke douchemeting. De grafiek toont debiet en beide douchebronnen.", Ed = "Water vandaag", jd = "Waterstroom", Cd = "Tekststatus douche", Md = "Douche-detectie", Od = { general: "Algemeen", advanced: "Geavanceerd", sources: "Bronnen", tariffs: "Tarieven", comfort: "Comfort en planning", model: "Leren en referentie", zones: "Zones", ventilation: "Ventilatie", drying: "Drogen", air_quality: "Luchtkwaliteit", physics: "Woning en luchtstromen", airflow: "Luchtstromen", safety: "Veiligheid", journal: "Gasdagboek en export", previous_model: "Vorige modellen vergelijken", shower: "Douche-inschatting en bewegingsbewijs", presence: "Aanwezigheid", decision_log: "Beslislog en spreadsheet", exclusions: "Uitsluiten van sturing", airco: "Airco" }, Nd = "Airco", Dd = {
+  plan: wa,
+  control: ya,
+  savings: xa,
+  settings: ka,
+  diagnostics: za,
+  shadow: Sa,
+  refresh: Aa,
+  loading: Ea,
+  error: ja,
+  empty: Ca,
+  observed: Ma,
+  predicted: Oa,
+  forecast_missing: Na,
+  outside: Da,
+  price: Pa,
+  presence: Ra,
+  shower: Ta,
+  vacation: Va,
+  unknown: Ha,
+  yes: Ua,
+  no: Ba,
+  temperature: Ia,
+  humidity: Wa,
+  co2: La,
+  voc: Za,
+  desired: qa,
+  actual: Ga,
+  reason: Fa,
+  blocked: Ja,
+  override: Ya,
+  minutes: Ka,
+  apply: Qa,
+  clear: Xa,
+  save: eo,
+  search: to,
   export: "Configuratie exporteren",
-  import_config: to,
-  reset: no,
-  zone: io,
-  add: so,
-  remove: ao,
-  name: oo,
-  actuator: ro,
-  window: lo,
-  select_options: co,
-  number_min: ho,
-  number_max: po,
-  area: uo,
-  device: go,
-  duration: mo,
-  coverage: fo,
-  no_savings: vo,
-  consumption: $o,
-  cost: _o,
-  reference: bo,
-  csv: wo,
-  diagnostic_export: yo,
-  mode: xo,
-  armed: ko,
-  issues: zo,
-  events: So,
-  safe: Ao,
-  no_issues: Eo,
-  no_events: jo,
-  now: Co,
-  source: Mo,
-  help: Oo,
-  unit: No,
-  recommended: Do,
-  allowed: Po,
-  imported: Ro,
-  saved: To,
-  failed: Vo,
-  confirm_reset: Ho,
-  no_entry: Uo,
-  future: Bo,
-  past: Io,
-  heat_loss: Wo,
-  drying: Lo,
-  model: Zo,
-  samples: qo,
-  ready: Go,
-  not_ready: Fo,
-  table: Jo,
-  beta: Yo,
-  tariff_period: Ko,
-  weather: Qo,
-  manual: Xo,
-  default_name: er,
-  mode_notice: tr,
-  forecast_disclaimer: nr,
-  reasons: ir,
-  floor: sr,
-  begane_grond: ar,
-  eerste_verdieping: or,
-  zolder: rr,
-  unassigned: lr,
-  control_enabled: dr,
-  control_zones: cr,
-  all_when_empty: hr,
-  aggregation: pr,
-  mean: ur,
-  median: gr,
-  minimum_sources: mr,
-  source_age_help: fr,
-  date_example: vr,
-  panel_only: $r,
-  installed: _r,
-  latest: br,
-  update_available: wr,
-  up_to_date: yr,
-  version_unavailable: xr,
-  release_notes: kr,
-  authority_help: zr,
-  authority_shadow: Sr,
-  authority_without_notifications: Ar,
-  authority_with_notifications: Er,
-  active_authority: jr,
-  proposal: Cr,
-  simulation: Mr,
-  simulate: Or,
-  execute: Nr,
-  skip: Dr,
-  expires: Pr,
-  test_notification: Rr,
-  included: Tr,
-  excluded: Vr,
-  sample_age: Hr,
-  electricity_zephyr: Ur,
-  active_control_notice: Br,
-  display_floor: Ir,
-  all_floors: Wr,
-  source_confidence: Lr,
-  manual_until: Zr,
-  next_target: qr,
-  preheat_lead: Gr,
-  response_model: Fr,
-  drying_model: Jr,
-  completed_episodes: Yr,
-  learned_tail: Kr,
-  forecast_validation: Qr,
-  band_coverage: Xr,
-  control_owner: el,
-  reviewed: tl,
-  not_reviewed: nl,
-  uncertain_targets: il,
-  resume_program: sl,
-  source_overview: al,
-  spread: ol,
-  practice: rl,
-  practice_help: ll,
-  practice_sent: dl,
-  practice_accepted: cl,
-  practice_skipped: hl,
-  practice_expired: pl,
-  not_tested: ul,
-  phone_delivery_meaning: gl,
-  action_verification: ml,
-  status: fl,
-  no_physical_actions: vl,
-  shower_history: $l,
-  peak: _l,
-  drying_time: bl,
-  reference_comparison: wl,
-  reference_help: yl,
-  qualified_days: xl,
-  reference_difference: kl,
-  reference_before: zl,
-  reference_band: Sl,
-  walk_forward: Al,
-  days: El,
-  day: jl,
-  data_coverage: Cl,
-  meter_coverage: Ml,
-  weather_coverage: Ol,
-  context_coverage: Nl,
-  complete: Dl,
-  partial: Pl,
-  stage_power: Rl,
-  planning_and_ownership: Tl,
-  zone_calendar: Vl,
-  calendar_policy: Hl,
-  planned_return: Ul,
-  return_target: Bl,
-  external_controller: Il,
-  ownership_reviewed: Wl,
-  calendar_help: Ll,
-  ownership_help: Zl,
-  weekly_schedule: ql,
-  add_schedule: Gl,
-  from: Fl,
-  until: Jl,
-  mon: Yl,
-  tue: Kl,
-  wed: Ql,
-  thu: Xl,
-  fri: ed,
-  sat: td,
-  sun: nd,
-  setup_wizard: id,
-  all_settings: sd,
-  wizard_sources: ad,
-  wizard_zones: od,
-  wizard_owners: rd,
-  wizard_check: ld,
-  wizard_review: dd,
-  wizard_unsaved: cd,
-  discovered_rooms: hd,
-  no_candidates: pd,
-  previous: ud,
-  next: gd,
-  items: md,
-  settings_impact: fd,
-  preview_changes: vd,
-  no_changes: $d,
-  maintenance: _d,
-  no_maintenance: bd,
-  direct_thermostat: wd,
-  direct_thermostat_help: yd,
-  manual_temperature: xd,
-  set_existing_thermostat: kd,
-  water_consumption: zd,
-  household_water_help: Sd,
-  water_today: Ad,
-  water_flow: Ed,
-  shower_status: jd,
-  shower_detection: Cd,
-  groups: Md
-}, we = { nl: Od, en: _a };
+  import_config: no,
+  reset: io,
+  zone: so,
+  add: ao,
+  remove: oo,
+  name: ro,
+  actuator: lo,
+  window: co,
+  select_options: ho,
+  number_min: po,
+  number_max: uo,
+  area: go,
+  device: mo,
+  duration: fo,
+  coverage: vo,
+  no_savings: $o,
+  consumption: _o,
+  cost: bo,
+  reference: wo,
+  csv: yo,
+  diagnostic_export: xo,
+  mode: ko,
+  armed: zo,
+  issues: So,
+  events: Ao,
+  safe: Eo,
+  no_issues: jo,
+  no_events: Co,
+  now: Mo,
+  source: Oo,
+  help: No,
+  unit: Do,
+  recommended: Po,
+  allowed: Ro,
+  imported: To,
+  saved: Vo,
+  failed: Ho,
+  confirm_reset: Uo,
+  no_entry: Bo,
+  future: Io,
+  past: Wo,
+  heat_loss: Lo,
+  drying: Zo,
+  model: qo,
+  samples: Go,
+  ready: Fo,
+  not_ready: Jo,
+  table: Yo,
+  beta: Ko,
+  tariff_period: Qo,
+  weather: Xo,
+  manual: er,
+  default_name: tr,
+  mode_notice: nr,
+  forecast_disclaimer: ir,
+  reasons: sr,
+  floor: ar,
+  begane_grond: or,
+  eerste_verdieping: rr,
+  zolder: lr,
+  unassigned: dr,
+  control_enabled: cr,
+  control_zones: hr,
+  all_when_empty: pr,
+  aggregation: ur,
+  mean: gr,
+  median: mr,
+  minimum_sources: fr,
+  source_age_help: vr,
+  date_example: $r,
+  panel_only: _r,
+  installed: br,
+  latest: wr,
+  update_available: yr,
+  up_to_date: xr,
+  version_unavailable: kr,
+  release_notes: zr,
+  authority_help: Sr,
+  authority_shadow: Ar,
+  authority_without_notifications: Er,
+  authority_with_notifications: jr,
+  active_authority: Cr,
+  proposal: Mr,
+  simulation: Or,
+  simulate: Nr,
+  execute: Dr,
+  skip: Pr,
+  expires: Rr,
+  test_notification: Tr,
+  included: Vr,
+  excluded: Hr,
+  sample_age: Ur,
+  electricity_zephyr: Br,
+  active_control_notice: Ir,
+  display_floor: Wr,
+  all_floors: Lr,
+  source_confidence: Zr,
+  manual_until: qr,
+  next_target: Gr,
+  preheat_lead: Fr,
+  response_model: Jr,
+  drying_model: Yr,
+  completed_episodes: Kr,
+  learned_tail: Qr,
+  forecast_validation: Xr,
+  band_coverage: el,
+  control_owner: tl,
+  reviewed: nl,
+  not_reviewed: il,
+  uncertain_targets: sl,
+  resume_program: al,
+  source_overview: ol,
+  spread: rl,
+  practice: ll,
+  practice_help: dl,
+  practice_sent: cl,
+  practice_accepted: hl,
+  practice_skipped: pl,
+  practice_expired: ul,
+  not_tested: gl,
+  phone_delivery_meaning: ml,
+  action_verification: fl,
+  status: vl,
+  no_physical_actions: $l,
+  shower_history: _l,
+  peak: bl,
+  drying_time: wl,
+  reference_comparison: yl,
+  reference_help: xl,
+  qualified_days: kl,
+  reference_difference: zl,
+  reference_before: Sl,
+  reference_band: Al,
+  walk_forward: El,
+  days: jl,
+  day: Cl,
+  data_coverage: Ml,
+  meter_coverage: Ol,
+  weather_coverage: Nl,
+  context_coverage: Dl,
+  complete: Pl,
+  partial: Rl,
+  stage_power: Tl,
+  planning_and_ownership: Vl,
+  zone_calendar: Hl,
+  calendar_policy: Ul,
+  planned_return: Bl,
+  return_target: Il,
+  external_controller: Wl,
+  ownership_reviewed: Ll,
+  calendar_help: Zl,
+  ownership_help: ql,
+  weekly_schedule: Gl,
+  add_schedule: Fl,
+  from: Jl,
+  until: Yl,
+  mon: Kl,
+  tue: Ql,
+  wed: Xl,
+  thu: ed,
+  fri: td,
+  sat: nd,
+  sun: id,
+  setup_wizard: sd,
+  all_settings: ad,
+  wizard_sources: od,
+  wizard_zones: rd,
+  wizard_owners: ld,
+  wizard_check: dd,
+  wizard_review: cd,
+  wizard_unsaved: hd,
+  discovered_rooms: pd,
+  no_candidates: ud,
+  previous: gd,
+  next: md,
+  items: fd,
+  settings_impact: vd,
+  preview_changes: $d,
+  no_changes: _d,
+  maintenance: bd,
+  no_maintenance: wd,
+  direct_thermostat: yd,
+  direct_thermostat_help: xd,
+  manual_temperature: kd,
+  set_existing_thermostat: zd,
+  water_consumption: Sd,
+  household_water_help: Ad,
+  water_today: Ed,
+  water_flow: jd,
+  shower_status: Cd,
+  shower_detection: Md,
+  groups: Od,
+  airco: Nd
+}, we = { nl: Dd, en: ba };
 function G(l) {
   return l?.toLowerCase().startsWith("nl") ? "nl" : "en";
 }
@@ -1132,7 +1139,7 @@ function F(l, e, t = {}) {
     (o, s) => s in t ? String(t[s]) : o
   );
 }
-function Nd(l, e) {
+function Pd(l, e) {
   let t = l.trim().replace(/\s/g, "");
   if (!t || ((new Intl.NumberFormat(e).format(1.5).includes(",") ? "," : ".") === "," ? t = t.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".") : t = t.replace(/,(?=\d{3}(\D|$))/g, ""), !/^[-+]?\d*\.?\d+$/.test(t))) return null;
   const i = Number(t);
@@ -1175,7 +1182,7 @@ function xe(l, e, t, n = 900, i = 300) {
   }
   return s.length && o.push(s.join(" ")), o;
 }
-class Dd extends w {
+class Rd extends w {
   constructor() {
     super(...arguments), this.history = [], this.forecast = [], this.fanForecast = [], this.stageOptions = [], this.zone = "", this.hours = 2, this.now = Date.now() / 1e3, this.metric = "humidity", this.locale = "en", this.timezone = "UTC", this.hover = "", this.plotWidth = 900;
   }
@@ -1191,7 +1198,7 @@ class Dd extends w {
     super.disconnectedCallback(), this.resize?.disconnect();
   }
   static {
-    this.styles = N`:host{display:block}svg{width:100%;height:auto;min-height:240px;overflow:visible}.measured{stroke:var(--accent,#2082ad);stroke-width:2.5;fill:none}.predicted{stroke:var(--accent,#2082ad);stroke-width:2;stroke-dasharray:6 5;fill:none}.target{stroke:#788a89;stroke-dasharray:3 5;fill:none}.fan{stroke:#65a69a;stroke-width:2.5;fill:none}.fan.predicted{stroke:#65a69a}.band{fill:var(--accent,#2082ad);opacity:.12}.now{stroke:var(--z-muted);stroke-dasharray:3 4}.axis{fill:var(--z-muted);font:12px Inter,system-ui}.event{fill:#2082ad;opacity:.1}.footer{font-size:12px;min-height:1.5em;color:var(--z-muted)}`;
+    this.styles = N`:host{display:block}svg{width:100%;height:auto;min-height:240px;overflow:visible}.measured{stroke:var(--z-charge,#1f5fc4);stroke-width:2.5;fill:none}.predicted{stroke:var(--z-charge,#1f5fc4);stroke-width:2;stroke-dasharray:6 5;fill:none}.target{stroke:var(--z-deliver,#f0a04b);stroke-dasharray:3 5;fill:none}.fan{stroke:var(--z-export,#16917a);stroke-width:2.5;fill:none}.fan.predicted{stroke:var(--z-export,#16917a)}.band{fill:var(--z-charge,#1f5fc4);opacity:.12}.now{stroke:var(--z-muted);stroke-dasharray:3 4}.axis{fill:var(--z-muted);font:12px Inter,system-ui}.event{fill:var(--z-charge,#1f5fc4);opacity:.1}.footer{font-size:12px;min-height:1.5em;color:var(--z-muted)}`;
   }
   render() {
     const e = this.plotWidth, t = this.locale.startsWith("nl"), n = this.history.filter((r) => r.zone === this.zone).sort((r, f) => r.at - f.at), i = this.forecast, o = this.metric === "water_flow" ? this.now : this.now + this.hours * 3600 / 4, s = o - this.hours * 3600, d = n.map((r) => ({ at: r.at, value: this.metric === "temperature" ? r.temperature ?? null : this.metric === "water_flow" ? r.water_flow ?? null : r.humidity ?? null })), h = i.map((r) => ({ at: Date.parse(r.at) / 1e3, value: (this.metric === "temperature" ? r.temperature : r.humidity) ?? null })), u = [...d, ...h, ...i.flatMap((r) => [{ at: Date.parse(r.at) / 1e3, value: r.low }, { at: Date.parse(r.at) / 1e3, value: r.high }])].filter((r) => r.at >= s && r.at <= o).flatMap((r) => r.value === null ? [] : [r.value]), p = u.length ? Math.floor(Math.min(...u) - 2) : 0, g = u.length ? Math.ceil(Math.max(...u) + 2) : 100, $ = te(d, s, o, p, g, e), _ = te(h, s, o, p, g, e, 1 / 0), j = te(n.map((r) => ({ at: r.at, value: this.metric === "temperature" ? r.desired : this.metric === "water_flow" ? null : r.humidity_target ?? null })), s, o, p, g, e), le = i.filter((r) => Date.parse(r.at) / 1e3 >= s && Date.parse(r.at) / 1e3 <= o), de = le.map((r) => ({ at: Date.parse(r.at) / 1e3, value: r.high })).concat([...le].reverse().map((r) => ({ at: Date.parse(r.at) / 1e3, value: r.low }))).map((r) => `${(r.at - s) / (o - s) * e},${180 - (r.value - p) / (g - p || 1) * 160}`).join(" "), y = (r) => (r - s) / (o - s) * e, B = [];
@@ -1222,13 +1229,13 @@ class Dd extends w {
   </svg><div class="footer" aria-live="polite">${this.hover}</div>`;
   }
 }
-customElements.get("aeris-timeline") || customElements.define("aeris-timeline", Dd);
+customElements.get("aeris-timeline") || customElements.define("aeris-timeline", Rd);
 const m = "aeris", ke = m;
 function Z(l, e, t) {
   const n = URL.createObjectURL(new Blob([e], { type: t })), i = document.createElement("a");
   i.href = n, i.download = l, i.click(), setTimeout(() => URL.revokeObjectURL(n), 2e3);
 }
-class Pd extends w {
+class Td extends w {
   constructor() {
     super(...arguments), this.narrow = !1, this.view = "plan", this.entry = "", this.error = "", this.draft = {}, this.query = "", this.hours = 2, this.notice = "", this.busy = !1, this.selectedControl = "shadow", this.floorFilter = "", this.wizardStep = -1, this.settingsSection = "general", this.controlEdited = !1, this.fetching = !1;
   }
@@ -1465,7 +1472,7 @@ class Pd extends w {
     const t = e.presence_status;
     if (!t) return c;
     const n = this.lang === "nl";
-    return a`<p class="muted presence-evidence">${n ? "Persoon thuis" : "Person home"}: <strong>${this.bool(t.person_home)}</strong> · ${n ? "Woning bezet" : "House occupied"}: ${this.bool(t.occupied)}${t.motion_recent ? a` · ${n ? "Recente binnenbeweging" : "Recent indoor motion"}` : c}${t.office_expected_away ? a` · ${n ? "Kantoor verwacht (geen bewijs van afwezigheid)" : "Office expected (not proof of absence)"}` : c}</p>`;
+    return a`<p class="muted presence-evidence">${n ? "Persoon thuis" : "Person home"}: <strong>${this.bool(t.person_home)}</strong> · ${n ? "Woning bezet" : "House occupied"}: ${this.bool(t.occupied)}${t.motion_recent ? a` · ${n ? "Recente binnenbeweging" : "Recent indoor motion"}` : c}${t.motion_details?.length ? a`<details class="owner-details"><summary>${n ? "Bewegingsbronnen" : "Motion sources"} · ${t.motion_details.filter((i) => i.available).length}/${t.motion_details.length}</summary>${t.motion_details.map((i) => a`<p>${i.name}: ${i.state} ${i.recent ? "✓" : ""}</p>`)}</details>` : c}${t.office_expected_away ? a` · ${n ? "Kantoor verwacht (geen bewijs van afwezigheid)" : "Office expected (not proof of absence)"}` : c}</p>`;
   }
   decisionLogView(e) {
     const t = e.decision_log;
@@ -1496,11 +1503,11 @@ class Pd extends w {
     }}></ha-selector>`;
   }
   field(e) {
-    const t = this.draft[e.key], n = e.label[this.lang], i = e.kind === "sheet_entry" ? a`<ha-selector aria-label=${n} .hass=${this.hass} .selector=${{ config_entry: { integration: "google_sheets" } }} .value=${String(t ?? "")} @value-changed=${(d) => this.change(e.key, d.detail.value ?? "")}></ha-selector>` : e.kind === "weekdays" ? a`<div class="weekday-choices">${(e.options ?? []).map((d) => a`<label><input type="checkbox" .checked=${(t ?? []).includes(d)} @change=${(h) => this.change(e.key, h.target.checked ? [...t ?? [], d] : (t ?? []).filter((u) => u !== d))}>${this.tr(d)}</label>`)}</div>` : e.kind === "entities" ? this.entityPicker(t, e.domains ?? [], (d) => this.change(e.key, d), !0) : e.kind === "entity" ? this.entityPicker(t, e.domains ?? [], (d) => this.change(e.key, d)) : e.key === "notification_service" ? a`<select aria-label=${n} .value=${String(t ?? "")} @change=${(d) => this.change(e.key, d.target.value)}><option value="" .selected=${!t}>${this.tr("panel_only")}</option>${this.settingsView?.notification_services?.map((d) => a`<option value=${d} .selected=${t === d}>${d.replace("notify.mobile_app_", "")}</option>`)}</select>` : e.kind === "boolean" ? a`<input type="checkbox" aria-label=${n} .checked=${!!t} @change=${(d) => this.change(e.key, d.target.checked)}>` : e.kind === "select" ? a`<select aria-label=${n} .value=${String(t ?? "")} @change=${(d) => this.change(e.key, d.target.value)}>${e.options?.map((d) => a`<option value=${d} .selected=${t === d}>${this.reason(d)}</option>`)}</select>` : a`<div><input aria-label=${n} type=${e.kind === "time" ? "time" : e.kind === "datetime" ? "datetime-local" : e.kind === "number" ? "number" : "text"} step=${e.kind === "number" ? "any" : c} min=${e.minimum ?? c} max=${e.maximum ?? c} .value=${e.kind === "datetime" ? ye(String(t ?? ""), this.settingsView?.timezone ?? this.data?.timezone ?? "UTC") : String(t ?? "")} @change=${(d) => {
+    const t = this.draft[e.key], n = e.label[this.lang], i = e.kind === "choices" || e.kind === "zone_choices" ? a`<div class="weekday-choices">${(e.kind === "zone_choices" ? this.zones().map((d) => String(d.id)) : e.options ?? []).map((d) => a`<label><input type="checkbox" .checked=${(t ?? []).includes(d)} @change=${(h) => this.change(e.key, h.target.checked ? [...t ?? [], d] : (t ?? []).filter((u) => u !== d))}>${e.kind === "zone_choices" ? this.zones().find((h) => h.id === d)?.name ?? d : this.tr(d)}</label>`)}</div>` : e.kind === "sheet_entry" ? a`<ha-selector aria-label=${n} .hass=${this.hass} .selector=${{ config_entry: { integration: "google_sheets" } }} .value=${String(t ?? "")} @value-changed=${(d) => this.change(e.key, d.detail.value ?? "")}></ha-selector>` : e.kind === "weekdays" ? a`<div class="weekday-choices">${(e.options ?? []).map((d) => a`<label><input type="checkbox" .checked=${(t ?? []).includes(d)} @change=${(h) => this.change(e.key, h.target.checked ? [...t ?? [], d] : (t ?? []).filter((u) => u !== d))}>${this.tr(d)}</label>`)}</div>` : e.kind === "entities" ? this.entityPicker(t, e.domains ?? [], (d) => this.change(e.key, d), !0) : e.kind === "entity" ? this.entityPicker(t, e.domains ?? [], (d) => this.change(e.key, d)) : e.key === "notification_service" ? a`<select aria-label=${n} .value=${String(t ?? "")} @change=${(d) => this.change(e.key, d.target.value)}><option value="" .selected=${!t}>${this.tr("panel_only")}</option>${this.settingsView?.notification_services?.map((d) => a`<option value=${d} .selected=${t === d}>${d.replace("notify.mobile_app_", "")}</option>`)}</select>` : e.kind === "boolean" ? a`<input type="checkbox" aria-label=${n} .checked=${!!t} @change=${(d) => this.change(e.key, d.target.checked)}>` : e.kind === "select" ? a`<select aria-label=${n} .value=${String(t ?? "")} @change=${(d) => this.change(e.key, d.target.value)}>${e.options?.map((d) => a`<option value=${d} .selected=${t === d}>${this.reason(d)}</option>`)}</select>` : a`<div><input aria-label=${n} type=${e.kind === "time" ? "time" : e.kind === "datetime" ? "datetime-local" : e.kind === "number" ? "number" : "text"} step=${e.kind === "number" ? "any" : c} min=${e.minimum ?? c} max=${e.maximum ?? c} .value=${e.kind === "datetime" ? ye(String(t ?? ""), this.settingsView?.timezone ?? this.data?.timezone ?? "UTC") : String(t ?? "")} @change=${(d) => {
       const h = d.target.value;
-      this.change(e.key, e.kind === "number" ? Nd(h, this.lang) : h);
+      this.change(e.key, e.kind === "number" ? Pd(h, this.lang) : h);
     }}>${e.kind === "datetime" ? a`<small class="muted">${this.settingsView?.timezone ?? this.data?.timezone ?? "UTC"} · ${this.tr("date_example")}</small>` : c}</div>`, o = JSON.stringify(t) !== JSON.stringify(e.default), s = typeof e.default == "boolean" ? this.lang === "nl" ? e.default ? "aan" : "uit" : e.default ? "on" : "off" : Array.isArray(e.default) ? e.default.length ? JSON.stringify(e.default) : "—" : String(e.default ?? "—");
-    return a`<div class="field"><div class="field-copy"><div class="field-title"><label>${n}</label><details class="field-info"><summary aria-label=${this.tr("help")}>i</summary><p>${this.tr("recommended")}: ${s} ${e.unit ?? ""}${e.minimum !== void 0 ? a`<br>${this.tr("allowed")}: ${e.minimum}–${e.maximum} ${e.unit ?? ""}` : c}</p></details></div><p class="field-help">${e.help[this.lang]}</p><small class="field-default">${o ? this.lang === "nl" ? "Eigen waarde" : "Own value" : this.lang === "nl" ? "Standaardwaarde" : "Default value"}${o ? a` · <button type="button" class="reset-field" @click=${() => this.change(e.key, structuredClone(e.default))}>${this.lang === "nl" ? "terug naar de standaard" : "back to default"} (${s})</button>` : c}</small></div><div class="field-control"><div>${i}</div>${e.unit ? a`<span class="field-unit">${e.unit}</span>` : c}</div></div>`;
+    return a`<div class="field"><div class="field-copy"><div class="field-title"><label>${n}</label><details class="field-info"><summary aria-label=${this.tr("help")}>i</summary><p>${e.help[this.lang]}<br><br>${this.tr("recommended")}: ${s} ${e.unit ?? ""}${e.minimum !== void 0 ? a`<br>${this.tr("allowed")}: ${e.minimum}–${e.maximum} ${e.unit ?? ""}` : c}</p></details></div><p class="field-help">${e.help[this.lang]}</p><small class="field-default">${o ? this.lang === "nl" ? "Eigen waarde" : "Own value" : this.lang === "nl" ? "Standaardwaarde" : "Default value"}${o ? a` · <button type="button" class="reset-field" @click=${() => this.change(e.key, structuredClone(e.default))}>${this.lang === "nl" ? "terug naar de standaard" : "back to default"} (${s})</button>` : c}</small></div><div class="field-control"><div>${i}</div>${e.unit ? a`<span class="field-unit">${e.unit}</span>` : c}</div></div>`;
   }
   zoneEditor(e, t) {
     return a`<div class="zone-editor"><div class="row"><h3>${String(e.name || e.id)}</h3><button @click=${() => this.change("zones", this.zones().filter((n, i) => i !== t).map((n) => ({ ...n, control_zones: (n.control_zones ?? []).filter((i) => i !== e.id) })))}>${this.tr("remove")}</button></div><div class="zone-fields">
@@ -1549,7 +1556,7 @@ class Pd extends w {
   settings() {
     const e = this.settingsView;
     if (!e) return a`<p>${this.tr("loading")}</p>`;
-    const t = ["general", "presence", "sources", "tariffs", "comfort", "ventilation", "shower", "vacation", "zones", "drying", "air_quality", "model", "journal", "decision_log", "previous_model", "arrival", "physics", "airflow", "safety", "advanced"], n = [...new Set(e.fields.filter((s) => s.kind !== "zones").map((s) => this.settingGroup(s))), "zones"].sort((s, d) => (t.includes(s) ? t.indexOf(s) : 99) - (t.includes(d) ? t.indexOf(d) : 99)), i = n.includes(this.settingsSection) ? this.settingsSection : n[0], o = !!this.query.trim();
+    const t = ["general", "exclusions", "presence", "sources", "tariffs", "comfort", "ventilation", "shower", "vacation", "zones", "drying", "air_quality", "model", "journal", "decision_log", "previous_model", "arrival", "physics", "airflow", "safety", "advanced"], n = [...new Set(e.fields.filter((s) => s.kind !== "zones").map((s) => this.settingGroup(s))), "zones"].sort((s, d) => (t.includes(s) ? t.indexOf(s) : 99) - (t.includes(d) ? t.indexOf(d) : 99)), i = n.includes(this.settingsSection) ? this.settingsSection : n[0], o = !!this.query.trim();
     return a`<div class="settings-top"><div><h2>${this.tr("settings")}</h2><p class="muted">${this.lang === "nl" ? "Wijzigingen worden bewaard met Instellingen opslaan." : "Changes persist when you Save settings."}</p></div><input class="search" type="search" aria-label=${this.tr("search")} placeholder=${this.tr("search")} .value=${this.query} @input=${(s) => this.query = s.target.value}></div><div class="settings-layout"><nav class="settings-nav" aria-label=${this.lang === "nl" ? "Instellingencategorieën" : "Settings categories"}>${n.map((s) => a`<button class=${!o && i === s ? "active" : ""} aria-current=${!o && i === s ? "page" : c} @click=${() => {
       this.settingsSection = s, this.query = "", this.wizardStep = -1;
     }}><strong>${this.groupLabel(s)}</strong><small>${this.groupDescription(s)}</small></button>`)}</nav><div class="settings-content"><div class="settings-tools">${this.wizardStep >= 0 ? this.wizard() : a`<button @click=${() => this.startWizard()}>${this.tr("setup_wizard")}</button>`}</div>${this.impactView()}
@@ -1583,15 +1590,15 @@ class Pd extends w {
   <section class="card"><h2>${this.tr("issues")}</h2>${e.issues.length ? e.issues.map((t) => a`<p class="banner">${this.tr(t.role ?? "source")} · ${t.entity ? this.entityName(t.entity) : t.zone ?? ""}<br><span class="muted">${this.reason(t.code)}${t.age_seconds !== void 0 ? a` · ${this.tr("sample_age")}: ${this.num(t.age_seconds / 60, "min")} / ${this.num((t.maximum_age_seconds ?? 0) / 60, "min")}` : c}${t.required_sources !== void 0 ? a` · ${t.valid_sources}/${t.required_sources}` : c}</span></p>`) : a`<p class="good">${this.tr("no_issues")}</p>`}</section><section class="card"><h2>${this.tr("events")}</h2><div class="table-scroll"><table><thead><tr><th>${this.tr("now")}</th><th>${this.tr("zone")}</th><th>${this.tr("reason")}</th></tr></thead><tbody>${[...e.events].reverse().map((t) => a`<tr><td>${new Date(t.at).toLocaleString(this.lang)}</td><td>${t.zone ?? "—"}</td><td>${t.code} · ${this.reason(t.reason ?? null)}</td></tr>`)}</tbody></table>${e.events.length ? c : a`<p class="muted">${this.tr("no_events")}</p>`}</div></section>`;
   }
 }
-function Rd() {
+function Vd() {
   const l = m + "-fonts";
   if (document.getElementById(l)) return;
   const e = document.createElement("style");
   e.id = l, e.textContent = [["Inter", 400, "inter-latin-400-normal.woff2"], ["Inter", 600, "inter-latin-600-normal.woff2"], ["Inter", 700, "inter-latin-700-normal.woff2"], ["Space Grotesk", 700, "space-grotesk-latin-700-normal.woff2"]].map(([t, n, i]) => `@font-face{font-family:'${t}';font-weight:${n};font-display:swap;src:url('/${m}_static/fonts/${i}') format('woff2')}`).join(""), document.head.append(e);
 }
-Rd();
-customElements.get(m + "-panel") || customElements.define(m + "-panel", Pd);
-class Td extends w {
+Vd();
+customElements.get(m + "-panel") || customElements.define(m + "-panel", Td);
+class Hd extends w {
   constructor() {
     super(...arguments), this.config = {}, this.error = "";
   }
@@ -1629,10 +1636,10 @@ class Td extends w {
     return a`<ha-card header=${m.toUpperCase()}><div style="padding:16px"><p>${F(G(this.hass?.language), this.data?.armed ? "reasons." + this.data.mode : "shadow")}</p>${this.error ? a`<p>${this.error}</p>` : c}${e.map((t) => a`<p><b>${t.name || t.id}</b> · ${t.temperature ?? "—"} °C · ${t.humidity ?? "—"} %<br>${F(G(this.hass?.language), "desired")}: ${t.decision.desired ?? "—"} · ${F(G(this.hass?.language), "reasons." + t.decision.reason)}</p>`)}</div></ha-card>`;
   }
 }
-customElements.get(m + "-card") || customElements.define(m + "-card", Td);
+customElements.get(m + "-card") || customElements.define(m + "-card", Hd);
 const Y = window;
 Y.customCards = Y.customCards ?? [];
 Y.customCards.some((l) => l.type === m + "-card") || Y.customCards.push({ type: m + "-card", name: m.toUpperCase(), description: "Qualified observations and shadow proposals" });
 export {
-  Pd as Panel
+  Td as Panel
 };

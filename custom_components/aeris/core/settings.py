@@ -46,11 +46,17 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
             valid = type(value) is bool
         elif kind == "sheet_entry":
             valid = isinstance(value, str) and (value == "" or re.fullmatch(r"[A-Za-z0-9_-]{1,128}", value) is not None)
-        elif kind == "weekdays":
+        elif kind in ("weekdays", "choices", "zone_choices"):
+            zones = raw.get("zones", result["zones"])
+            options = (
+                [z.get("id") for z in zones if isinstance(z, dict)]
+                if kind == "zone_choices" and isinstance(zones, list)
+                else f.get("options", [])
+            )
             valid = (
                 isinstance(value, list)
-                and len(value) <= 7
-                and all(isinstance(v, str) and v in f["options"] for v in value)
+                and len(value) <= 40
+                and all(isinstance(v, str) and v in options for v in value)
                 and len(set(value)) == len(value)
             )
         elif kind == "select":
@@ -246,6 +252,8 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
         errors["decision_sheets_entry"] = "spreadsheet_required"
     if any(c in result["decision_sheet_tab"] for c in "[]:*?/\\"):
         errors["decision_sheet_tab"] = "invalid_tab_name"
+    if set(result["ignored_zones"]) - {z["id"] for z in result["zones"]}:
+        errors["ignored_zones"] = "unknown_zone"
     service = result["notification_service"]
     if result["ventilation_focus"] == "shower_first" and result["shower_detection_mode"] != "motion_supported":
         errors["shower_detection_mode"] = "motion_supported_detection_required"

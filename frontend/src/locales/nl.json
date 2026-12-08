@@ -103,7 +103,7 @@
     "air_quality": "Luchtkwaliteit heeft voorrang",
     "shower_or_humidity": "Douche, koken of vochtvraag",
     "drying": "Badkamer droogt",
-    "dry": "Droge toestand bevestigd",
+    "dry": "Ontvochtigen",
     "base_ventilation": "Noodzakelijke basisventilatie",
     "missing_sensors": "Terugval bij sensorstoring",
     "boost_limit_check_sensors": "Boosttimer bereikt: controleer sensoren",
@@ -214,7 +214,10 @@
     "shower_first": "Eerst douche en vocht",
     "all_factors": "Alle factoren",
     "configured": "Bestaande aanwezigheidsbron",
-    "person_with_motion": "Persoon met aanvullende beweging"
+    "person_with_motion": "Persoon met aanvullende beweging",
+    "auto": "Automatisch beleid",
+    "cool": "Koelen",
+    "off": "Uit"
   },
   "floor": "Verdieping",
   "begane_grond": "Begane grond",
@@ -369,6 +372,9 @@
     "previous_model": "Vorige modellen vergelijken",
     "shower": "Douche-inschatting en bewegingsbewijs",
     "presence": "Aanwezigheid",
-    "decision_log": "Beslislog en spreadsheet"
-  }
+    "decision_log": "Beslislog en spreadsheet",
+    "exclusions": "Uitsluiten van sturing",
+    "airco": "Airco"
+  },
+  "airco": "Airco"
 }

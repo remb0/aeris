@@ -67,6 +67,19 @@ class DecisionServices:
         self.presence_status, self.presence_motion = presence_report(
             dt_util.as_local(now), self.settings, person.state if person else None, motions, self.presence_motion
         )
+        self.presence_status["motion_details"] = [
+            {
+                "entity": entity,
+                "name": self.hass.states.get(entity).attributes.get("friendly_name", entity) if self.hass.states.get(entity) else entity,
+                "state": row["state"] or "unavailable",
+                "available": row["state"] in ("on", "off"),
+                "recent": entity in self.presence_status["motion_sources"],
+            }
+            for entity, row in motions.items()
+        ]
+        self.presence_status["person_entity"] = self.settings["presence"]
+        self.presence_status["person_state"] = person.state if person else "unavailable"
+        self.presence_status["person_source"] = person.attributes.get("source") if person else None
         return self.presence_status["occupied"]
 
     async def record_decisions(self, data, now):
@@ -91,6 +104,18 @@ class DecisionServices:
                 else {"blocked": "no_proposal"}
             )
             row = row_for(DOMAIN, VERSION, data, zone, source, check, dt_util.as_local(now), trigger)
+            state = self.hass.states.get(zone["actuator"])
+            from .core.decision_log import safe_text
+
+            row["apparaat"] = safe_text(state.attributes.get("friendly_name", zone["actuator"]) if state else zone["actuator"])
+            row["apparaat_entity_id"] = zone["actuator"]
+            owners = zone.get("owners", {}).get("owners", [])
+            row["eigenaren"] = safe_text(
+                ", ".join(self.hass.states.get(e).attributes.get("friendly_name", e) if self.hass.states.get(e) else e for e in owners)
+                or "Geen directe regelaar gevonden"
+            )
+            row["eigenaarschap_gecontroleerd"] = zone.get("owners", {}).get("reviewed", False)
+            row["persoon_bron"] = safe_text(data.get("presence_status", {}).get("person_source") or "")
             added = self.decision_log.add(row, copy.deepcopy(target), key, digest, now.timestamp()) or added
         if added:
             await self.save()

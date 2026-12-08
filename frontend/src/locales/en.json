@@ -103,7 +103,7 @@
     "air_quality": "Air quality priority",
     "shower_or_humidity": "Shower, cooking or humidity demand",
     "drying": "Drying in progress",
-    "dry": "Dry conditions confirmed",
+    "dry": "Dry",
     "base_ventilation": "Necessary base ventilation",
     "missing_sensors": "Sensor failure fallback",
     "boost_limit_check_sensors": "Boost timer limit: check sensors",
@@ -214,7 +214,10 @@
     "shower_first": "Shower and humidity first",
     "all_factors": "All factors",
     "configured": "Configured presence source",
-    "person_with_motion": "Person with supporting motion"
+    "person_with_motion": "Person with supporting motion",
+    "auto": "Automatic policy",
+    "cool": "Cool",
+    "off": "Off"
   },
   "floor": "Floor",
   "begane_grond": "Ground floor",
@@ -369,6 +372,9 @@
     "previous_model": "Compare previous models",
     "shower": "Shower inference and motion evidence",
     "presence": "Presence",
-    "decision_log": "Decision log and spreadsheet"
-  }
+    "decision_log": "Decision log and spreadsheet",
+    "exclusions": "Control exclusions",
+    "airco": "AC"
+  },
+  "airco": "AC"
 }

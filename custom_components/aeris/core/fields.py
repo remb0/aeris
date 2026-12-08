@@ -1047,3 +1047,31 @@ for _field in FIELDS:
 for _field in FIELDS:
     if _field["key"] == "presence":
         _field["group"] = "presence"
+
+FIELDS.extend(
+    [
+        {
+            "key": "ignored_zones",
+            "kind": "zone_choices",
+            "default": [],
+            "group": "exclusions",
+            "label": {"nl": "Zones negeren bij sturing", "en": "Zones excluded from control"},
+            "help": {
+                "nl": "Metingen en diagnose blijven zichtbaar. Deze zones leveren geen stuurvraag en kunnen niet worden bediend via deze integratie.",
+                "en": "Observations remain visible. Excluded zones cannot request or receive control.",
+            },
+        },
+        {
+            "key": "ignored_floors",
+            "kind": "choices",
+            "options": ["begane_grond", "eerste_verdieping", "zolder"],
+            "default": [],
+            "group": "exclusions",
+            "label": {"nl": "Verdiepingen negeren bij sturing", "en": "Floors excluded from control"},
+            "help": {
+                "nl": "Sluit alle zones op deze verdieping uit, inclusief airco en gedeelde ventilatievraag. Andere integraties en automations worden niet aangepast.",
+                "en": "Exclude every zone on the floor, including AC and shared ventilation demand. Other controllers remain unchanged.",
+            },
+        },
+    ]
+)

@@ -26,6 +26,7 @@ from .core.absence import Absence
 from .core.decision_log import DecisionLog
 from .core.drying_model import Episodes
 from .core.environment_model import fit_environment, predict_environment
+from .core.exclusions import control_allowed
 from .core.forecast_validation import capture, evaluate
 from .core.heating import forecast, learned_rates, target
 from .core.history import merge_records, meter_delta
@@ -504,7 +505,8 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
         else:
             self.shower_view = {"active": shower, "status": shower_status, "evidence": "external_legacy", "reason": "external_source"}
         zones = []
-        for z in self.settings["zones"]:
+        for original_zone in self.settings["zones"]:
+            z = {**original_zone, "control_enabled": control_allowed(self.settings, original_zone)}
             focused = self.settings["ventilation_focus"] == "shower_first"
             local_shower = shower if not self.settings["shower_zone"] or z["id"] == self.settings["shower_zone"] else False
             samples = {role: self.zone_sample(z, now, role) for role in ("temperature", "humidity", "co2", "voc")}
@@ -949,7 +951,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
         source = next((z for z in self.settings["zones"] if z["id"] == source_id), zone)
         roles = ("temperature",) if DOMAIN == "thermis" else ("humidity", "co2", "voc")
         fresh = fresh and any(self.zone_sample(source, now, role)["value"] is not None for role in roles)
-        fresh = fresh and zone.get("control_enabled", True) and source.get("control_enabled", True)
+        fresh = fresh and control_allowed(self.settings, zone) and control_allowed(self.settings, source)
         if (
             current is None
             or current["decision"].get("desired") != value
