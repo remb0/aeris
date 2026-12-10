@@ -712,6 +712,16 @@ var Se = o`
   }
 `, Ce = {
 	nl: {
+		hour_range: "Tijdsbereik",
+		notification_example: "Voorbeeldmelding",
+		notification_send_test: "Verstuur testmelding",
+		notification_test_sent: "Testmelding verstuurd naar Home Assistant.",
+		decision_history: "Besluitlogboek",
+		decision_history_empty: "Er zijn nog geen besluiten vastgelegd.",
+		decision_blocked: "Blokkade",
+		decision_actual: "Werkelijk",
+		decision_advice: "Advies",
+		decision_proposed: "Voorstel",
 		plan: "Plan",
 		control: "Regeling",
 		savings: "Besparing",
@@ -1068,6 +1078,7 @@ var Se = o`
 		shower_status: "Tekststatus douche",
 		shower_detection: "Douche-detectie",
 		groups: {
+			notifications: "Meldingen",
 			general: "Algemeen",
 			advanced: "Geavanceerd",
 			sources: "Bronnen",
@@ -1092,6 +1103,16 @@ var Se = o`
 		airco: "Airco"
 	},
 	en: {
+		hour_range: "Time range",
+		notification_example: "Example notification",
+		notification_send_test: "Send test notification",
+		notification_test_sent: "Test notification sent through Home Assistant.",
+		decision_history: "Decision log",
+		decision_history_empty: "No decisions have been recorded yet.",
+		decision_blocked: "Blocker",
+		decision_actual: "Actual",
+		decision_advice: "Advice",
+		decision_proposed: "Proposal",
 		plan: "Plan",
 		control: "Control",
 		savings: "Savings",
@@ -1448,6 +1469,7 @@ var Se = o`
 		shower_status: "Shower text status",
 		shower_detection: "Shower detection",
 		groups: {
+			notifications: "Notifications",
 			general: "General",
 			advanced: "Advanced",
 			sources: "Sources",
@@ -1806,11 +1828,12 @@ var Oe = class extends q {
 		return F`<header class="app-header"><div class="brand">${ve(Z)}<h1>${Z.toUpperCase()}</h1></div><nav class="app-tabs" aria-label="Navigation">${[
 			"plan",
 			"savings",
+			"decision_history",
 			"settings",
 			"diagnostics"
 		].map((e) => F`<button class=${this.view === e ? "active" : ""} aria-current=${this.view === e ? "page" : R} @click=${() => this.view = e}>${e === "control" ? this.lang === "nl" ? "Ventilatie" : "Ventilation" : this.tr(e)}</button>`)}</nav><div class="header-tools"><span class="header-status" title=${e?.armed ? this.reason(e.mode) : this.tr("shadow")}>${e?.armed ? this.reason(e.mode) : "Shadow Mode"}</span><button class="header-refresh" aria-label=${this.tr("refresh")} @click=${() => this.load()}>↻</button><details class="version-details"><summary aria-label=${this.lang === "nl" ? "Versie en updates" : "Version and updates"}>v${e?.version ?? "—"}</summary><div class="version-popover"><strong>${Z.toUpperCase()}</strong><p>${this.tr("beta")}</p>${this.versionCheck()}</div></details></div></header><main>
   ${this.error ? F`<p class="error" role="alert">${this.tr("failed")}: ${this.error}</p>` : R}${this.notice ? F`<p class="banner" role="status">${this.notice}</p>` : R}
-  ${e ? this.view === "plan" ? this.plan(e) : this.view === "control" ? this.control(e) : this.view === "savings" ? this.savings(e) : this.view === "settings" ? this.settings() : this.diagnostics(e) : F`<p class="empty">${this.tr("loading")}</p>`}
+  ${e ? this.view === "plan" ? this.plan(e) : this.view === "control" ? this.control(e) : this.view === "savings" ? this.savings(e) : this.view === "decision_history" ? this.decisionLogView(e) : this.view === "settings" ? this.settings() : this.diagnostics(e) : F`<p class="empty">${this.tr("loading")}</p>`}
   <footer>${Z.toUpperCase()} · ${e?.armed ? this.reason(e.mode) : this.tr("safe")} · ${e?.at ? new Date(e.at).toLocaleString(this.lang) : ""}</footer></main>`;
 	}
 	metric(e, t, n = "") {
@@ -1986,11 +2009,7 @@ var Oe = class extends q {
 	}
 	plan(e) {
 		let t = this.lang === "nl", n = e.zones.find((t) => t.id === e.shower_zone) ?? e.zones.find((e) => e.actuator) ?? e.zones[0];
-		return F`${this.presenceInfo(e)}<div class="row"><div><h2>${t ? "Douche en ventilatie" : "Shower and ventilation"}</h2><p class="muted">${t ? "Eerst douchevocht betrouwbaar herkennen, passend ventileren en op tijd terugschakelen." : "First detect shower humidity reliably, ventilate appropriately and return to base in time."}</p></div><div class="actions">${[
-			2,
-			6,
-			24
-		].map((e) => F`<button class=${e === this.hours ? "primary" : ""} @click=${() => this.hours = e}>${e} h</button>`)}</div></div>
+		return F`${this.presenceInfo(e)}<div class="row"><div><h2>${t ? "Douche en ventilatie" : "Shower and ventilation"}</h2><p class="muted">${t ? "Eerst douchevocht betrouwbaar herkennen, passend ventileren en op tijd terugschakelen." : "First detect shower humidity reliably, ventilate appropriately and return to base in time."}</p></div>${this.hourRange()}</div>
  ${n ? F`<div class="grid shower-summary">${this.metric(t ? "Douche" : "Shower", e.shower)}${this.metric(this.tr("humidity"), n.humidity, "%")}<div class="card metric"><span class="muted">${t ? "Werkelijke ventilatiestand" : "Actual ventilation stage"}</span><div class="value">${this.fanLabel(n, n.decision.actual)}</div><span class="muted">${t ? "Advies" : "Advice"}: ${this.fanLabel(n, n.decision.desired)}</span></div></div><section class="card shower-plan"><div class="row"><h2>${n.name || n.id}</h2><span class="pill">${e.shower_detection?.status ?? e.water?.status ?? this.tr("unknown")}</span></div><aeris-timeline .timezone=${e.timezone ?? "UTC"} .history=${e.history} .forecast=${n.forecast} .fanForecast=${n.ventilation_forecast ?? []} .stageOptions=${n.select_options ?? []} .zone=${n.id} .hours=${this.hours} .now=${Date.parse(e.at) / 1e3} .metric=${"humidity"} .locale=${this.lang}></aeris-timeline><div class="legend"><span><i class="line"></i>${t ? "Luchtvochtigheid · %" : "Humidity · %"}</span><span><i class="line" style="border-color:#65a69a"></i>${t ? "Werkelijke stand" : "Actual stage"}</span><span><i class="line dash"></i>${t ? "Verwachting · indien voldoende metingen" : "Forecast · when observations qualify"}</span></div><p>${this.reason(n.decision.reason)} · ${t ? "Voorgestelde stand" : "Proposed stage"}: <strong>${this.fanLabel(n, n.decision.desired)}</strong></p><p class="muted">${e.shower_detection ? this.reason(e.shower_detection.reason) : ""}. ${t ? "De standlijn toont gemeten bediening; een advies is geen uitgevoerde opdracht. Oranje douchevakken zijn oude, onbeoordeelde detecties." : "The stage line shows observed operation; advice is not an executed command. Amber shower spans are old, unassessed detections."}</p>${n.ventilation_forecast?.length ? F`<p class="muted">${t ? "De gestreepte standlijn geldt alleen als de huidige stand en droogtrend gelijk blijven. Terugschakelen volgt pas wanneer ook de bovengrens van de vochtverwachting laag genoeg is, met bevestigingstijd." : "The dashed stage line is conditional on unchanged fan operation and drying trend. Return to base requires the upper humidity forecast bound to be low enough, plus confirmation time."}</p>` : F`<p class="muted">${t ? "Nog geen onderbouwde terugschakeltijd. AERIS leert van de gemeten vochtpiek, stand en nadroogtijd." : "No qualified return-to-base time yet. AERIS learns from the measured humidity peak, stage and drying duration."}</p>`}${this.sourceSummary(n)}</section>` : F`<p class="card empty">${this.tr("empty")}</p>`}
  ${this.showerProgress(e)}
  <details class="plan-details card"><summary>${t ? "Bediening en automatische bevoegdheid" : "Controls and automatic authority"}</summary>${this.control(e)}</details>
@@ -2024,11 +2043,75 @@ var Oe = class extends q {
 		let n = this.lang === "nl";
 		return F`<p class="muted presence-evidence">${n ? "Persoon thuis" : "Person home"}: <strong>${this.bool(t.person_home)}</strong> · ${n ? "Woning bezet" : "House occupied"}: ${this.bool(t.occupied)}${t.motion_recent ? F` · ${n ? "Recente binnenbeweging" : "Recent indoor motion"}` : R}${t.motion_details?.length ? F`<details class="owner-details"><summary>${n ? "Bewegingsbronnen" : "Motion sources"} · ${t.motion_details.filter((e) => e.available).length}/${t.motion_details.length}</summary>${t.motion_details.map((e) => F`<p>${e.name}: ${e.state} ${e.recent ? "✓" : ""}</p>`)}</details>` : R}${t.office_expected_away ? F` · ${n ? "Kantoor verwacht (geen bewijs van afwezigheid)" : "Office expected (not proof of absence)"}` : R}</p>`;
 	}
+	hourRange() {
+		return F`<label class="search">${this.tr("hour_range")} <select
+    @change=${(e) => this.hours = Number(e.target.value)}>
+    ${[
+			1,
+			2,
+			4,
+			6,
+			8,
+			12,
+			24,
+			48,
+			72
+		].map((e) => F`<option value=${e} .selected=${e === this.hours}>
+      ${e} h
+    </option>`)}
+  </select></label>`;
+	}
+	isNotificationField(e) {
+		return e === "notification_service";
+	}
+	notificationPreview(e) {
+		let t = this.settingsView?.notification_example, n = String(this.draft[e] ?? ""), r = this.settingsView?.notification_services?.includes(n);
+		return F`<div class="card">
+   <h3>${this.tr("notification_example")}</h3>
+   ${t ? F`<p><strong>${t.title}</strong><br>${t.message}</p>` : R}
+   <button ?disabled=${this.busy || !r} @click=${() => this.sendTestNotification(n)}>
+    ${this.tr("notification_send_test")}
+   </button>
+  </div>`;
+	}
+	async sendTestNotification(e) {
+		if (!this.busy) {
+			this.busy = !0, this.error = "", this.notice = "";
+			try {
+				await this.ws("mutate", {
+					action: "test_notification",
+					data: { service: e }
+				}), this.notice = this.tr("notification_test_sent");
+			} catch (e) {
+				let t = e.message ?? String(e);
+				this.error = t === "notification_service_unavailable" ? this.reason(t) : t;
+			} finally {
+				this.busy = !1;
+			}
+		}
+	}
+	localDecisionHistory(e) {
+		let t = e.decision_history ?? [], n = (e, t = []) => typeof e != "number" || !t.length ? this.num(e, "%") : t[Math.min(t.length - 1, Math.max(0, Math.ceil(e / 100 * t.length) - 1))];
+		return F`<section class="card">
+   <h2>${this.tr("decision_history")}</h2>
+   ${t.length ? t.map((e) => F`<article class="stat decision-entry">
+    <div><time datetime=${e.at}>${this.clock(e.at)}</time> · ${this.reason(e.mode)}</div>
+    <div><strong>${e.name}</strong> · ${this.reason(e.reason)}
+    ${e.policy_reason && e.policy_reason !== e.reason ? F`<p>${this.reason(e.policy_reason)}</p>` : R}
+    ${e.blocked && e.blocked !== e.reason ? F`<p>${this.tr("decision_blocked")} · ${this.reason(e.blocked)}</p>` : R}</div>
+    <div>
+     ${this.tr("decision_actual")} ${n(e.actual, e.stages)} ·
+     ${this.tr("decision_advice")} ${n(e.advice, e.stages)} ·
+     ${this.tr("decision_proposed")} ${n(e.proposed, e.stages)}
+    </div>
+   </article>`) : F`<p>${this.tr("decision_history_empty")}</p>`}
+  </section>`;
+	}
 	decisionLogView(e) {
 		let t = e.decision_log;
-		if (!t) return R;
+		if (!t) return this.localDecisionHistory(e);
 		let n = this.lang === "nl";
-		return F`<section class="card"><h2>${n ? "Beslislog en spreadsheet" : "Decision log and spreadsheet"}</h2><p>${t.enabled ? n ? "Adviezen en onderbouwing worden vastgelegd, ook in Shadow Mode." : "Advice and evidence are recorded, including in Shadow Mode." : n ? "Schakel de beslislog in via Instellingen om adviezen naar je spreadsheet te schrijven." : "Enable decision logging in Settings to write advice to your spreadsheet."}</p><p>${n ? "Bevestigd in spreadsheet" : "Confirmed in spreadsheet"}: ${t.sent} · ${n ? "Wachtrij" : "Queue"}: ${t.pending} · ${n ? "Ontvangst onzeker" : "Receipt uncertain"}: ${t.uncertain}</p>${t.last_success ? F`<p class="muted">${n ? "Laatst bevestigd" : "Last confirmed"}: ${this.clock(t.last_success)}</p>` : R}${t.last_error || t.overflow ? F`<p class="error">${t.last_error ?? ""} ${t.overflow ? `${n ? "Logregels niet opgenomen wegens volle wachtrij" : "Rows not recorded due to full queue"}: ${t.overflow}` : ""}</p>` : R}<p class="muted">${n ? "Het regeladvies, effectieve voorstel, werkelijke stand en blokkades staan apart. Het effect van een niet-uitgevoerde opdracht is niet gemeten. Bij onzekere ontvangst wordt niet blind opnieuw geschreven." : "Policy advice, effective proposal, actual operation and blockers are separate. The effect of an unexecuted command is not measured. Uncertain delivery is not blindly retried."}</p><div class="actions">${t.spreadsheet_url?.startsWith("https://docs.google.com/spreadsheets/d/") ? F`<a href=${t.spreadsheet_url} target="_blank" rel="noopener">${n ? "Open beslislog" : "Open decision log"}</a>` : R}${this.hass?.user?.is_admin ? F`<button @click=${async () => {
+		return F`${this.localDecisionHistory(e)}<section class="card"><h2>${n ? "Beslislog en spreadsheet" : "Decision log and spreadsheet"}</h2><p>${t.enabled ? n ? "Adviezen en onderbouwing worden vastgelegd, ook in Shadow Mode." : "Advice and evidence are recorded, including in Shadow Mode." : n ? "Schakel spreadsheetexport in via Instellingen om adviezen ook naar je spreadsheet te schrijven." : "Enable spreadsheet export in Settings to also write advice to your spreadsheet."}</p><p>${n ? "Bevestigd in spreadsheet" : "Confirmed in spreadsheet"}: ${t.sent} · ${n ? "Wachtrij" : "Queue"}: ${t.pending} · ${n ? "Ontvangst onzeker" : "Receipt uncertain"}: ${t.uncertain}</p>${t.last_success ? F`<p class="muted">${n ? "Laatst bevestigd" : "Last confirmed"}: ${this.clock(t.last_success)}</p>` : R}${t.last_error || t.overflow ? F`<p class="error">${t.last_error ?? ""} ${t.overflow ? `${n ? "Logregels niet opgenomen wegens volle wachtrij" : "Rows not recorded due to full queue"}: ${t.overflow}` : ""}</p>` : R}<p class="muted">${n ? "Het regeladvies, effectieve voorstel, werkelijke stand en blokkades staan apart. Het effect van een niet-uitgevoerde opdracht is niet gemeten. Bij onzekere ontvangst wordt niet blind opnieuw geschreven." : "Policy advice, effective proposal, actual operation and blockers are separate. The effect of an unexecuted command is not measured. Uncertain delivery is not blindly retried."}</p><div class="actions">${t.spreadsheet_url?.startsWith("https://docs.google.com/spreadsheets/d/") ? F`<a href=${t.spreadsheet_url} target="_blank" rel="noopener">${n ? "Open beslislog" : "Open decision log"}</a>` : R}${this.hass?.user?.is_admin ? F`<button @click=${async () => {
 			try {
 				let e = await this.ws("read", { view: "decision_log" });
 				Q("aeris-decision-evidence.json", JSON.stringify(e, null, 2), "application/json");
@@ -2038,7 +2121,7 @@ var Oe = class extends q {
 		}}>${n ? "Loggegevens downloaden" : "Download evidence"}</button>` : R}</div></section>`;
 	}
 	savings(e) {
-		return F`${this.decisionLogView(e)}<div class="grid">${this.metric(this.tr("consumption"), e.totals.amount_observed_today, "kWh")}${this.metric(this.tr("cost"), e.totals.cost_observed_today, "€")}</div>${this.referenceView(e)}<section class="card"><p>${this.tr("coverage")}</p><button @click=${async () => {
+		return F`<div class="grid">${this.metric(this.tr("consumption"), e.totals.amount_observed_today, "kWh")}${this.metric(this.tr("cost"), e.totals.cost_observed_today, "€")}</div>${this.referenceView(e)}<section class="card"><p>${this.tr("coverage")}</p><button @click=${async () => {
 			try {
 				Q("aeris-intervals.csv", (await this.ws("read", { view: "csv" })).csv, "text/csv");
 			} catch (e) {
@@ -2056,7 +2139,7 @@ var Oe = class extends q {
 		}}></ha-selector>`;
 	}
 	field(e) {
-		let t = this.draft[e.key], n = e.label[this.lang], r = e.kind === "choices" || e.kind === "zone_choices" ? F`<div class="weekday-choices">${(e.kind === "zone_choices" ? this.zones().map((e) => String(e.id)) : e.options ?? []).map((n) => F`<label><input type="checkbox" .checked=${(t ?? []).includes(n)} @change=${(r) => this.change(e.key, r.target.checked ? [...t ?? [], n] : (t ?? []).filter((e) => e !== n))}>${e.kind === "zone_choices" ? this.zones().find((e) => e.id === n)?.name ?? n : this.tr(n)}</label>`)}</div>` : e.kind === "sheet_entry" ? F`<ha-selector aria-label=${n} .hass=${this.hass} .selector=${{ config_entry: { integration: "google_sheets" } }} .value=${String(t ?? "")} @value-changed=${(t) => this.change(e.key, t.detail.value ?? "")}></ha-selector>` : e.kind === "weekdays" ? F`<div class="weekday-choices">${(e.options ?? []).map((n) => F`<label><input type="checkbox" .checked=${(t ?? []).includes(n)} @change=${(r) => this.change(e.key, r.target.checked ? [...t ?? [], n] : (t ?? []).filter((e) => e !== n))}>${this.tr(n)}</label>`)}</div>` : e.kind === "entities" ? this.entityPicker(t, e.domains ?? [], (t) => this.change(e.key, t), !0) : e.kind === "entity" ? this.entityPicker(t, e.domains ?? [], (t) => this.change(e.key, t)) : e.key === "notification_service" ? F`<select aria-label=${n} .value=${String(t ?? "")} @change=${(t) => this.change(e.key, t.target.value)}><option value="" .selected=${!t}>${this.tr("panel_only")}</option>${this.settingsView?.notification_services?.map((e) => F`<option value=${e} .selected=${t === e}>${e.replace("notify.mobile_app_", "")}</option>`)}</select>` : e.kind === "boolean" ? F`<input type="checkbox" aria-label=${n} .checked=${!!t} @change=${(t) => this.change(e.key, t.target.checked)}>` : e.kind === "select" ? F`<select aria-label=${n} .value=${String(t ?? "")} @change=${(t) => this.change(e.key, t.target.value)}>${e.options?.map((e) => F`<option value=${e} .selected=${t === e}>${this.reason(e)}</option>`)}</select>` : F`<div><input aria-label=${n} type=${e.kind === "time" ? "time" : e.kind === "datetime" ? "datetime-local" : e.kind === "number" ? "number" : "text"} step=${e.kind === "number" ? "any" : R} min=${e.minimum ?? R} max=${e.maximum ?? R} .value=${e.kind === "datetime" ? Te(String(t ?? ""), this.settingsView?.timezone ?? this.data?.timezone ?? "UTC") : String(t ?? "")} @change=${(t) => {
+		let t = this.draft[e.key], n = e.label[this.lang], r = e.kind === "choices" || e.kind === "zone_choices" ? F`<div class="weekday-choices">${(e.kind === "zone_choices" ? this.zones().map((e) => String(e.id)) : e.options ?? []).map((n) => F`<label><input type="checkbox" .checked=${(t ?? []).includes(n)} @change=${(r) => this.change(e.key, r.target.checked ? [...t ?? [], n] : (t ?? []).filter((e) => e !== n))}>${e.kind === "zone_choices" ? this.zones().find((e) => e.id === n)?.name ?? n : this.tr(n)}</label>`)}</div>` : e.kind === "sheet_entry" ? F`<ha-selector aria-label=${n} .hass=${this.hass} .selector=${{ config_entry: { integration: "google_sheets" } }} .value=${String(t ?? "")} @value-changed=${(t) => this.change(e.key, t.detail.value ?? "")}></ha-selector>` : e.kind === "weekdays" ? F`<div class="weekday-choices">${(e.options ?? []).map((n) => F`<label><input type="checkbox" .checked=${(t ?? []).includes(n)} @change=${(r) => this.change(e.key, r.target.checked ? [...t ?? [], n] : (t ?? []).filter((e) => e !== n))}>${this.tr(n)}</label>`)}</div>` : e.kind === "entities" ? this.entityPicker(t, e.domains ?? [], (t) => this.change(e.key, t), !0) : e.kind === "entity" ? this.entityPicker(t, e.domains ?? [], (t) => this.change(e.key, t)) : this.isNotificationField(e.key) ? F`<select aria-label=${n} .value=${String(t ?? "")} @change=${(t) => this.change(e.key, t.target.value)}><option value="" .selected=${!t}>${this.tr("panel_only")}</option>${this.settingsView?.notification_services?.map((e) => F`<option value=${e} .selected=${t === e}>${e.replace("notify.mobile_app_", "")}</option>`)}</select>` : e.kind === "boolean" ? F`<input type="checkbox" aria-label=${n} .checked=${!!t} @change=${(t) => this.change(e.key, t.target.checked)}>` : e.kind === "select" ? F`<select aria-label=${n} .value=${String(t ?? "")} @change=${(t) => this.change(e.key, t.target.value)}>${e.options?.map((e) => F`<option value=${e} .selected=${t === e}>${this.reason(e)}</option>`)}</select>` : F`<div><input aria-label=${n} type=${e.kind === "time" ? "time" : e.kind === "datetime" ? "datetime-local" : e.kind === "number" ? "number" : "text"} step=${e.kind === "number" ? "any" : R} min=${e.minimum ?? R} max=${e.maximum ?? R} .value=${e.kind === "datetime" ? Te(String(t ?? ""), this.settingsView?.timezone ?? this.data?.timezone ?? "UTC") : String(t ?? "")} @change=${(t) => {
 			let n = t.target.value;
 			this.change(e.key, e.kind === "number" ? we(n, this.lang) : n);
 		}}>${e.kind === "datetime" ? F`<small class="muted">${this.settingsView?.timezone ?? this.data?.timezone ?? "UTC"} · ${this.tr("date_example")}</small>` : R}</div>`, i = JSON.stringify(t) !== JSON.stringify(e.default), a = typeof e.default == "boolean" ? this.lang === "nl" ? e.default ? "aan" : "uit" : e.default ? "on" : "off" : Array.isArray(e.default) ? e.default.length ? JSON.stringify(e.default) : "—" : String(e.default ?? "—");
@@ -2171,6 +2254,7 @@ var Oe = class extends q {
 		if (!e) return F`<p>${this.tr("loading")}</p>`;
 		let t = [
 			"general",
+			"notifications",
 			"exclusions",
 			"presence",
 			"sources",
@@ -2197,7 +2281,7 @@ var Oe = class extends q {
 		}}><strong>${this.groupLabel(e)}</strong><small>${this.groupDescription(e)}</small></button>`)}</nav><div class="settings-content"><div class="settings-tools">${this.wizardStep >= 0 ? this.wizard() : F`<button @click=${() => this.startWizard()}>${this.tr("setup_wizard")}</button>`}</div>${this.impactView()}
   ${(this.wizardStep < 0 || this.wizardStep === 0 ? n : []).filter((e) => e !== "zones" && (i || e === r)).map((t) => {
 			let n = e.fields.filter((e) => e.kind !== "zones" && this.settingGroup(e) === t && (!i || (e.label[this.lang] + " " + e.help[this.lang]).toLowerCase().includes(this.query.toLowerCase())));
-			return n.length ? F`<section class="card"><h2>${this.groupLabel(t)}</h2>${n.map((e) => this.field(e))}</section>` : R;
+			return n.length ? F`<section class="card"><h2>${this.groupLabel(t)}</h2>${n.map((e) => F`${this.field(e)}${this.isNotificationField(e.key) ? this.notificationPreview(e.key) : R}`)}</section>` : R;
 		})}
   ${this.wizardStep < 0 && (r === "zones" || i) || [1, 2].includes(this.wizardStep) ? F`<section class="card"><h2>${this.tr("zone")}</h2>${this.zones().map((e, t) => this.zoneEditor(e, t))}<button @click=${() => this.change("zones", [...this.zones(), {
 			id: "zone_" + crypto.randomUUID().replaceAll("-", "").slice(0, 12),

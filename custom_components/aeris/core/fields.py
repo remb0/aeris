@@ -485,7 +485,7 @@ FIELDS.extend(
                 "nl": "Optionele notify.mobile_app-dienst. Voorstellen zijn altijd ook in het paneel beschikbaar. Shadow-testkeuzes sturen nooit apparaten aan.",
                 "en": "Optional notify.mobile_app service. Proposals are always available in the panel. Shadow test choices never control devices.",
             },
-            "group": "general",
+            "group": "notifications",
         },
         {
             "key": "proposal_seconds",
