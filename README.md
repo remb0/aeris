@@ -8,6 +8,12 @@ An independent Home Assistant custom integration inspired by [ZEPHYR](https://gi
 
 Provides a five-tab panel, observations, source checks, validated settings, proposal history, CSV export and anonymous diagnostics. Prediction curves appear only when prerequisites are met; missing measurements remain unknown. The repository contains no household-specific configuration.
 
+## Decision log
+
+**Calculated advice** comes from the rules. **Proposed target** is the outcome after applying active constraints. **Observed state** is what the device reported. When advice and target match, they appear on one line. Any blocker appears next to the decision. **Simulation (Shadow)** only computes a target.
+
+If both values say **Stage 1**, both calculations selected Stage 1. The observed stage reports how the fan was actually running.
+
 ## HACS installation
 
 1. In HACS/Marketplace, add `https://github.com/remb0/aeris` as a custom **integration** repository.

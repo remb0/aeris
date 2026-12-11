@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.1-beta.4 — 2026-12-11
+
+- Explain calculated advice, proposed target, observed state and blockers in the decision log. Combine matching advice and targets and label missing targets explicitly.
+
 ## 0.5.1-beta.3 — 2026-12-10
 
 - Flexible time-range selector on the timeline.

@@ -63,3 +63,18 @@ it('shows a product mark, current version and sidebar categories while preservin
  expect(panel.draft.example).toBe('draft');
  expect(panel.data?.armed).toBe(false);
 });
+
+it('merges matching stand labels and distinguishes a missing proposed target',()=>{
+ const panel=fixture();
+ panel.view='decision_history';
+ const row={at:'2026-12-11T19:00:00Z',zone_id:'bath',name:'Badkamer',actual:50,advice:25,mode:'shadow',reason:'base',stages:['Stand 1','Stand 2','Stand 3','Stand 4']};
+ panel.data={...panel.data,decision_history:[{...row,proposed:25},{...row,proposed:null,blocked:'manual_override'}]} as Snapshot;
+ const root=document.createElement('div');
+ render(panel.render(),root);
+ const entries=root.querySelectorAll('.decision-entry');
+ expect(entries[0].textContent).toContain('Advies en voorgesteld doel');
+ expect(entries[0].textContent?.match(/Stand 1/g)).toHaveLength(1);
+ expect(entries[0].textContent).toContain('Stand 2');
+ expect(entries[1].textContent).toContain('Voorgesteld doel · Geen doel');
+ expect(entries[1].textContent).toContain('Blokkade');
+});

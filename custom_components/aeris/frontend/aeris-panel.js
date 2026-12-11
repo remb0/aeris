@@ -719,9 +719,13 @@ var Se = o`
 		decision_history: "Besluitlogboek",
 		decision_history_empty: "Er zijn nog geen besluiten vastgelegd.",
 		decision_blocked: "Blokkade",
-		decision_actual: "Werkelijk",
-		decision_advice: "Advies",
-		decision_proposed: "Voorstel",
+		decision_actual: "Gemeten toestand",
+		decision_advice: "Berekend advies",
+		decision_proposed: "Voorgesteld doel",
+		decision_same: "Advies en voorgesteld doel",
+		decision_explanation_title: "Wat betekenen deze waarden?",
+		decision_explanation: "Het berekende advies komt uit de regels. Het voorgestelde doel is de uitkomst na toepassing van de actieve voorwaarden. In simulatie blijft het bij een berekening. De gemeten toestand geeft weer wat het apparaat op dat moment rapporteerde.",
+		decision_no_target: "Geen doel",
 		plan: "Plan",
 		control: "Regeling",
 		savings: "Besparing",
@@ -1110,9 +1114,13 @@ var Se = o`
 		decision_history: "Decision log",
 		decision_history_empty: "No decisions have been recorded yet.",
 		decision_blocked: "Blocker",
-		decision_actual: "Actual",
-		decision_advice: "Advice",
-		decision_proposed: "Proposal",
+		decision_actual: "Observed state",
+		decision_advice: "Calculated advice",
+		decision_proposed: "Proposed target",
+		decision_same: "Advice and proposed target",
+		decision_explanation_title: "What do these values mean?",
+		decision_explanation: "Calculated advice comes from the rules. The proposed target is the outcome after applying active constraints. Simulation only computes a target. The observed state is what the device reported at that time.",
+		decision_no_target: "No target",
 		plan: "Plan",
 		control: "Control",
 		savings: "Savings",
@@ -2094,24 +2102,28 @@ var Oe = class extends q {
 		let t = e.decision_history ?? [], n = (e, t = []) => typeof e != "number" || !t.length ? this.num(e, "%") : t[Math.min(t.length - 1, Math.max(0, Math.ceil(e / 100 * t.length) - 1))];
 		return F`<section class="card">
    <h2>${this.tr("decision_history")}</h2>
-   ${t.length ? t.map((e) => F`<article class="stat decision-entry">
+   <details><summary>${this.tr("decision_explanation_title")}</summary><p>${this.tr("decision_explanation")}</p></details>
+   ${t.length ? t.map((e) => {
+			let t = e.advice == null ? null : n(e.advice, e.stages), r = e.proposed == null ? null : n(e.proposed, e.stages), i = e.actual == null ? this.tr("unknown") : n(e.actual, e.stages);
+			return F`<article class="stat decision-entry">
     <div><time datetime=${e.at}>${this.clock(e.at)}</time> · ${this.reason(e.mode)}</div>
     <div><strong>${e.name}</strong> · ${this.reason(e.reason)}
     ${e.policy_reason && e.policy_reason !== e.reason ? F`<p>${this.reason(e.policy_reason)}</p>` : R}
     ${e.blocked && e.blocked !== e.reason ? F`<p>${this.tr("decision_blocked")} · ${this.reason(e.blocked)}</p>` : R}</div>
     <div>
-     ${this.tr("decision_actual")} ${n(e.actual, e.stages)} ·
-     ${this.tr("decision_advice")} ${n(e.advice, e.stages)} ·
-     ${this.tr("decision_proposed")} ${n(e.proposed, e.stages)}
+     <div><strong>${this.tr("decision_actual")}</strong> · ${i}</div>
+     ${t !== null && t === r ? F`<div><strong>${this.tr("decision_same")}</strong> · ${t}</div>` : F`<div><strong>${this.tr("decision_advice")}</strong> · ${t ?? this.tr("decision_no_target")}</div>
+        <div><strong>${this.tr("decision_proposed")}</strong> · ${r ?? this.tr("decision_no_target")}</div>`}
     </div>
-   </article>`) : F`<p>${this.tr("decision_history_empty")}</p>`}
+   </article>`;
+		}) : F`<p>${this.tr("decision_history_empty")}</p>`}
   </section>`;
 	}
 	decisionLogView(e) {
 		let t = e.decision_log;
 		if (!t) return this.localDecisionHistory(e);
 		let n = this.lang === "nl";
-		return F`${this.localDecisionHistory(e)}<section class="card"><h2>${n ? "Beslislog en spreadsheet" : "Decision log and spreadsheet"}</h2><p>${t.enabled ? n ? "Adviezen en onderbouwing worden vastgelegd, ook in Shadow Mode." : "Advice and evidence are recorded, including in Shadow Mode." : n ? "Schakel spreadsheetexport in via Instellingen om adviezen ook naar je spreadsheet te schrijven." : "Enable spreadsheet export in Settings to also write advice to your spreadsheet."}</p><p>${n ? "Bevestigd in spreadsheet" : "Confirmed in spreadsheet"}: ${t.sent} · ${n ? "Wachtrij" : "Queue"}: ${t.pending} · ${n ? "Ontvangst onzeker" : "Receipt uncertain"}: ${t.uncertain}</p>${t.last_success ? F`<p class="muted">${n ? "Laatst bevestigd" : "Last confirmed"}: ${this.clock(t.last_success)}</p>` : R}${t.last_error || t.overflow ? F`<p class="error">${t.last_error ?? ""} ${t.overflow ? `${n ? "Logregels niet opgenomen wegens volle wachtrij" : "Rows not recorded due to full queue"}: ${t.overflow}` : ""}</p>` : R}<p class="muted">${n ? "Het regeladvies, effectieve voorstel, werkelijke stand en blokkades staan apart. Het effect van een niet-uitgevoerde opdracht is niet gemeten. Bij onzekere ontvangst wordt niet blind opnieuw geschreven." : "Policy advice, effective proposal, actual operation and blockers are separate. The effect of an unexecuted command is not measured. Uncertain delivery is not blindly retried."}</p><div class="actions">${t.spreadsheet_url?.startsWith("https://docs.google.com/spreadsheets/d/") ? F`<a href=${t.spreadsheet_url} target="_blank" rel="noopener">${n ? "Open beslislog" : "Open decision log"}</a>` : R}${this.hass?.user?.is_admin ? F`<button @click=${async () => {
+		return F`${this.localDecisionHistory(e)}<section class="card"><h2>${n ? "Beslislog en spreadsheet" : "Decision log and spreadsheet"}</h2><p>${t.enabled ? n ? "Adviezen en onderbouwing worden vastgelegd, ook in Shadow Mode." : "Advice and evidence are recorded, including in Shadow Mode." : n ? "Schakel spreadsheetexport in via Instellingen om adviezen ook naar je spreadsheet te schrijven." : "Enable spreadsheet export in Settings to also write advice to your spreadsheet."}</p><p>${n ? "Bevestigd in spreadsheet" : "Confirmed in spreadsheet"}: ${t.sent} · ${n ? "Wachtrij" : "Queue"}: ${t.pending} · ${n ? "Ontvangst onzeker" : "Receipt uncertain"}: ${t.uncertain}</p>${t.last_success ? F`<p class="muted">${n ? "Laatst bevestigd" : "Last confirmed"}: ${this.clock(t.last_success)}</p>` : R}${t.last_error || t.overflow ? F`<p class="error">${t.last_error ?? ""} ${t.overflow ? `${n ? "Logregels niet opgenomen wegens volle wachtrij" : "Rows not recorded due to full queue"}: ${t.overflow}` : ""}</p>` : R}<p class="muted">${n ? "Controleer de regel in je spreadsheet als de ontvangst onzeker is." : "Check the row in your spreadsheet if delivery is uncertain."}</p><div class="actions">${t.spreadsheet_url?.startsWith("https://docs.google.com/spreadsheets/d/") ? F`<a href=${t.spreadsheet_url} target="_blank" rel="noopener">${n ? "Open beslislog" : "Open decision log"}</a>` : R}${this.hass?.user?.is_admin ? F`<button @click=${async () => {
 			try {
 				let e = await this.ws("read", { view: "decision_log" });
 				Q("aeris-decision-evidence.json", JSON.stringify(e, null, 2), "application/json");
