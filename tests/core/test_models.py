@@ -307,3 +307,24 @@ def test_shared_ventilator_honors_other_room_air_quality():
     zones[0]["decision"].update(desired=25, blocked="manual_override")
     shared_demand(zones)
     assert zones[0]["decision"]["desired"] == 25
+
+
+def test_second_shower_has_its_own_boost_window():
+    dry = Drying()
+    evaluate(dry, 0, shower=True)
+    evaluate(dry, 3400, rh=65)
+    assert evaluate(dry, 3500, shower=True)["boost_seconds"] == 0
+    assert evaluate(dry, 3590, shower=True)["boost_seconds"] == 90
+    assert evaluate(dry, 3610, rh=65)["desired"] == 100
+    assert evaluate(dry, 3700)["desired"] == 100
+    assert evaluate(dry, 4000)["desired"] == 30
+
+
+@pytest.mark.parametrize("gap", [{"manual": True}, {"rh": None, "co2": None, "voc": None}])
+def test_interrupted_dry_confirmation_requires_new_measurements(gap):
+    dry = Drying()
+    evaluate(dry, 0, shower=True)
+    evaluate(dry, 120)
+    evaluate(dry, 350, **gap)
+    assert evaluate(dry, 450)["desired"] == 100
+    assert evaluate(dry, 750)["desired"] == 30

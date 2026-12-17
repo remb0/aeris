@@ -25,6 +25,7 @@ class Drying:
     dry_since: float | None = None
     last_percentage: float = 0
     last_change: float | None = None
+    shower_active: bool = False
 
     def evaluate(
         self,
@@ -46,8 +47,14 @@ class Drying:
         high = max(base, settings["boost_percentage"])
         # Manual override never sends a physical change, including in otherwise automatic mode.
         if manual:
+            self.dry_since = None
             return {"desired": max(base, actual or base), "reason": "manual_override", "blocked": "manual_override"}
+        # Only a new confirmed shower starts another window. Unknown is not an end.
+        new_shower = shower is True and not self.shower_active
+        if shower is not None:
+            self.shower_active = shower
         if rh is None and co2 is None and voc is None and shower is not True and cooking is not True:
+            self.dry_since = None
             desired = max(base, settings["fallback_percentage"])
             reason = "missing_sensors"
         else:
@@ -59,7 +66,7 @@ class Drying:
                 or (gradient is not None and gradient >= settings["humidity_rise"])
             )
             if wet or air_bad:
-                if self.boosted_at is None:
+                if self.boosted_at is None or new_shower:
                     self.boosted_at = now
                 self.dry_since = None
                 desired = high

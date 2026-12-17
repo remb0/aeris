@@ -1,8 +1,10 @@
 # AERIS
 
+Een tweede herkende douchebeurt tijdens het nadrogen krijgt een nieuwe boostperiode. Bij handmatige overname of terugval door ontbrekende meetgegevens begint de droogbevestiging opnieuw zodra de regeling weer geldige droge metingen krijgt. In de modus douche-eerst stuurt alleen de douchezone de ventilatie. Andere ruimtes blijven zichtbaar als meetbron.
+
 Zelfstandige Home Assistant-integratie voor ventilatie en luchtkwaliteit, geïnspireerd op ZEPHYR.
 
-**Dit is een Shadow Mode-observatiebèta. De volledige opdracht is nog niet afgerond. Fysieke aansturing is geblokkeerd.** Zie [projectstatus](PROJECT_STATUS.md) voor de precieze stand en beperkingen.
+**Dit is een Shadow Mode-observatiebèta. De volledige opdracht is nog niet afgerond. Een beheerder kan fysieke sturing per sessie activeren. Na een herstart start AERIS weer in simulatie.** Zie [projectstatus](PROJECT_STATUS.md) voor de precieze stand en beperkingen.
 
 Voeg in HACS/Marketplace de aangepaste integratierepository `https://github.com/remb0/aeris` toe. Schakel bètaweergave in, download een gepubliceerde bètaversie en herstart Home Assistant als HACS daarom vraagt. Voeg daarna AERIS toe via Instellingen → Apparaten & diensten. Stel bronnen en zones in het zijbalkpaneel in; YAML is niet nodig.
 

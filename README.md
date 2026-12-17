@@ -1,5 +1,7 @@
 # AERIS — Intelligent Ventilation Management
 
+A second confirmed shower during drying starts a fresh boost window. A missing reading that triggers fallback or a manual override interrupts dry confirmation. In shower-first mode, only the shower zone controls ventilation. Other zones remain visible for observation.
+
 Zie [actuele werking en status](docs/CURRENT_STATUS.md) voor airco, aanwezigheid, uitsluitingen, spreadsheetkolommen en de ZEPHYR-interface. De uitgebreide [openstaande punten](docs/OPEN_POINTS.md) maken onderscheid tussen implementatie en praktijkvalidatie.
 
 An independent Home Assistant custom integration inspired by [ZEPHYR](https://github.com/cardinal808/ZEPHYR), with licensed reuse of its degree-day utilities, settings helpers, typography and theme.
