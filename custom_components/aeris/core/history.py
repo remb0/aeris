@@ -30,3 +30,51 @@ def meter_delta(previous: float | None, current: float | None, elapsed: float, m
     if current < previous:
         return None, "reset"
     return current - previous, "measured"
+
+
+def plan_energy_backfill(records, rows, now):
+    """Validate an entire admin batch before changing any historical record."""
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 1000:
+        raise ValueError("invalid_batch_size")
+
+    def parse(value):
+        if not isinstance(value, str):
+            raise ValueError("timestamp_required")
+        at = datetime.fromisoformat(value)
+        if at.tzinfo is None:
+            raise ValueError("timezone_required")
+        return at.astimezone(UTC)
+
+    by_id = {row["id"]: row for row in records}
+    spans = [(parse(row["start"]), parse(row["end"])) for row in records]
+    additions = []
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"start", "end", "amount", "quality"}:
+            raise ValueError("invalid_record")
+        start, end = parse(row["start"]), parse(row["end"])
+        amount = finite(row["amount"], 0)
+        if not start < end <= now or amount is None or row["quality"] not in ("reconstructed_meter", "reconstructed_hourly"):
+            raise ValueError("invalid_energy_interval")
+        key = start.isoformat()
+        candidate = {
+            "id": key,
+            "start": key,
+            "end": end.isoformat(),
+            "amount": amount,
+            "quality": row["quality"],
+            "cost": None,
+            "allocation_estimated": None,
+        }
+        if key in by_id:
+            if by_id[key] != candidate:
+                raise ValueError("record_conflict")
+            continue
+        additions.append(candidate)
+        by_id[key] = candidate
+        spans.append((start, end))
+    if len(records) + len(additions) > 20000:
+        raise ValueError("would_evict_history")
+    spans.sort()
+    if any(b > c for (_, b), (c, _) in zip(spans, spans[1:])):
+        raise ValueError("interval_overlap")
+    return additions

@@ -4,6 +4,12 @@
 
 - Restart boost timing on the next confirmed shower and require fresh dry confirmation after sensor fallback or manual override.
 
+## v0.5.1-beta.5
+
+- Administrators can preview and append reconstructed fan energy intervals via the AERIS WebSocket API. Existing records stay intact. The import rejects overlaps, conflicting IDs and batches that would evict history.
+- Reconstructed intervals carry a source label. AERIS leaves their cost unknown and excludes them from measured coverage.
+- This maintenance release builds on beta.4. Installing it alone does not import data or change ventilation settings.
+
 ## v0.5.1-beta.4 — 2026-12-11
 
 - Explain calculated advice, proposed target, observed state and blockers in the decision log. Combine matching advice and targets and label missing targets explicitly.

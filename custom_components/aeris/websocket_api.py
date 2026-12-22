@@ -13,6 +13,7 @@ from homeassistant.util import dt as dt_util
 from .compat import vol
 from .const import DOMAIN
 from .core.fields import FIELDS
+from .core.history import merge_records, plan_energy_backfill
 from .core.models import finite
 from .core.settings import InvalidSettings, import_config
 from .dates import normalize_dates
@@ -120,6 +121,7 @@ async def read(hass, connection, msg):
                 "approve",
                 "mode",
                 "reconstruct",
+                "energy_backfill",
                 "control",
                 "test_notification",
                 "test_proposal",
@@ -137,7 +139,7 @@ async def mutate(hass, connection, msg):
         c = coordinator(hass, msg["entry_id"])
         data = msg["data"]
         action = msg["action"]
-        result = {"ok": True}
+        result: dict[str, object] = {"ok": True}
         if action == "decision_delivery":
             result = await c.resolve_decision_delivery(data.get("record_id"), data.get("choice"))
         elif action == "resume_zone":
@@ -198,6 +200,22 @@ async def mutate(hass, connection, msg):
                 c.overrides.pop(zone, None)
             c.note(action, zone=zone)
             await c.async_request_refresh()
+        elif action == "energy_backfill":
+            if not data.get("meter") or data["meter"] != c.settings.get("energy_meter"):
+                raise ValueError("meter_mismatch")
+            rows = data.get("rows")
+            additions = plan_energy_backfill(c.records, rows, dt_util.utcnow())
+            apply = data.get("apply") is True
+            if apply and additions:
+                c.records = merge_records(c.records, additions)
+                c.note("energy_backfill", count=len(additions))
+                await c.save()
+            result = {
+                "applied": apply,
+                "additions": len(additions),
+                "kwh": round(sum(row["amount"] for row in additions), 9),
+                "total_records": len(c.records),
+            }
         elif action == "reconstruct":
             from .recorder import reconstruct
 
