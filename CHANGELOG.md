@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.5.1-beta.6
 
 - Restart boost timing on the next confirmed shower and require fresh dry confirmation after sensor fallback or manual override.
 

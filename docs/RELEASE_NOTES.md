@@ -1,5 +1,4 @@
-# v0.5.1-beta.5
+# v0.5.1-beta.6
 
-- Administrators can preview and append reconstructed fan energy intervals via the AERIS WebSocket API. Existing records stay intact. The import rejects overlaps, conflicting IDs and batches that would evict history.
-- Reconstructed intervals carry a source label. AERIS leaves their cost unknown and excludes them from measured coverage.
-- This maintenance release builds on beta.4. Installing it alone does not import data or change ventilation settings.
+- Restart boost timing on the next confirmed shower and require fresh dry confirmation after sensor fallback or manual override.
+- Keep the energy backfill feature from beta.5. This update requires no data migration or reimport.
