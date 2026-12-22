@@ -235,3 +235,26 @@ async def test_local_decision_log_records_changes_without_export(hass):
     assert len(history) == 2
     assert coordinator.snapshot()["decision_history"][-1]["blocked"] == "manual_hold"
     await hass.config_entries.async_unload(entry.entry_id)
+
+
+@pytest.mark.asyncio
+async def test_backfill_preview_commit_and_reload(hass, hass_ws_client, hass_access_token, hass_read_only_access_token):
+    entry = await setup(hass)
+    c = entry.runtime_data
+    await c.set_settings({"energy_meter": "sensor.energy"})
+    row = {"start": "2024-01-01T00:00:00Z", "end": "2024-01-01T01:00:00Z", "amount": 0.01, "quality": "reconstructed_hourly"}
+    payload = {"meter": "sensor.energy", "rows": [row]}
+    request = {"type": DOMAIN + "/mutate", "entry_id": entry.entry_id, "action": "energy_backfill"}
+    reader = await hass_ws_client(hass, hass_read_only_access_token)
+    await reader.send_json({**request, "id": 1, "data": {**payload, "apply": True}})
+    assert not (await reader.receive_json())["success"]
+    admin = await hass_ws_client(hass, hass_access_token)
+    await admin.send_json({**request, "id": 1, "data": payload})
+    assert (await admin.receive_json())["result"]["additions"] == 1
+    assert not c.records
+    await admin.send_json({**request, "id": 2, "data": {**payload, "apply": True}})
+    assert (await admin.receive_json())["result"]["total_records"] == 1
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    assert entry.runtime_data.records[0]["amount"] == 0.01
+    assert await hass.config_entries.async_unload(entry.entry_id)
