@@ -1,2 +1,2 @@
 DOMAIN = "aeris"
-VERSION = "0.5.1-beta.6"
+VERSION = "0.6.0-beta.1"

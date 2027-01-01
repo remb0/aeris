@@ -2,18 +2,93 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 
 from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN
+from .core.analysis import RETENTION_DAYS
 from .core.models import finite
 from .core.thermal_model import backtest, fit, weighted_degree_days
 
 
-async def reconstruct(coordinator, days: int) -> dict:
+async def reconstruct_ventilation(coordinator, days: int, stage_source: str = "") -> dict:
+    """Complete the local analysis history with what Home Assistant still has; repeat runs add nothing."""
+    from homeassistant.components.recorder import get_instance, history
+    from homeassistant.components.recorder.statistics import statistics_during_period
+    from homeassistant.exceptions import HomeAssistantError
+
+    if not isinstance(stage_source, str) or stage_source and re.fullmatch(r"(?:sensor|select)\.[a-z0-9_]+", stage_source) is None:
+        raise HomeAssistantError("invalid_stage_source")
+    hass, settings, local = coordinator.hass, coordinator.settings, coordinator.long_history
+    if "recorder" not in hass.config.components:
+        return {"supported": False, "reason": "recorder_unavailable"}
+    now = dt_util.utcnow()
+    start, end = now - timedelta(days=min(days, RETENTION_DAYS)), now.replace(minute=0, second=0, microsecond=0)
+    instance = get_instance(hass)
+    zones = [z for z in settings["zones"] if z.get("actuator") or z["id"] == settings["shower_zone"]]
+    sources = {z["id"]: z.get("humidity_sources") or ([z["humidity"]] if z.get("humidity") else []) for z in zones}
+    meter = settings["energy_meter"]
+    wanted = {e for entities in sources.values() for e in entities} | ({meter} if meter else set())
+    rows = (
+        await instance.async_add_executor_job(
+            statistics_during_period, hass, start, end, wanted, "hour", {"energy": "kWh"}, {"mean", "min", "max", "change"}
+        )
+        if wanted
+        else {}
+    )
+    low, high = coordinator.humidity_limits()
+    added = {"humidity_hours": 0, "stage_runs": 0, "second_runs": 0, "energy_hours": 0}
+
+    def hour(row):
+        return row["start"].timestamp() if isinstance(row["start"], datetime) else float(row["start"])
+
+    for zone in zones:
+        grouped: dict[float, list] = {}
+        for entity in sources[zone["id"]]:
+            for row in rows.get(entity, []):
+                values = [finite(row.get(k), 0, 100) for k in ("mean", "min", "max")]
+                if None not in values:
+                    grouped.setdefault(hour(row), []).append(values)
+        # Same quorum as live control: too few sources is no measurement.
+        required = min(zone.get("minimum_sources", 1), len(sources[zone["id"]]) or 1)
+        past = [
+            (at, sum(v[0] for v in values) / len(values), min(v[1] for v in values), max(v[2] for v in values))
+            for at, values in sorted(grouped.items())
+            if len(values) >= required
+        ]
+        added["humidity_hours"] += local.add_past_humidity(zone["id"], past, low, high)
+        options = zone.get("select_options", [])
+        for kind, entity in (
+            ("stage", zone.get("actuator") and (stage_source or zone["actuator"])),
+            ("second", zone.get("second_actuator", "")),
+        ):
+            if not entity or entity.startswith("fan."):
+                continue
+            states = await instance.async_add_executor_job(
+                lambda entity=entity: history.state_changes_during_period(hass, start, now, entity, no_attributes=True)
+            )
+            labels = [
+                (
+                    s.last_changed.timestamp(),
+                    None
+                    if s.state in ("unknown", "unavailable", "") or kind == "stage" and options and s.state not in options
+                    else s.state,
+                )
+                for s in states.get(entity, [])
+            ]
+            added[kind + "_runs"] += local.add_past_runs(kind, zone["id"], labels, now.timestamp())
+    usage = [(hour(r), amount) for r in rows.get(meter, []) if (amount := finite(r.get("change"), 0, 1000)) is not None]
+    added["energy_hours"] = local.add_past_energy(usage)
+    coordinator.note("history_reconstructed", **added)
+    await coordinator.save_long_history()
+    return {"supported": True, **added}
+
+
+async def reconstruct(coordinator, days: int, stage_source: str = "") -> dict:
     if DOMAIN != "thermis":
-        return {"supported": False, "reason": "gas_model_only"}
+        return await reconstruct_ventilation(coordinator, days, stage_source)
     from homeassistant.components.recorder import get_instance
     from homeassistant.components.recorder.statistics import statistics_during_period
 

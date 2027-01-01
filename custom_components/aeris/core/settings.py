@@ -98,6 +98,7 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
                         "co2",
                         "voc",
                         "actuator",
+                        "second_actuator",
                         "window",
                         "area",
                         "device",
@@ -145,6 +146,11 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
                             else {"sensor"}
                         ):
                             valid = False
+                    second = z.get("second_actuator", "")
+                    if not isinstance(second, str) or (
+                        second and (re.fullmatch(r"(?:select|fan|sensor)\.[a-z0-9_]+", second) is None or second == actuator)
+                    ):
+                        valid = False
                     if actuator and actuator in targets:
                         valid = False
                     targets.add(actuator)

@@ -23,6 +23,7 @@ from .conflicts import ownership_report
 from .const import DOMAIN, VERSION
 from .control import Control
 from .core.absence import Absence
+from .core.analysis import History, analyse, stage_number
 from .core.decision_log import DecisionLog
 from .core.drying_model import Episodes
 from .core.environment_model import fit_environment, predict_environment
@@ -83,6 +84,10 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
         self.issues = []
         self.model_days = []
         self.store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}.history")
+        # Separate file: long history changes slowly and must not enlarge every frequent save.
+        self.long_history = History()
+        self.long_saved = dt_util.utcnow().timestamp()
+        self.long_store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}.analysis")
 
     @staticmethod
     def context_key(settings):
@@ -105,7 +110,10 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             "shower_hot_water",
             "water_flow",
         )
-        return hashlib.sha256(json.dumps({k: settings.get(k) for k in keys}, sort_keys=True).encode()).hexdigest()[:16]
+        relevant = {k: settings.get(k) for k in keys}
+        # The second controller is only compared, so choosing it must not discard learned behaviour.
+        relevant["zones"] = [{k: v for k, v in z.items() if k != "second_actuator"} for z in settings.get("zones") or []]
+        return hashlib.sha256(json.dumps(relevant, sort_keys=True).encode()).hexdigest()[:16]
 
     async def restore(self):
         try:
@@ -147,6 +155,64 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             self.events.append({"code": "storage_restore_failed", "at": dt_util.utcnow().isoformat()})
         self.gate.armed = False
         self.mode = "shadow"
+        try:
+            self.long_history = History(await self.long_store.async_load())
+            if self.long_history.empty:
+                self.long_history.seed(self.observations, self.records, *self.humidity_limits())
+        except (ValueError, TypeError, KeyError, AttributeError, HomeAssistantError):
+            LOGGER.warning("%s long history could not be restored", DOMAIN)
+            self.long_history = History()
+
+    def humidity_limits(self):
+        return self.settings["humidity_low"], self.settings["humidity_high"]
+
+    def controller_name(self, entity):
+        st = self.hass.states.get(entity) if entity else None
+        return st.attributes.get("friendly_name", entity) if st else entity
+
+    def second_controller(self, zone):
+        """Read a second controller of the same fan. It is compared, never commanded automatically."""
+        entity = zone.get("second_actuator", "")
+        if not entity:
+            return None
+        st = self.hass.states.get(entity)
+        label = st.state if st and st.state not in ("unknown", "unavailable") else None
+        if label and st.domain == "fan":
+            percentage = finite(st.attributes.get("percentage"), 0, 100) if label == "on" else 0
+            count = len(zone.get("select_options", [])) or 4
+            label = None if percentage is None else str(math.ceil(percentage / 100 * count))
+        number = stage_number(label)
+        first = self.hass.states.get(zone.get("actuator", ""))
+        own = stage_number(first.state, zone.get("select_options", [])) if first else None
+        return {
+            "entity": entity,
+            "name": st.attributes.get("friendly_name", entity) if st else entity,
+            "state": label,
+            "agrees": None if number is None or own is None else number == own,
+        }
+
+    def analysis(self, zone_id, period, back):
+        zone = next((z for z in self.settings["zones"] if z["id"] == zone_id), None)
+        if zone is None:
+            raise HomeAssistantError("unknown_zone")
+        low, high = self.humidity_limits()
+        return {
+            **analyse(
+                self.long_history,
+                self.observations,
+                self.episodes.completed,
+                zone_id,
+                zone.get("select_options", []),
+                period=period,
+                back=back,
+                now=dt_util.utcnow().timestamp(),
+                timezone=str(dt_util.get_default_time_zone()),
+            ),
+            "limits": {"low": low, "high": high},
+            "stage_options": zone.get("select_options", []),
+            "primary": self.controller_name(zone.get("actuator", "")),
+            "second": self.second_controller(zone),
+        }
 
     def snapshot(self):
         return {
@@ -173,6 +239,9 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
     async def save(self):
         await self.store.async_save(self.snapshot())
 
+    async def save_long_history(self):
+        await self.long_store.async_save(self.long_history.dump())
+
     async def flush_on_stop(self, event=None):
         self.disarm()
         await self.stop_decision_delivery()
@@ -184,6 +253,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             except asyncio.CancelledError:
                 pass
         await self.save()
+        await self.save_long_history()
 
     def state(self, key):
         entity = self.settings.get(key, "")
@@ -638,6 +708,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
                 decision.update(desired=hold["value"], reason="manual_control", blocked="manual_control")
             if owners["blocked"] and z.get("actuator"):
                 decision["blocked"] = decision.get("blocked") or "competing_controller"
+            second = self.second_controller(z)
             self.observations.append(
                 {
                     "at": now.timestamp(),
@@ -650,6 +721,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
                     "actual": actual,
                     "actual_stage": st.state if st and actual is not None else None,
                     "actuator": z.get("actuator"),
+                    "second_stage": second["state"] if second else None,
                     "desired": decision["desired"],
                     "shower": local_shower,
                     "presence": local_presence,
@@ -677,6 +749,8 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
                     "reason": decision["reason"],
                 }
             )
+            if z.get("actuator") or z["id"] == self.settings["shower_zone"]:
+                self.long_history.observe(self.observations[-1], *self.humidity_limits())
             decision["blocked"] = decision.get("blocked") or (
                 None
                 if self.gate.armed and self.mode == "automatic"
@@ -711,6 +785,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
                     "decision": decision,
                     "policy_decision": policy_decision,
                     "actuator_state": st.state if st else None,
+                    "second": second,
                     "rates": rates,
                     "shower_source": "configured_sensor" if self.settings["shower"] else "not_configured",
                     "forecast": prediction,
@@ -781,6 +856,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
                 "allocation_estimated": allocation,
             }
             self.records = merge_records(self.records, [record])
+            self.long_history.add_energy(record)
         if meter is not None and meter_at is not None:
             self.previous_meter = (meter_at, meter)
         elif meter is None:
@@ -898,6 +974,10 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
         await self.process_control(data)
         data["proposals"] = self.proposal_list(now)
         self.store.async_delay_save(self.snapshot, 60)
+        self.long_history.prune(now.timestamp())
+        if now.timestamp() - self.long_saved >= 600:
+            self.long_saved = now.timestamp()
+            self.long_store.async_delay_save(self.long_history.dump, 5)
         return data
 
     def note(self, code, **data):
