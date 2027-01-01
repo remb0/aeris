@@ -12,12 +12,29 @@ from homeassistant.util import dt as dt_util
 
 from .compat import vol
 from .const import DOMAIN
+from .core.analysis import PERIODS, RETENTION_DAYS
 from .core.fields import FIELDS
 from .core.history import merge_records, plan_energy_backfill
 from .core.models import finite
 from .core.settings import InvalidSettings, import_config
 from .dates import normalize_dates
 from .setup_view import discover, settings_impact
+
+HISTORY_FIELDS = (
+    "at",
+    "zone",
+    "temperature",
+    "humidity",
+    "humidity_target",
+    "actual",
+    "actual_stage",
+    "second_stage",
+    "desired",
+    "shower",
+    "shower_status",
+    "shower_evidence",
+    "water_flow",
+)
 
 
 @callback
@@ -49,7 +66,13 @@ def notification_example(hass):
     {
         vol.Required("type"): DOMAIN + "/read",
         vol.Optional("entry_id"): str,
-        vol.Optional("view", default="snapshot"): vol.In(["snapshot", "settings", "csv", "diagnostics", "setup", "decision_log"]),
+        vol.Optional("view", default="snapshot"): vol.In(
+            ["snapshot", "settings", "csv", "diagnostics", "setup", "decision_log", "analysis"]
+        ),
+        vol.Optional("hours"): vol.All(vol.Coerce(float), vol.Range(min=1, max=72)),
+        vol.Optional("zone"): str,
+        vol.Optional("period", default="week"): vol.In(list(PERIODS)),
+        vol.Optional("back", default=0): vol.All(int, vol.Range(min=0, max=RETENTION_DAYS)),
     }
 )
 @websocket_api.async_response
@@ -84,6 +107,10 @@ async def read(hass, connection, msg):
                 ],
                 "config": {"domain": DOMAIN, "version": 1, "settings": c.settings},
             }
+        elif msg["view"] == "analysis":
+            zones = c.settings["zones"]
+            default = c.settings["shower_zone"] or next((z["id"] for z in zones if z.get("actuator")), zones[0]["id"] if zones else "")
+            result = c.analysis(msg.get("zone") or default, msg["period"], msg["back"])
         elif msg["view"] == "diagnostics":
             from .diagnostics import async_get_config_entry_diagnostics
 
@@ -100,8 +127,12 @@ async def read(hass, connection, msg):
             result = {"csv": out.getvalue()}
         else:
             result = {**(c.data or {}), "proposals": c.proposal_list(dt_util.utcnow())}
+            if "hours" in msg:
+                # The panel refreshes every 30 seconds: send only the visible window and fields.
+                since = dt_util.utcnow().timestamp() - msg["hours"] * 3600
+                result["history"] = [{k: r.get(k) for k in HISTORY_FIELDS} for r in result.get("history", []) if r["at"] >= since]
         connection.send_result(msg["id"], result)
-    except HomeAssistantError as err:
+    except (HomeAssistantError, ValueError) as err:
         connection.send_error(msg["id"], "not_loaded", str(err))
 
 
@@ -222,7 +253,7 @@ async def mutate(hass, connection, msg):
             days = finite(data.get("days", 30), 1, 365)
             if days is None:
                 raise HomeAssistantError("invalid_days")
-            result = await reconstruct(c, int(days))
+            result = await reconstruct(c, int(days), data.get("stage_source", ""))
             await c.async_request_refresh()
         elif action == "mode":
             if data.get("mode") not in ("monitoring", "shadow", "advice", "automatic", "paused"):

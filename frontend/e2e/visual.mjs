@@ -16,10 +16,11 @@ const server=http.createServer(async(req,res)=>{
   if(u.pathname.endsWith('.woff2')){const domain=u.pathname.includes('thermis')?'thermis':'aeris';const file=path.join(root,'custom_components',domain,'frontend/fonts',path.basename(u.pathname));res.setHeader('content-type','font/woff2');res.end(await fs.readFile(file));return;}
   const domain=u.searchParams.get('domain')==='aeris'?'aeris':'thermis';
   const fields=JSON.parse(await fs.readFile(path.join(root,'frontend/e2e/settings-fixture.json'),'utf8'));
+  const analysis=await fs.readFile(path.join(root,'frontend/e2e/analysis-fixture.json'),'utf8');
   const now=Date.now()/1000;const actual=domain==='thermis'?20:25;
   const history=Array.from({length:241},(_,i)=>({at:now-(240-i)*180,zone:'example_living',temperature:19+Math.sin(i/50)*.5,humidity:58+10*Math.exp(-Math.abs(i-225)/6),actual:i>220&&i<236?75:25,actual_stage:i>220&&i<236?'Stand 3':'Stand 1',desired:i>220&&i<236?75:25,shower:i>220&&i<227,shower_status:i>220&&i<227?'Douchen':'Normaal',shower_evidence:'motion_supported_inference',water_flow:i>220&&i<227?8:0,humidity_target:55,presence:i<180,heating:i<120}));
   const forecast=domain==='thermis'?Array.from({length:12},(_,i)=>({at:new Date((now+(i+1)*3600)*1000).toISOString(),temperature:20+Math.sin(i/3)*.4,low:19.5,high:21,target:20,heating:i<3,reason:'comfort',kind:'predicted'})):Array.from({length:9},(_,i)=>({at:new Date((now+(i+1)*300)*1000).toISOString(),humidity:58-i*.3,low:54-i*.3,high:62-i*.3,target:55,reason:'observed_drying',kind:'predicted'}));
-  const zone={select_options:['Stand 1','Stand 2','Stand 3','Stand 4'],id:'example_living',name:'Voorbeeldruimte',temperature:19.4,humidity:58,co2:740,voc:null,absolute_humidity:9.4,dew_point:11.2,actuator:domain==='thermis'?'climate.example':'select.example',decision:{desired:actual,actual,reason:domain==='thermis'?'comfort':'base_ventilation',blocked:'shadow'},forecast,rates:domain==='thermis'?{heating:{ready:true,value:.4,samples:42},cooling:{ready:true,value:.2,samples:46}}:{}};
+  const zone={select_options:['Stand 1','Stand 2','Stand 3','Stand 4'],id:'example_living',name:'Voorbeeldruimte',temperature:19.4,humidity:58,co2:740,voc:null,absolute_humidity:9.4,dew_point:11.2,actuator:domain==='thermis'?'climate.example':'select.example',second_actuator:'select.second',second:{entity:'select.second',name:'Tweede regelaar',state:'Speed 1',agrees:true},decision:{desired:actual,actual,reason:domain==='thermis'?'comfort':'base_ventilation',blocked:'shadow'},forecast,rates:domain==='thermis'?{heating:{ready:true,value:.4,samples:42},cooling:{ready:true,value:.2,samples:46}}:{}};
   const snapshot={domain,version:'0.5.1-beta.1',at:new Date().toISOString(),mode:'shadow',armed:false,control:'shadow',timezone:'Europe/Amsterdam',proposals:[],water:{today_liters:120,flow_l_min:0,status:'Normaal',today_source:'existing_daily_counter',scope:'whole_house_not_shower_only'},outside:6.4,presence:true,vacation:false,shower:false,price:domain==='thermis'?1.5:.3,zones:[zone],history,totals:{amount_observed_today:domain==='thermis'?2.74:.28,cost_observed_today:domain==='thermis'?4.11:.084,reference_method:'not_yet_calibrated'},issues:[{code:'source_missing_invalid_or_stale',role:'voc',entity:'sensor.example_voc'}],events:[{at:new Date().toISOString(),code:'action_blocked',zone:'example_living',reason:'shadow',value:actual}],tariffs:[{start:new Date((now-3600)*1000).toISOString(),end:new Date((now+82800)*1000).toISOString(),price:1.5}],weather:[]};
   snapshot.inspection_sources=['sensor.example_temperature','sensor.example_humidity'];
   snapshot.cv_comparison_sources=[];
@@ -32,12 +33,12 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('content-type','text/html; charset=utf-8');res.end(`<!doctype html><html lang="nl"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}aside{font:12px system-ui;padding:8px 18px;background:#ffe8b5;color:#422600}</style><aside>LOKALE UI-TEST · UITSLUITEND FICTIEVE VOORBEELDGEGEVENS · GEEN LIVE HOME ASSISTANT</aside><${domain}-panel></${domain}-panel><script type="module">
   import '/assets/${domain}/${domain}-panel.js';
   const snapshot=${JSON.stringify(snapshot)},fields=${JSON.stringify(fields)},settings=${JSON.stringify(settings)};
-  const app=document.querySelector('${domain}-panel');app.hass={language:'nl',themes:{darkMode:${u.searchParams.get('dark')==='1'}},user:{is_admin:true},states:{'select.example':{state:'Stand 1',attributes:{friendly_name:'Voorbeeld ventilator',options:['Stand 1','Stand 2','Stand 3','Stand 4']}},'climate.example':{state:'heat',attributes:{friendly_name:'Voorbeeld thermostaat',temperature:20,current_temperature:19.4,min_temp:7,max_temp:30}},'sensor.example_temperature':{state:'19.4',attributes:{friendly_name:'Voorbeeld temperatuur',device_class:'temperature'}},'sensor.example_humidity':{state:'58',attributes:{friendly_name:'Voorbeeld vochtigheid',device_class:'humidity'}}},callWS:async(msg)=>{if(msg.type==='call_service'){window.lastService=msg;return {};}if(msg.type.endsWith('/preview'))return {valid:true,changes:[],effects:['authority_revoked'],zone_count:1,physical_commands:0};if(msg.view==='setup')return {candidates:[],writes:0};if(msg.type.endsWith('/mutate')){window.lastMutation=msg;return {ok:true};}if(!msg.entry_id)return {entries:[{id:'example'}]};if(msg.view==='settings')return {fields,settings,timezone:'Europe/Amsterdam',notification_services:['notify.mobile_app_example'],config:{domain:'${domain}',version:1,settings}};if(msg.view==='diagnostics')return {mode:'shadow',armed:false};if(msg.view==='csv')return {csv:'start,amount,cost\\n'};return snapshot;}};
+  const app=document.querySelector('${domain}-panel');app.hass={language:'nl',themes:{darkMode:${u.searchParams.get('dark')==='1'}},user:{is_admin:true},states:{'select.example':{state:'Stand 1',attributes:{friendly_name:'Voorbeeld ventilator',options:['Stand 1','Stand 2','Stand 3','Stand 4']}},'select.second':{state:'Speed 1',attributes:{friendly_name:'Tweede regelaar',options:['Speed 1','Speed 2','Speed 3','Speed 4','Onbekend']}},'climate.example':{state:'heat',attributes:{friendly_name:'Voorbeeld thermostaat',temperature:20,current_temperature:19.4,min_temp:7,max_temp:30}},'sensor.example_temperature':{state:'19.4',attributes:{friendly_name:'Voorbeeld temperatuur',device_class:'temperature'}},'sensor.example_humidity':{state:'58',attributes:{friendly_name:'Voorbeeld vochtigheid',device_class:'humidity'}}},callWS:async(msg)=>{if(msg.type==='call_service'){window.lastService=msg;return {};}if(msg.type.endsWith('/preview'))return {valid:true,changes:[],effects:['authority_revoked'],zone_count:1,physical_commands:0};if(msg.view==='analysis')return ${analysis};if(msg.view==='setup')return {candidates:[],writes:0};if(msg.type.endsWith('/mutate')){window.lastMutation=msg;return {ok:true};}if(!msg.entry_id)return {entries:[{id:'example'}]};if(msg.view==='settings')return {fields,settings,timezone:'Europe/Amsterdam',notification_services:['notify.mobile_app_example'],config:{domain:'${domain}',version:1,settings}};if(msg.view==='diagnostics')return {mode:'shadow',armed:false};if(msg.view==='csv')return {csv:'start,amount,cost\\n'};return snapshot;}};
   </script></html>`);
  }catch(err){res.statusCode=404;res.end('Fixture resource unavailable');}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
-const browser=await chromium.launch({headless:true});const report=[];
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});const report=[];
 try{
  for(const domain of ['aeris']){
   const folder=path.join(root,'docs/screenshots');await fs.mkdir(folder,{recursive:true});
@@ -48,7 +49,7 @@ try{
     const overflow=await page.evaluate(d=>{const el=document.querySelector(d+'-panel');const main=el.shadowRoot.querySelector('main');return main.scrollWidth>main.clientWidth+1;},domain);
     if(overflow)throw Error(domain+' '+device+' horizontal overflow');
     await page.screenshot({path:path.join(folder,`${device}-${dark?'dark':'light'}.png`),fullPage:true});
-    for(const tab of ['Plan','Besparing','Instellingen','Diagnose']){
+    for(const tab of ['Plan','Analyse','Instellingen','Diagnose']){
      const button=page.locator(domain+'-panel').getByRole('button',{name:tab,exact:true});if(!await button.count())continue;await button.click();
      if(tab==='Thermostaat'){
       const card=page.locator('thermis-manual-thermostat');await card.getByRole('heading',{name:'Thermostaat · handbediening'}).waitFor();
@@ -61,13 +62,27 @@ try{
       const nav=page.locator(domain+'-panel').getByRole('navigation',{name:'Navigation'});
       if(await nav.getByRole('button',{name:'Ventilatie',exact:true}).count())throw Error('Separate ventilation tab remains');
       if(await page.locator('aeris-timeline').count()!==1)throw Error('Duplicate or water timeline on Plan');
-      await page.locator(domain+'-panel').getByText('Bediening en automatische bevoegdheid',{exact:true}).click();
 
       const card=page.locator('aeris-manual-ventilation');
       if(await page.evaluate(()=>window.lastService))throw Error('Ventilation service sent on render');
       await card.getByRole('button',{name:'Stand 3 · Hoog',exact:true}).click();
       const service=await page.evaluate(()=>window.lastService);
       if(service?.service_data?.option!=='Stand 3'||service?.service_data?.entity_id!=='select.example')throw Error('Manual dummy ventilation failed');
+      await card.getByRole('button',{name:'Tweede regelaar',exact:true}).click();
+      if(await card.getByRole('button',{name:'Onbekend'}).count())throw Error('Status offered as a command');
+      await card.getByRole('button',{name:'Speed 2 · Gemiddeld',exact:true}).click();
+      const second=await page.evaluate(()=>window.lastService);
+      if(second?.service_data?.option!=='Speed 2'||second?.service_data?.entity_id!=='select.second')throw Error('Second controller selection failed');
+     }
+     if(tab==='Analyse'){
+      const view=page.locator('aeris-analysis');await view.getByRole('heading',{name:'Deze periode',exact:true}).waitFor();
+      await view.getByRole('button',{name:'Te vochtig',exact:true}).click();await view.getByRole('button',{name:'Extra geventileerd',exact:true}).click();
+      const plot=view.locator('.chart svg');await plot.scrollIntoViewIfNeeded();const box=await plot.boundingBox();
+      await page.mouse.move(box.x+box.width*.4,box.y+80);await page.mouse.down();await page.mouse.move(box.x+box.width*.6,box.y+80);await page.mouse.up();
+      const reset=view.getByRole('button',{name:'Hele periode',exact:true});await reset.waitFor();await reset.click();
+      await page.mouse.move(box.x+box.width*.5,box.y+80);
+      await page.evaluate(()=>window.scrollTo(0,0));
+      if(device!=='tablet')await page.screenshot({path:path.join(folder,`analysis-${device}-${dark?'dark':'light'}.png`),fullPage:true});
      }
      if(tab==='Besparing'&&domain==='thermis')await page.locator(domain+'-panel').getByRole('heading',{name:'Gasdagboek en overdracht',exact:true}).waitFor();
      if(tab==='Instellingen'){
