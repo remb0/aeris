@@ -21,6 +21,6 @@ class Mode(Entity, SelectEntity):
         if option not in MODES:
             raise ValueError("invalid_mode")
         self.coordinator.mode = option
-        self.coordinator.disarm()
+        self.coordinator.revoke()
         self.coordinator.note("mode_changed", mode=option)
         await self.coordinator.async_request_refresh()

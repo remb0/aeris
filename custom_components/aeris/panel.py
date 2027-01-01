@@ -4,7 +4,7 @@ from pathlib import Path
 
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN, VERSION
+from .const import DOMAIN, NAME, VERSION
 
 
 async def register_panel(hass: HomeAssistant, entry_id: str) -> None:
@@ -26,7 +26,7 @@ async def register_panel(hass: HomeAssistant, entry_id: str) -> None:
             hass,
             frontend_url_path=DOMAIN,
             webcomponent_name=DOMAIN + "-panel",
-            sidebar_title=DOMAIN.upper(),
+            sidebar_title=NAME,
             sidebar_icon="mdi:fire" if DOMAIN == "thermis" else "mdi:fan",
             module_url=f"/{DOMAIN}_static/{DOMAIN}-panel.js?v={VERSION}",
             require_admin=False,

@@ -1,4 +1,4 @@
-# AERIS — Intelligent Ventilation Management
+# Aeris — Intelligent Ventilation Management
 
 A second confirmed shower during drying starts a fresh boost window. A missing reading that triggers fallback or a manual override interrupts dry confirmation. In shower-first mode, only the shower zone controls ventilation. Other zones remain visible for observation.
 
@@ -20,8 +20,8 @@ If both values say **Stage 1**, both calculations selected Stage 1. The observed
 
 1. In HACS/Marketplace, add `https://github.com/remb0/aeris` as a custom **integration** repository.
 2. Enable beta releases and download a published beta tag. Restart Home Assistant when required by HACS.
-3. Add **AERIS** in Settings → Devices & services. Setup starts in Shadow Mode.
-4. Open **AERIS** in the sidebar, select sources and add zones in Settings. Use a climate entity for THERMIS, or fan/select/number for AERIS. Select stage ordering explicitly; never use the ventilation power switch for energy saving.
+3. Add **Aeris** in Settings → Devices & services. Setup starts in Shadow Mode.
+4. Open **Aeris** in the sidebar, select sources and add zones in Settings. Use a climate entity for THERMIS, or fan/select/number for Aeris. Select stage ordering explicitly; never use the ventilation power switch for energy saving.
 5. Keep existing controllers and helpers. Confirm units, freshness, tariff validity and diagnostics before drawing conclusions.
 
 Frontend JavaScript and fonts ship in `custom_components/aeris/frontend`; no Node runtime is needed on Home Assistant. For manual installation copy `custom_components/aeris` into the HA config directory's `custom_components` folder.
@@ -29,7 +29,7 @@ Frontend JavaScript and fonts ship in `custom_components/aeris/frontend`; no Nod
 ## Sources, zones and control (beta 2)
 
 - Pick entities by their Home Assistant friendly names. For each measured quantity, select one or several sources and choose mean or median, minimum valid source count, and optional source-specific maximum age. Unknown, invalid and stale readings are excluded; the panel shows inclusion, age and quorum. A Min/Max helper can still be selected as a single source.
-- Assign rooms to Ground floor, First floor or Attic. Use the floor display filter to browse; use the separate control toggle to include or exclude a zone from decisions. AERIS actuators can select which zones determine their demand. A local high humidity/CO₂/VOC reading retains safety priority over an average.
+- Assign rooms to Ground floor, First floor or Attic. Use the floor display filter to browse; use the separate control toggle to include or exclude a zone from decisions. Aeris actuators can select which zones determine their demand. A local high humidity/CO₂/VOC reading retains safety priority over an average.
 - Select ZEPHYR for all-in contractual electricity quarters. It is optional and read-only; no battery or ZEPHYR setting is changed. Indicative quarters are excluded. If ZEPHYR is absent or incompatible, prices remain unknown until the user selects a different source. THERMIS gas prices keep their independent source.
 - Vacation start/end use Home Assistant's timezone, independent of browser timezone. DST gaps and repeated wall times are rejected; end must follow start.
 - The Control tab offers Shadow, physical control without notifications, and physical control with actionable notifications. Only an administrator can grant authority; restart, unload, mode or settings changes revoke it. Existing controller conflicts, source freshness and device limits still block dispatch. Existing household controllers are never disabled automatically.

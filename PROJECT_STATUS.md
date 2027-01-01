@@ -20,7 +20,7 @@ Implemented: read-only ZEPHYR electricity adapter; friendly-name native entity s
 
 The beta 1 locked-control restriction below is historical. Beta 2 exposes an administrator-only authority choice; installation/reload still starts disarmed. Physical paths were tested with fictitious services, not commissioned on household hardware. Keep existing controllers and remain in Shadow until practical commissioning is explicitly approved. The full original assignment remains incomplete.
 
-Verification: complete Python/HA tests (THERMIS 99, AERIS 102), mypy, Ruff, frontend lint/TypeScript, 6 frontend unit tests each, exact HA 2026.12 smoke, and 12 Chromium scenarios including mobile settings overflow, date edits and native multi-source selector events. Release/install state must be verified separately.
+Verification: complete Python/HA tests (THERMIS 99, Aeris 102), mypy, Ruff, frontend lint/TypeScript, 6 frontend unit tests each, exact HA 2026.12 smoke, and 12 Chromium scenarios including mobile settings overflow, date edits and native multi-source selector events. Release/install state must be verified separately.
 
 ## Beta 1 released and installed (historical)
 
@@ -40,7 +40,7 @@ Verification: complete Python/HA tests (THERMIS 99, AERIS 102), mypy, Ruff, fron
 - Climate observation/proposals, comfort/night/away/vacation/frost/window constraints, temporary override, weekday/weekend and Workday source, qualified learned heat/cool rates and weather-limited thermal prediction engine.
 - Explicit tariff periods, all-in tax protection, null costs for unqualified interval pricing, meter timestamps/reset/gap handling and conservative gas allocation. Observed totals are not full-day bills.
 - Licensed ZEPHYR degree-day utilities; validated DD regression and walk-forward backtest engine; Recorder reconstruction writes only local derived records, never existing statistics.
-- Ventilation humidity physics, hysteresis, necessary base ventilation, bounded drying state machine, CO2/VOC priorities and existing manual override. AERIS arbitrates shared demand across analysis zones; published electricity slots outrank lagging scalar state values.
+- Ventilation humidity physics, hysteresis, necessary base ventilation, bounded drying state machine, CO2/VOC priorities and existing manual override. Aeris arbitrates shared demand across analysis zones; published electricity slots outrank lagging scalar state values.
 - Authenticated WebSocket reads, admin settings/mutation/export, final safety gate for all actuator request paths, allowlisted anonymous diagnostics and bounded history/audit.
 
 ## Validation evidence and limits

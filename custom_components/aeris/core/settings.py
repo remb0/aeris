@@ -122,6 +122,8 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
                         "return_target",
                         "external_controller",
                         "ownership_reviewed",
+                        "fallback_controllers",
+                        "accepted_controllers",
                     }:
                         valid = False
                         break
@@ -144,6 +146,17 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
                             else {"binary_sensor", "input_boolean"}
                             if role == "window"
                             else {"sensor"}
+                        ):
+                            valid = False
+                    for role, limit in (("fallback_controllers", 10), ("accepted_controllers", 200)):
+                        controllers = z.get(role, [])
+                        if (
+                            not isinstance(controllers, list)
+                            or len(controllers) > limit
+                            or any(
+                                not isinstance(e, str) or re.fullmatch(r"(?:automation|script)\.[a-z0-9_]+", e) is None for e in controllers
+                            )
+                            or len(set(controllers)) != len(controllers)
                         ):
                             valid = False
                     second = z.get("second_actuator", "")
@@ -273,6 +286,16 @@ def validate(raw: dict, existing: dict | None = None) -> dict:
     if errors:
         raise InvalidSettings(errors)
     return result
+
+
+def keeps_control(before, after):
+    """An explicitly persistent authority survives a settings change, unless who or what is controlled changes."""
+
+    def scope(settings):
+        keys = ("id", "actuator", "external_controller", "ownership_reviewed", "fallback_controllers", "select_options")
+        return [{k: z.get(k) for k in keys} for z in settings["zones"] if z.get("actuator")]
+
+    return bool(before["resume_control"] and after["resume_control"] and not after["pause_enabled"] and scope(before) == scope(after))
 
 
 def import_config(document: dict, domain: str) -> dict:

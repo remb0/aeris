@@ -207,11 +207,11 @@ async def mutate(hass, connection, msg):
             await c.set_settings(data)
         elif action == "import":
             document = {**data, "settings": normalize_dates(data.get("settings", {}))}
-            await c.set_settings(import_config(document, DOMAIN))
+            await c.set_settings(import_config(document, DOMAIN), keep_control=False)
         elif action == "reset":
             from .core.settings import defaults
 
-            await c.set_settings(defaults())
+            await c.set_settings(defaults(), keep_control=False)
         elif action in ("override", "clear_override"):
             zone = data.get("zone")
             known = any(z["id"] == zone for z in c.settings["zones"])
@@ -260,7 +260,7 @@ async def mutate(hass, connection, msg):
                 raise HomeAssistantError("invalid_mode")
             # This API does not arm a controller. Shadow cannot be bypassed by selecting automatic.
             c.mode = data["mode"]
-            c.disarm()
+            c.revoke()
             c.note("mode_changed", mode=c.mode)
             await c.async_request_refresh()
         else:

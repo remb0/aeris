@@ -33,7 +33,7 @@ def row_for(domain, version, data, zone, source, preflight, now, trigger):
     row = {
         "record_id": uuid.uuid4().hex,
         "tijdstip": now.isoformat(),
-        "systeem": domain.upper(),
+        "systeem": domain.capitalize(),
         "versie": version,
         "aanleiding": trigger,
         "ruimte": zone.get("name", zone["id"]),

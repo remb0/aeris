@@ -1,4 +1,4 @@
-"""AERIS: shadow-first local management, without modifying existing controllers."""
+"""Aeris: shadow-first local management, without modifying existing controllers."""
 
 from __future__ import annotations
 

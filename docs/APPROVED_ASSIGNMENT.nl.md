@@ -1,6 +1,6 @@
 > Historisch document. Voor de huidige werking en beperkingen: [CURRENT_STATUS](CURRENT_STATUS.md) en [openstaande punten](OPEN_POINTS.md).
 
-# Ontwikkelopdracht: THERMIS & AERIS – Home Assistant HACS-integraties
+# Ontwikkelopdracht: THERMIS & Aeris – Home Assistant HACS-integraties
 
 ## 1. Opdracht
 
@@ -240,7 +240,7 @@ Combineer waar beschikbaar:
 - Vochtigheidstrend.
 - Aanwezigheid.
 - Bestaande douchedetectie.
-- Douchegegevens vanuit AERIS.
+- Douchegegevens vanuit Aeris.
 
 Toon:
 
@@ -273,7 +273,7 @@ Maak uitgebreide besparingsanalyses:
 
 Maak geen onbewezen besparingsclaims. Toon de gebruikte referentiemethode en onzekerheid.
 
-## 4. AERIS – Intelligent Ventilation Management
+## 4. Aeris – Intelligent Ventilation Management
 
 Ontwikkel een complete slimme ventilatie-integratie.
 
@@ -473,15 +473,15 @@ Maak problemen begrijpelijk voor niet-technische gebruikers.
 
 ## 7. Samenwerking tussen integraties
 
-THERMIS en AERIS moeten onafhankelijk kunnen functioneren, maar optioneel samenwerken.
+THERMIS en Aeris moeten onafhankelijk kunnen functioneren, maar optioneel samenwerken.
 
 Ondersteun samenwerking met ZEPHYR via gedocumenteerde entiteiten, events en interfaces.
 
 Voorbeelden:
 
-- AERIS levert douchedetectie aan THERMIS.
+- Aeris levert douchedetectie aan THERMIS.
 - THERMIS gebruikt ventilatiegegevens voor warmteverliesberekeningen.
-- AERIS gebruikt beschikbare buiten- en binnentemperaturen.
+- Aeris gebruikt beschikbare buiten- en binnentemperaturen.
 - ZEPHYR levert elektriciteitsprijzen en zonneproductie.
 - THERMIS vergelijkt gasverwarming met elektrische verwarming.
 - Gedeelde aanwezigheidsinformatie.
@@ -658,13 +658,13 @@ Maak de twee openbare repositories aan en richt de ontwikkelstructuur, documenta
 
 Implementeer backend, frontend, instellingen, modellen, diagnose en tests.
 
-### Fase 5 – AERIS
+### Fase 5 – Aeris
 
 Implementeer backend, frontend, instellingen, modellen, diagnose en tests.
 
 ### Fase 6 – Samenwerking
 
-Implementeer de optionele samenwerking tussen THERMIS, AERIS en ZEPHYR.
+Implementeer de optionele samenwerking tussen THERMIS, Aeris en ZEPHYR.
 
 ### Fase 7 – Validatie
 

@@ -35,7 +35,7 @@ async def setup(hass):
         "climate.example", "heat", {"temperature": 20, "current_temperature": 19, "min_temp": 7, "max_temp": 30, "hvac_action": "heating"}
     )
     hass.states.async_set("fan.example", "on", {"percentage": 30})
-    entry = MockConfigEntry(domain=DOMAIN, title=DOMAIN.upper(), unique_id=DOMAIN, data={}, options=options, version=1)
+    entry = MockConfigEntry(domain=DOMAIN, title=DOMAIN.capitalize(), unique_id=DOMAIN, data={}, options=options, version=1)
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()

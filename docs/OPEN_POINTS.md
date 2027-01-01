@@ -11,14 +11,14 @@
 ## Nog te ontwikkelen na voldoende meetbewijs
 
 - Voorspelling van volgende douchebeurten en bijpassende ventilatiestand op basis van gekwalificeerde patronen.
-- Gecoördineerde optimalisatie tussen AERIS-ventilatie, airco, CV, weer en elektriciteitsprijzen. De huidige regeling heeft interlocks en aparte adviezen; geen bewezen globale optimalisatie.
+- Gecoördineerde optimalisatie tussen Aeris-ventilatie, airco, CV, weer en elektriciteitsprijzen. De huidige regeling heeft interlocks en aparte adviezen; geen bewezen globale optimalisatie.
 - Gekalibreerde voorspelling van airco-energie en aantoonbare besparing. Shadow-advies is geen gemeten alternatief verbruik.
 
 ## Oude installatie opruimen — wacht op herstelkeuze
 
 - Oud gas-/verwarmingsdashboard en bijbehorende automations, helpers, templates en scripts pas verwijderen nadat de overgenomen opties aantoonbaar zijn gecontroleerd en de gebruiker de aangeboden backup-/herstelkeuze heeft beantwoord.
 - De uitgefaseerde oude Nest en uitsluitend daarvan afhankelijke onderdelen gecontroleerd verwijderen na die herstelkeuze.
-- Oude test-/ventilatiekaart pas verwijderen als alle gewenste opties in AERIS zichtbaar zijn en de weegschaal elders is ondergebracht.
+- Oude test-/ventilatiekaart pas verwijderen als alle gewenste opties in Aeris zichtbaar zijn en de weegschaal elders is ondergebracht.
 
 ## Historische logkwaliteit
 

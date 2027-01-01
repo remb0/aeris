@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "AERIS · Setup",
+        "title": "Aeris · Setup",
         "description": "Starts in Shadow Mode. Configure zones in the sidebar panel. Physical authority must be granted explicitly each session.",
         "data": {
           "mode": "Operating mode",
@@ -93,7 +93,7 @@
           "presence": "Home/on means present. Unknown/unavailable means unknown, never confirmed absence.",
           "vacation": "Optional shared vacation signal. Scheduled periods are configured separately.",
           "manual_pause": "An active signal blocks control; existing manual control has priority. Missing configured source also blocks control.",
-          "shower": "Optional existing or shared shower signal. Unknown remains unknown; can also come from AERIS.",
+          "shower": "Optional existing or shared shower signal. Unknown remains unknown; can also come from Aeris.",
           "electricity_price": "Use a €/kWh source. Check whether taxes are included. A ZEPHYR or supplier sensor can be selected.",
           "manual_electricity_price": "All-in price used only when no electricity price source is configured. Does not replace missing historical prices.",
           "vacation_start": "Date and time with timezone. Both valid start and end are required for a scheduled vacation.",
@@ -170,7 +170,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "AERIS · Setup",
+        "title": "Aeris · Setup",
         "description": "Starts in Shadow Mode. Configure zones in the sidebar panel. Physical authority must be granted explicitly each session.",
         "data": {
           "mode": "Operating mode",
@@ -261,7 +261,7 @@
           "presence": "Home/on means present. Unknown/unavailable means unknown, never confirmed absence.",
           "vacation": "Optional shared vacation signal. Scheduled periods are configured separately.",
           "manual_pause": "An active signal blocks control; existing manual control has priority. Missing configured source also blocks control.",
-          "shower": "Optional existing or shared shower signal. Unknown remains unknown; can also come from AERIS.",
+          "shower": "Optional existing or shared shower signal. Unknown remains unknown; can also come from Aeris.",
           "electricity_price": "Use a €/kWh source. Check whether taxes are included. A ZEPHYR or supplier sensor can be selected.",
           "manual_electricity_price": "All-in price used only when no electricity price source is configured. Does not replace missing historical prices.",
           "vacation_start": "Date and time with timezone. Both valid start and end are required for a scheduled vacation.",

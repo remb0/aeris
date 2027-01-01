@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "AERIS · Installatie",
+        "title": "Aeris · Installatie",
         "description": "Start in Shadow Mode. Stel zones in via het zijpaneel. Fysieke bevoegdheid moet per sessie expliciet worden verleend.",
         "data": {
           "mode": "Bedrijfsmodus",
@@ -93,7 +93,7 @@
           "presence": "Thuis/on betekent aanwezig. Unknown/onbeschikbaar betekent onbekend, nooit bewezen afwezig.",
           "vacation": "Optionele gedeelde vakantiebron. Geplande perioden blijven apart configureerbaar.",
           "manual_pause": "Een actief signaal blokkeert aansturing; bestaande handbediening houdt voorrang. Ontbrekende geconfigureerde bron blokkeert ook.",
-          "shower": "Optionele bestaande of gedeelde douchebron. Unknown blijft onbekend; bron kan ook van AERIS komen.",
+          "shower": "Optionele bestaande of gedeelde douchebron. Unknown blijft onbekend; bron kan ook van Aeris komen.",
           "electricity_price": "Alleen €/kWh-bron gebruiken. Controleer of belastingen al zijn inbegrepen. ZEPHYR of leverancierssensor kan als bron dienen.",
           "manual_electricity_price": "All-in prijs alleen gebruikt als geen stroomprijsbron is ingesteld. Geen vervanging voor ontbrekende historische tarieven.",
           "vacation_start": "Datum en tijd met tijdzone. Zonder geldig begin en einde is er geen geplande vakantie.",
@@ -170,7 +170,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "AERIS · Installatie",
+        "title": "Aeris · Installatie",
         "description": "Start in Shadow Mode. Stel zones in via het zijpaneel. Fysieke bevoegdheid moet per sessie expliciet worden verleend.",
         "data": {
           "mode": "Bedrijfsmodus",
@@ -261,7 +261,7 @@
           "presence": "Thuis/on betekent aanwezig. Unknown/onbeschikbaar betekent onbekend, nooit bewezen afwezig.",
           "vacation": "Optionele gedeelde vakantiebron. Geplande perioden blijven apart configureerbaar.",
           "manual_pause": "Een actief signaal blokkeert aansturing; bestaande handbediening houdt voorrang. Ontbrekende geconfigureerde bron blokkeert ook.",
-          "shower": "Optionele bestaande of gedeelde douchebron. Unknown blijft onbekend; bron kan ook van AERIS komen.",
+          "shower": "Optionele bestaande of gedeelde douchebron. Unknown blijft onbekend; bron kan ook van Aeris komen.",
           "electricity_price": "Alleen €/kWh-bron gebruiken. Controleer of belastingen al zijn inbegrepen. ZEPHYR of leverancierssensor kan als bron dienen.",
           "manual_electricity_price": "All-in prijs alleen gebruikt als geen stroomprijsbron is ingesteld. Geen vervanging voor ontbrekende historische tarieven.",
           "vacation_start": "Datum en tijd met tijdzone. Zonder geldig begin en einde is er geen geplande vakantie.",
