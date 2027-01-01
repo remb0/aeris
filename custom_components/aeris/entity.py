@@ -3,7 +3,7 @@
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, VERSION
+from .const import DOMAIN, NAME, VERSION
 
 
 class Entity(CoordinatorEntity):
@@ -16,7 +16,7 @@ class Entity(CoordinatorEntity):
         self._attr_name = name
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, coordinator.entry.entry_id)},
-            name=DOMAIN.upper(),
+            name=NAME,
             manufacturer="Community",
             model="Local manager",
             sw_version=VERSION,

@@ -9,7 +9,7 @@ from homeassistant.helpers import selector
 from homeassistant.util import dt as dt_util
 
 from .compat import vol
-from .const import DOMAIN
+from .const import DOMAIN, NAME
 from .core.fields import FIELDS
 from .core.settings import InvalidSettings, defaults, overrides, validate
 from .dates import normalize_dates
@@ -64,7 +64,7 @@ class Flow(ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]  # HA registers
             else:
                 await self.async_set_unique_id(DOMAIN)
                 self._abort_if_unique_id_configured()
-                return self.async_create_entry(title=DOMAIN.upper(), data={}, options=overrides(settings))
+                return self.async_create_entry(title=NAME, data={}, options=overrides(settings))
         return self.async_show_form(step_id="user", data_schema=schema(defaults()), errors=errors)
 
     @staticmethod

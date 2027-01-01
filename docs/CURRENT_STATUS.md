@@ -1,8 +1,8 @@
 # Actuele werking en status — 8 december 2026
 
-THERMIS v0.6.0-beta.2; AERIS v0.5.1-beta.1. Dit document beschrijft de huidige implementatie; oudere validatiebestanden zijn historische meetmomenten. Praktijkresultaten zijn beperkt tot de afzonderlijk vermelde controles.
+THERMIS v0.6.0-beta.2; Aeris v0.5.1-beta.1. Dit document beschrijft de huidige implementatie; oudere validatiebestanden zijn historische meetmomenten. Praktijkresultaten zijn beperkt tot de afzonderlijk vermelde controles.
 
-AERIS blijft douche-eerst: Plan combineert doucheherkenning, vochtigheid en werkelijke ventilatiestand. Airco hoort bij THERMIS; AERIS neemt geen aircobevoegdheid over.
+Aeris blijft douche-eerst: Plan combineert doucheherkenning, vochtigheid en werkelijke ventilatiestand. Airco hoort bij THERMIS; Aeris neemt geen aircobevoegdheid over.
 
 ## Aanwezigheid en uitsluitingen
 

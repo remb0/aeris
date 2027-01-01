@@ -1,6 +1,6 @@
 # Import historical fan energy
 
-An administrator can send the following message to the Home Assistant WebSocket API after selecting a cumulative energy meter in AERIS. Use the actual config entry ID and the currently configured meter entity. Check that the historical readings cover the same physical meter.
+An administrator can send the following message to the Home Assistant WebSocket API after selecting a cumulative energy meter in Aeris. Use the actual config entry ID and the currently configured meter entity. Check that the historical readings cover the same physical meter.
 
 ```json
 {

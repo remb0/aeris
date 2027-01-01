@@ -149,8 +149,8 @@ FIELDS: list[dict[str, Any]] = [
         "default": "",
         "label": {"nl": "Doucheactiviteit", "en": "Shower activity"},
         "help": {
-            "nl": "Optionele bestaande of gedeelde douchebron. Unknown blijft onbekend; bron kan ook van AERIS komen.",
-            "en": "Optional existing or shared shower signal. Unknown remains unknown; can also come from AERIS.",
+            "nl": "Optionele bestaande of gedeelde douchebron. Unknown blijft onbekend; bron kan ook van Aeris komen.",
+            "en": "Optional existing or shared shower signal. Unknown remains unknown; can also come from Aeris.",
         },
         "domains": ["binary_sensor"],
         "group": "sources",
@@ -1085,8 +1085,8 @@ FIELDS.extend(
             "group": "safety",
             "label": {"nl": "Sturing hervatten na herstart", "en": "Resume control after restart"},
             "help": {
-                "nl": "Hervat de door jou gekozen bevoegdheid na een herstart, een tijdelijke storing of een gewone instellingswijziging. Dat gebeurt pas als ventilator en vochtmeting beschikbaar zijn. Uit: elke herstart zet AERIS terug naar Shadow Mode. Importeren, een ander apparaat of Shadow kiezen trekt de bevoegdheid altijd in.",
-                "en": "Resumes the authority you chose after a restart, a temporary failure or an ordinary settings change, once the fan and humidity measurement are available. Off: every restart returns AERIS to Shadow Mode. An import, another device or choosing Shadow always revokes authority.",
+                "nl": "Hervat de door jou gekozen bevoegdheid na een herstart, een tijdelijke storing of een gewone instellingswijziging. Dat gebeurt pas als ventilator en vochtmeting beschikbaar zijn. Uit: elke herstart zet Aeris terug naar Shadow Mode. Importeren, een ander apparaat of Shadow kiezen trekt de bevoegdheid altijd in.",
+                "en": "Resumes the authority you chose after a restart, a temporary failure or an ordinary settings change, once the fan and humidity measurement are available. Off: every restart returns Aeris to Shadow Mode. An import, another device or choosing Shadow always revokes authority.",
             },
         },
         {

@@ -1,6 +1,6 @@
 {
   "domain": "aeris",
-  "name": "AERIS",
+  "name": "Aeris",
   "after_dependencies": [
     "frontend",
     "http",

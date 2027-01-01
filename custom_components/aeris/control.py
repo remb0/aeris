@@ -83,7 +83,7 @@ class Control:
         data.update(mode=self.mode, armed=True, control=self.control)
 
     def control_health(self, data):
-        """Say whether AERIS really operates the fan, for a fallback automation and the panel."""
+        """Say whether Aeris really operates the fan, for a fallback automation and the panel."""
         zones = self.controlled_zones(data["zones"])
         reasons = []
         if not self.gate.armed or self.mode != "automatic":
@@ -157,13 +157,13 @@ class Control:
         dutch = self.hass.config.language.lower().startswith("nl")
         code = health["reasons"][0]["code"]
         message = (
-            f"AERIS stuurt de ventilatie al 10 minuten niet: {REASONS.get(code, code)}."
+            f"Aeris stuurt de ventilatie al 10 minuten niet: {REASONS.get(code, code)}."
             if dutch
-            else f"AERIS has not controlled the ventilation for 10 minutes: {code.replace('_', ' ')}."
+            else f"Aeris has not controlled the ventilation for 10 minutes: {code.replace('_', ' ')}."
         )
         try:
             await self.hass.services.async_call(
-                domain, name, {"title": "AERIS", "message": message, "data": {"tag": "aeris_control_lost"}}, blocking=True
+                domain, name, {"title": "Aeris", "message": message, "data": {"tag": "aeris_control_lost"}}, blocking=True
             )
         except HomeAssistantError:
             self.issues.append({"code": "notification_delivery_failed"})
@@ -208,7 +208,7 @@ class Control:
             if domain != "notify" or not name.startswith("mobile_app_") or not self.hass.services.has_service(domain, name):
                 self.issues.append({"code": "notification_service_unavailable"})
             else:
-                from .const import DOMAIN
+                from .const import DOMAIN, NAME
 
                 prefix = f"{DOMAIN}:{self.entry.entry_id}:{token}:"
                 try:
@@ -216,7 +216,7 @@ class Control:
                         domain,
                         name,
                         {
-                            "title": DOMAIN.upper() + (" · Shadow-test" if simulation else " · Voorstel"),
+                            "title": NAME + (" · Shadow-test" if simulation else " · Voorstel"),
                             "message": f"{proposal['name']}: {proposal['value']} " + ("°C" if DOMAIN == "thermis" else "%"),
                             "data": {
                                 "tag": DOMAIN + "_" + zone_id,

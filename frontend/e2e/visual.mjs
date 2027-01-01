@@ -65,7 +65,7 @@ try{
       if(await page.locator('aeris-timeline').count()!==1)throw Error('Duplicate or water timeline on Plan');
 
       await page.locator(domain+'-panel').getByText('Bediening en automatische bevoegdheid',{exact:true}).click();
-      await page.locator(domain+'-panel').getByText('Nog 1 punt(en) te regelen voordat AERIS veilig kan sturen.').waitFor();
+      await page.locator(domain+'-panel').getByText('Nog 1 punt(en) te regelen voordat Aeris veilig kan sturen.').waitFor();
       if(device!=='tablet'&&!dark)await page.screenshot({path:path.join(folder,`readiness-${device}-light.png`),fullPage:true});
       const card=page.locator('aeris-manual-ventilation');
       if(await page.evaluate(()=>window.lastService))throw Error('Ventilation service sent on render');

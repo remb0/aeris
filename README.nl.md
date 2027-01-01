@@ -1,12 +1,12 @@
-# AERIS
+# Aeris
 
 Een tweede herkende douchebeurt tijdens het nadrogen krijgt een nieuwe boostperiode. Bij handmatige overname of terugval door ontbrekende meetgegevens begint de droogbevestiging opnieuw zodra de regeling weer geldige droge metingen krijgt. In de modus douche-eerst stuurt alleen de douchezone de ventilatie. Andere ruimtes blijven zichtbaar als meetbron.
 
 Zelfstandige Home Assistant-integratie voor ventilatie en luchtkwaliteit, geïnspireerd op ZEPHYR.
 
-**Dit is een Shadow Mode-observatiebèta. De volledige opdracht is nog niet afgerond. Een beheerder kan fysieke sturing per sessie activeren. Na een herstart start AERIS weer in simulatie.** Zie [projectstatus](PROJECT_STATUS.md) voor de precieze stand en beperkingen.
+**Dit is een Shadow Mode-observatiebèta. De volledige opdracht is nog niet afgerond. Een beheerder kan fysieke sturing per sessie activeren. Na een herstart start Aeris weer in simulatie.** Zie [projectstatus](PROJECT_STATUS.md) voor de precieze stand en beperkingen.
 
-Voeg in HACS/Marketplace de aangepaste integratierepository `https://github.com/remb0/aeris` toe. Schakel bètaweergave in, download een gepubliceerde bètaversie en herstart Home Assistant als HACS daarom vraagt. Voeg daarna AERIS toe via Instellingen → Apparaten & diensten. Stel bronnen en zones in het zijbalkpaneel in; YAML is niet nodig.
+Voeg in HACS/Marketplace de aangepaste integratierepository `https://github.com/remb0/aeris` toe. Schakel bètaweergave in, download een gepubliceerde bètaversie en herstart Home Assistant als HACS daarom vraagt. Voeg daarna Aeris toe via Instellingen → Apparaten & diensten. Stel bronnen en zones in het zijbalkpaneel in; YAML is niet nodig.
 
 Behoud bestaande automatiseringen, helpers en statistieken. Er worden geen bestaande entiteiten hernoemd, verwijderd of naar een tweede verbruiksteller gekopieerd. Ontbrekende metingen/kosten blijven onbekend. Besparing is pas aantoonbaar met een gekalibreerde referentie en bekende onzekerheid.
 
@@ -20,4 +20,4 @@ Meer technische instructies: [English README](README.md), [specificatie](docs/SP
 
 **Berekend advies** volgt uit de regels. **Voorgesteld doel** is de uitkomst na de actieve voorwaarden. **Gemeten toestand** is wat het apparaat rapporteerde. Bij gelijke waarden zie je één regel **Advies en voorgesteld doel**. Een eventuele blokkade staat bij het besluit. In **Simulatie (Shadow)** blijft het bij een berekening.
 
-Bij **Advies Stand 1** en **Voorstel Stand 1** komt AERIS in beide stappen uit op Stand 1. De gemeten stand laat zien hoe de ventilator werkelijk stond.
+Bij **Advies Stand 1** en **Voorstel Stand 1** komt Aeris in beide stappen uit op Stand 1. De gemeten stand laat zien hoe de ventilator werkelijk stond.

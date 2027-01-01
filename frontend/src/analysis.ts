@@ -28,9 +28,9 @@ const TEXT={
   rhythm:'Dagritme',rhythm_help:'Feller betekent meer minuten in dat uur. Gestreept betekent geen metingen. Kies een dag om die te openen.',
   per_stage:'Tijd per stand',controllers:'Twee regelaars',agree:'Beide melden dezelfde stand',disagree:'Nu verschillend',unknown_now:'Nu niet te vergelijken',
   same:'gelijk',different:'verschillend gemeld, langer dan 2 minuten',none_different:'Geen verschillen langer dan 2 minuten.',
-  choose_second:'Wordt je ventilator door twee apparaten bediend? Kies de tweede regelaar bij Instellingen → Ruimtes en apparaten, dan vergelijkt AERIS beide.',
+  choose_second:'Wordt je ventilator door twee apparaten bediend? Kies de tweede regelaar bij Instellingen → Ruimtes en apparaten, dan vergelijkt Aeris beide.',
   coverage:'Datadekking',estimated:'Oudere uren zijn uurgemiddelden uit Home Assistant.',empty:'Nog geen metingen in deze periode.',loading:'Laden…',
-  csv:'Download CSV',complete:'Oudere historie aanvullen',complete_help:'Haalt standen, vocht en stroom op die Home Assistant nog bewaart. Bestaande AERIS-gegevens blijven ongewijzigd.',
+  csv:'Download CSV',complete:'Oudere historie aanvullen',complete_help:'Haalt standen, vocht en stroom op die Home Assistant nog bewaart. Bestaande Aeris-gegevens blijven ongewijzigd.',
   complete_source:'Andere bron voor de stand (optioneel)',complete_go:'Aanvullen',added:'Toegevoegd',hours:'uur vocht',runs:'standperiodes',nothing:'Geen oudere gegevens gevonden.',min:'min',hour:'u',day:'Dag',per_hour:'per uur',per_day:'per dag',from_to:'van'},
  en:{today:'Today',two_days:'2 days',week:'Week',month:'Month',period:'Period',older:'Earlier period',newer:'Later period',
   this_period:'This period',below:'below the humidity limit',dry:'Dry',raised:'Raised',wet:'Too humid',showers:'Showers',average:'avg',
@@ -39,9 +39,9 @@ const TEXT={
   rhythm:'Daily rhythm',rhythm_help:'Brighter means more minutes in that hour. Striped means no measurements. Choose a day to open it.',
   per_stage:'Time per stage',controllers:'Two controllers',agree:'Both report the same stage',disagree:'Currently different',unknown_now:'Cannot be compared now',
   same:'equal',different:'reported differently for over 2 minutes',none_different:'No differences longer than 2 minutes.',
-  choose_second:'Is your fan operated by two devices? Choose the second controller in Settings → Rooms and devices and AERIS compares both.',
+  choose_second:'Is your fan operated by two devices? Choose the second controller in Settings → Rooms and devices and Aeris compares both.',
   coverage:'Data coverage',estimated:'Older hours are hourly averages from Home Assistant.',empty:'No measurements in this period yet.',loading:'Loading…',
-  csv:'Download CSV',complete:'Complete older history',complete_help:'Retrieves stages, humidity and energy still kept by Home Assistant. Existing AERIS data is unchanged.',
+  csv:'Download CSV',complete:'Complete older history',complete_help:'Retrieves stages, humidity and energy still kept by Home Assistant. Existing Aeris data is unchanged.',
   complete_source:'Other source for the stage (optional)',complete_go:'Complete',added:'Added',hours:'hours of humidity',runs:'stage periods',nothing:'No older data found.',min:'min',hour:'h',day:'Day',per_hour:'per hour',per_day:'per day',from_to:'from'},
 };
 

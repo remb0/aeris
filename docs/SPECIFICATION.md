@@ -2,9 +2,9 @@
 
 ## Overname van de sturing (v0.7)
 
-Bevoegdheid vervalt standaard bij herstart. Alleen met `resume_control` hervat AERIS de laatste expliciete keuze van een beheerder, en pas als ventilator, vochtmeting en eigenaarschap in orde zijn. Import, reset, moduskeuze en wijziging van apparaat, vangnet of eigenaarschap trekken de bevoegdheid in.
+Bevoegdheid vervalt standaard bij herstart. Alleen met `resume_control` hervat Aeris de laatste expliciete keuze van een beheerder, en pas als ventilator, vochtmeting en eigenaarschap in orde zijn. Import, reset, moduskeuze en wijziging van apparaat, vangnet of eigenaarschap trekken de bevoegdheid in.
 
-`binary_sensor.aeris_control_active` is aan als AERIS automatisch mag sturen en geen storing ziet. Het attribuut `reasons` noemt de oorzaak als dat niet zo is. Een vangnet-automatisering hoort alleen in te grijpen als deze sensor niet aan is, en heeft voor een volledige uitval van AERIS een eigen vochtbron nodig.
+`binary_sensor.aeris_control_active` is aan als Aeris automatisch mag sturen en geen storing ziet. Het attribuut `reasons` noemt de oorzaak als dat niet zo is. Een vangnet-automatisering hoort alleen in te grijpen als deze sensor niet aan is, en heeft voor een volledige uitval van Aeris een eigen vochtbron nodig.
 
 ## Huidige specificatie-uitbreiding (8 december 2026)
 
@@ -28,7 +28,7 @@ De header volgt de feitelijke ZEPHYR-header: eigen vectorlogo en productnaam, pi
 
 ## Eerdere basisspecificatie
 
-THERMIS models heating/gas; AERIS models ventilation/air quality. Both operate independently. The default is shadow; installation, reconfiguration, configuration import and restart cannot arm physical control. Existing automations, helpers, dashboards, recorder statistics and export queues remain intact.
+THERMIS models heating/gas; Aeris models ventilation/air quality. Both operate independently. The default is shadow; installation, reconfiguration, configuration import and restart cannot arm physical control. Existing automations, helpers, dashboards, recorder statistics and export queues remain intact.
 
 Data pipeline: HA entity adapters -> validated, timestamped samples -> pure decision/model functions -> immutable proposed actions -> centralized authorization/safety gate -> device adapter. UI, services and notification approvals all use that gate. An approval cannot grant live authority. Permission to arm must be separate, admin-only, session-bound, and lost at restart. No actuator is owned by both integrations.
 
@@ -38,7 +38,7 @@ Data records: Sample(value, unit, reported_at, quality), Decision(at, zone, desi
 
 THERMIS: climate targets, weekday/weekend schedules, comfort/night/away/vacation/frost/window constraints, override expiry, weather-aware forecast bounded by actual forecast coverage, learned heat/cool rates and DD reference model. Dynamic gas tariff uses its actual validity, not calendar midnight. All-in tariffs do not receive tax twice. Heating/hot water/shower allocation is explicitly estimated with conservation of measured gas; overlap goes to unknown rather than duplicate categories. Savings compare qualified reference and measured consumption with residual uncertainty.
 
-AERIS: fan percentage/select stages/number adapter, permanent minimum base ventilation, bounded boost and adaptive drying using humidity, gradient, absolute humidity, outdoor comparison, CO2/VOC and existing shower signal. Healthy air takes priority; missing sensors cannot trigger a ventilation shutoff. Hysteresis and minimum switching times survive restarts conservatively. Manual override is preserved and expires explicitly. Estimated ventilation heat loss uses airflow, temperature difference and recovery efficiency and is labelled estimated.
+Aeris: fan percentage/select stages/number adapter, permanent minimum base ventilation, bounded boost and adaptive drying using humidity, gradient, absolute humidity, outdoor comparison, CO2/VOC and existing shower signal. Healthy air takes priority; missing sensors cannot trigger a ventilation shutoff. Hysteresis and minimum switching times survive restarts conservatively. Manual override is preserved and expires explicitly. Estimated ventilation heat loss uses airflow, temperature difference and recovery efficiency and is labelled estimated.
 
 Collaboration: optional entity selections for shower, indoor/outdoor conditions, presence/vacation and electricity prices; no private runtime imports and no hard dependency. Observation events are versioned and never interpreted as physical commands. ZEPHYR retains battery ownership.
 
