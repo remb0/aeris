@@ -27,6 +27,7 @@ const server=http.createServer(async(req,res)=>{
   snapshot.price_info={source:'sensor.example_price',reason:null};
   snapshot.shower_zone='example_living';snapshot.ventilation_focus='shower_first';snapshot.shower_learning={events:[],qualified_events:0,routine_ready:false,clock_activation:false};
   snapshot.shower_detection={active:false,status:'Normaal',reason:'awaiting_motion',maximum_minutes:45,evidence:'motion_supported_inference'};
+  snapshot.control_health={ok:false,granted:'shadow',reasons:[{code:'not_armed'}]};snapshot.readiness=[{zone:'example_living',name:'Voorbeeldruimte',checks:[{code:'ready_actuator',ok:true},{code:'ready_humidity',ok:true},{code:'ready_owner',ok:false,entities:['automation.example']},{code:'ready_uncertain',ok:true},{code:'ready_reviewed',ok:true},{code:'ready_resume',ok:true},{code:'ready_fallback',ok:false,optional:true},{code:'ready_notification',ok:true,optional:true},{code:'ready_no_hold',ok:true,optional:true}]}];
   snapshot.journal={enabled:false,export_enabled:false,external_writers:['automation.example'],today:null,records:[{record_id:'gas-dag-2026-12-01',datum:'2026-12-01',status:'Definitief',verbruik_m3:2.1,kosten_variabel_eur:3.15,meetdekking:100}],months:[],delivery:{},counters:{proposals:3},validation:{status:'ok',issues:[]}};
   snapshot.presence_status={person_home:false,occupied:false,motion_recent:false,office_expected_away:true,basis:'person_away'};snapshot.decision_log={enabled:true,pending:0,uncertain:0,sent:12,worksheet:'Voorbeeld beslislog'};
   const settings=Object.fromEntries(fields.map(f=>[f.key,f.default]));settings.electricity_price_source='zephyr';settings.vacation_when_away=true;settings.office_schedule_enabled=true;settings.zones=[{floor:'eerste_verdieping',id:'example_living',name:'Voorbeeldruimte',temperature:'sensor.example_temperature',humidity:'sensor.example_humidity',actuator:zone.actuator}];
@@ -63,6 +64,9 @@ try{
       if(await nav.getByRole('button',{name:'Ventilatie',exact:true}).count())throw Error('Separate ventilation tab remains');
       if(await page.locator('aeris-timeline').count()!==1)throw Error('Duplicate or water timeline on Plan');
 
+      await page.locator(domain+'-panel').getByText('Bediening en automatische bevoegdheid',{exact:true}).click();
+      await page.locator(domain+'-panel').getByText('Nog 1 punt(en) te regelen voordat AERIS veilig kan sturen.').waitFor();
+      if(device!=='tablet'&&!dark)await page.screenshot({path:path.join(folder,`readiness-${device}-light.png`),fullPage:true});
       const card=page.locator('aeris-manual-ventilation');
       if(await page.evaluate(()=>window.lastService))throw Error('Ventilation service sent on render');
       await card.getByRole('button',{name:'Stand 3 · Hoog',exact:true}).click();

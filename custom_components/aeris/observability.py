@@ -75,8 +75,16 @@ class Observability:
                     )
                 ):
                     now = dt_util.utcnow().timestamp()
+                    if context and any(
+                        (st := self.hass.states.get(e)) and st.context.id in (context.id, context.parent_id)
+                        for e in zone.get("fallback_controllers", [])
+                    ):
+                        # The declared safety net stepped in. That is no wish of a person to keep this stage.
+                        self.note("fallback_controlled", zone=zone["id"], value=after)
+                        continue
                     self.manual_holds[zone["id"]] = {
                         "value": after,
+                        "since": now,
                         "until": now + self.settings["manual_hold_minutes"] * 60,
                         "source": "manual_user" if context and context.user_id else "external_or_device",
                     }
@@ -92,6 +100,20 @@ class Observability:
             self.note("manual_control_expired", zone=zone)
             return None
         return hold
+
+    def end_hold_for_shower(self, started):
+        """A lower stage from before this shower must not prevent drying; a later choice stays in force."""
+        zone = self.settings["shower_zone"]
+        hold = self.manual_holds.get(zone)
+        if (
+            started is not None
+            and hold
+            and self.settings["shower_ends_hold"]
+            and hold.get("since", 0) < started
+            and hold["value"] < self.settings["boost_percentage"]
+        ):
+            self.manual_holds.pop(zone)
+            self.note("manual_control_ended_by_shower", zone=zone)
 
     def confirm_actions(self, now):
         for action in self.action_audit:

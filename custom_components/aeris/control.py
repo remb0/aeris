@@ -21,6 +21,8 @@ class Control:
     async_update_listeners: Any
     request: Any
     practice: Any
+    action_audit: Any
+    save: Any
 
     def init_control(self):
         self.control = "shadow"
@@ -30,6 +32,10 @@ class Control:
         self.control_lock = asyncio.Lock()
         self.control_epoch = 0
         self.unsub_notification = None
+        self.granted = "shadow"  # The administrator's last explicit choice; used only with resume_control.
+        self.resume_after = 0.0
+        self.unhealthy_since = None
+        self.unhealthy_reported = False
 
     def disarm(self):
         self.control_epoch += 1
@@ -45,8 +51,122 @@ class Control:
             self.control = control
             self.mode = {"shadow": "shadow", "with_notifications": "advice", "without_notifications": "automatic"}[control]
             self.gate.armed = control != "shadow"
+            self.granted = control
+            self.unhealthy_since, self.unhealthy_reported = None, False
             self.note("control_changed", control=control)
+            await self.save()
         await self.async_request_refresh()
+
+    def revoke(self):
+        """Withdraw authority for good; disarm alone is a pause that resume_control may end."""
+        self.granted = "shadow"
+        self.disarm()
+
+    def controlled_zones(self, zones):
+        from .core.exclusions import control_allowed
+
+        focus = self.settings.get("shower_zone") if self.settings.get("ventilation_focus") == "shower_first" else None
+        return [z for z in zones if z.get("actuator") and control_allowed(self.settings, z) and (not focus or z["id"] == focus)]
+
+    def resume_control(self, data, now):
+        """Re-arm after a restart or failure, only with the sources that control itself needs."""
+        if self.gate.armed or self.granted == "shadow" or not self.settings["resume_control"] or now.timestamp() < self.resume_after:
+            return
+        zones = self.controlled_zones(data["zones"])
+        if not zones or any(z["decision"].get("actual") is None or z.get("humidity") is None or z["owners"]["blocked"] for z in zones):
+            return
+        self.control = self.granted
+        self.mode = {"with_notifications": "advice", "without_notifications": "automatic"}[self.granted]
+        self.gate.armed = True
+        self.note("control_resumed", control=self.granted)
+        # Decisions of this refresh were made without authority; the next refresh acts on fresh values.
+        data.update(mode=self.mode, armed=True, control=self.control)
+
+    def control_health(self, data):
+        """Say whether AERIS really operates the fan, for a fallback automation and the panel."""
+        zones = self.controlled_zones(data["zones"])
+        reasons = []
+        if not self.gate.armed or self.mode != "automatic":
+            reasons.append({"code": "not_armed"})
+        if not zones:
+            reasons.append({"code": "no_controlled_zone"})
+        for zone in zones:
+            decision = zone["decision"]
+            if decision.get("actual") is None:
+                reasons.append({"code": "actuator_unavailable", "zone": zone["id"]})
+            if zone.get("humidity") is None:
+                reasons.append({"code": "humidity_unavailable", "zone": zone["id"]})
+            if zone["owners"]["blocked"]:
+                reasons.append({"code": "competing_controller", "zone": zone["id"]})
+            if decision.get("blocked") in ("sensor_unavailable_or_stale", "device_limit", "service_failed"):
+                reasons.append({"code": decision["blocked"], "zone": zone["id"]})
+            last = next((a for a in reversed(self.action_audit) if a["zone"] == zone["id"]), None)
+            if last and last["status"] in ("failed", "unconfirmed") and decision.get("actual") != last["expected"]:
+                reasons.append({"code": "action_unconfirmed", "zone": zone["id"]})
+        return {"ok": not reasons, "reasons": reasons, "granted": self.granted}
+
+    def readiness(self, data):
+        """Checklist before handing over control; it reports and never changes anything."""
+        rows = []
+        for zone in self.controlled_zones(data["zones"]):
+            owners = zone["owners"]
+            hold = zone.get("manual_hold")
+            rows.append(
+                {
+                    "zone": zone["id"],
+                    "name": zone.get("name") or zone["id"],
+                    "checks": [
+                        {"code": "ready_actuator", "ok": zone["decision"].get("actual") is not None},
+                        {"code": "ready_humidity", "ok": zone.get("humidity") is not None},
+                        {"code": "ready_owner", "ok": not owners["owners"], "entities": owners["owners"]},
+                        {
+                            "code": "ready_uncertain",
+                            "ok": not owners["uncertain"] or bool(zone.get("accepted_controllers")),
+                            "entities": owners["uncertain"],
+                        },
+                        {"code": "ready_reviewed", "ok": owners["reviewed"] and owners["external"] == "none"},
+                        {"code": "ready_resume", "ok": self.settings["resume_control"]},
+                        {
+                            "code": "ready_fallback",
+                            "ok": bool(owners.get("fallback")),
+                            "entities": owners.get("fallback", []),
+                            "optional": True,
+                        },
+                        {"code": "ready_notification", "ok": bool(self.settings["notification_service"]), "optional": True},
+                        {"code": "ready_no_hold", "ok": hold is None, "optional": True},
+                    ],
+                }
+            )
+        return rows
+
+    async def report_lost_control(self, health, now):
+        """Tell the administrator once when granted control has not worked for ten minutes."""
+        if self.granted != "without_notifications" or health["ok"]:
+            self.unhealthy_since, self.unhealthy_reported = None, False
+            return
+        self.unhealthy_since = self.unhealthy_since or now.timestamp()
+        if self.unhealthy_reported or now.timestamp() - self.unhealthy_since < 600:
+            return
+        self.unhealthy_reported = True
+        self.note("control_lost", reason=health["reasons"][0]["code"])
+        domain, _, name = self.settings["notification_service"].partition(".")
+        if domain != "notify" or not name.startswith("mobile_app_") or not self.hass.services.has_service(domain, name):
+            return
+        from .core.reason_labels import REASONS
+
+        dutch = self.hass.config.language.lower().startswith("nl")
+        code = health["reasons"][0]["code"]
+        message = (
+            f"AERIS stuurt de ventilatie al 10 minuten niet: {REASONS.get(code, code)}."
+            if dutch
+            else f"AERIS has not controlled the ventilation for 10 minutes: {code.replace('_', ' ')}."
+        )
+        try:
+            await self.hass.services.async_call(
+                domain, name, {"title": "AERIS", "message": message, "data": {"tag": "aeris_control_lost"}}, blocking=True
+            )
+        except HomeAssistantError:
+            self.issues.append({"code": "notification_delivery_failed"})
 
     def proposal_list(self, now):
         expired = [p for p in self.proposals.values() if p["expires"] <= now.timestamp()]
@@ -159,6 +279,7 @@ class Control:
                 except HomeAssistantError:
                     self.disarm()
                     self.mode = "shadow"
+                    self.resume_after = dt_util.utcnow().timestamp() + 300
                     data.update(mode="shadow", armed=False, control="shadow")
                     decision["blocked"] = "service_failed"
                     self.note("action_failed", zone=zone["id"], reason="service_failed")

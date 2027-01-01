@@ -36,7 +36,7 @@ from .core.planning import anticipate, next_change, scheduled
 from .core.quality import Quality
 from .core.reference import daily_rows, reference_report, stage_models, ventilation_reference
 from .core.safety import Gate
-from .core.settings import overrides, validate
+from .core.settings import keeps_control, overrides, validate
 from .core.shower import Shower
 from .core.shower_plan import drying_stages, learning_report
 from .core.tariffs import Tariff, allocate, cost
@@ -48,6 +48,7 @@ from .observability import Observability, actual_value
 from .sources import Sources
 
 LOGGER = logging.getLogger(__name__)
+CONTROL_KEYS = ("second_actuator", "external_controller", "ownership_reviewed", "fallback_controllers", "accepted_controllers")
 
 
 class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateCoordinator):
@@ -111,8 +112,8 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             "water_flow",
         )
         relevant = {k: settings.get(k) for k in keys}
-        # The second controller is only compared, so choosing it must not discard learned behaviour.
-        relevant["zones"] = [{k: v for k, v in z.items() if k != "second_actuator"} for z in settings.get("zones") or []]
+        # Who may operate the fan does not change what was measured, so learned behaviour stays valid.
+        relevant["zones"] = [{k: v for k, v in z.items() if k not in CONTROL_KEYS} for z in settings.get("zones") or []]
         return hashlib.sha256(json.dumps(relevant, sort_keys=True).encode()).hexdigest()[:16]
 
     async def restore(self):
@@ -139,6 +140,9 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             if isinstance(history, list):
                 self.decision_history.extend(row for row in history[-100:] if isinstance(row, dict))
             self.presence_motion = saved.get("presence_motion", {})
+            self.drying = {k: Drying.restore(v) for k, v in saved.get("drying_state", {}).items()}
+            if self.settings["resume_control"] and saved.get("granted") in ("with_notifications", "without_notifications"):
+                self.granted = saved["granted"]
             self.absence = Absence(saved.get("absence"))
             self.shower_detector = Shower(saved.get("shower_detector"))
             now = dt_util.utcnow().timestamp()
@@ -234,6 +238,8 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             "presence_motion": self.presence_motion,
             "absence": self.absence.dump(),
             "shower_detector": self.shower_detector.data,
+            "drying_state": {k: asdict(v) for k, v in self.drying.items()},
+            "granted": self.granted,
         }
 
     async def save(self):
@@ -576,6 +582,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             )
             shower = self.shower_view["active"]
             shower_status = self.shower_view["status"]
+            self.end_hold_for_shower(self.shower_view.get("started"))
         else:
             self.shower_view = {"active": shower, "status": shower_status, "evidence": "external_legacy", "reason": "external_source"}
         zones = []
@@ -656,6 +663,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
                     actual=actual,
                     outside_absolute=outside_abs,
                     inside_absolute=psych["absolute_humidity"],
+                    drying=shower_status == "Nadrogen" if local_shower is not None else None,
                 )
                 decision = dry.evaluate(
                     self.settings,
@@ -672,6 +680,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
                     actual=actual,
                     outside_absolute=outside_abs,
                     inside_absolute=psych["absolute_humidity"],
+                    drying=shower_status == "Nadrogen" if local_shower is not None else None,
                 )
                 if override and now.timestamp() < override["until"]:
                     decision["desired"] = max(self.settings["base_percentage"], override["value"])
@@ -968,10 +977,14 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             "action_audit": self.action_audit[-50:],
             "practice": self.practice,
         }
+        self.resume_control(data, now)
         self.record_local_decisions(data, now)
         data["decision_history"] = list(reversed(self.decision_history))
         data["decision_log"] = await self.record_decisions(data, now)
         await self.process_control(data)
+        data["control_health"] = self.control_health(data)
+        data["readiness"] = self.readiness(data)
+        await self.report_lost_control(data["control_health"], now)
         data["proposals"] = self.proposal_list(now)
         self.store.async_delay_save(self.snapshot, 60)
         self.long_history.prune(now.timestamp())
@@ -984,7 +997,7 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
         self.events.append({"at": dt_util.utcnow().isoformat(), "code": code, **data})
         self.store.async_delay_save(self.snapshot, 1)
 
-    async def set_settings(self, changes):
+    async def set_settings(self, changes, *, keep_control=True):
         settings = validate(normalize_dates(changes), self.settings)
         for zone in settings["zones"]:
             actuator = zone.get("actuator", "")
@@ -1005,6 +1018,8 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
         if settings.get("water_meter") != self.settings.get("water_meter"):
             self.previous_water = None
         self.learning_context = context
+        if not keep_control or not keeps_control(self.settings, settings):
+            self.granted = "shadow"
         self.settings = settings
         self.calendar_cache.clear()
         self.disarm()
@@ -1026,11 +1041,8 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
         now = dt_util.utcnow()
         actuator = zone.get("actuator", "")
         state = self.hass.states.get(actuator)
-        fresh = (
-            state is not None
-            and state.state not in ("unavailable", "unknown")
-            and 0 <= (now - (getattr(state, "last_reported", None) or state.last_updated)).total_seconds() <= self.settings["stale_seconds"]
-        )
+        # A device only reports a stage when it changes, so its age says nothing. Lost connections become unavailable.
+        fresh = state is not None and state.state not in ("unavailable", "unknown")
         epoch = self.control_epoch
         current = next((z for z in (snapshot or self.data or {}).get("zones", []) if z["id"] == zone_id), None)
         source_id = current["decision"].get("source_zone", zone_id) if current else zone_id
@@ -1046,7 +1058,8 @@ class Coordinator(DecisionServices, Control, Sources, Observability, DataUpdateC
             fresh = False
         if self.hold_for(zone_id, now):
             fresh = False
-        if zone.get("window") and self.boolean(zone["window"]) is not False:
+        # An open window makes heating pointless, but must not prevent a shower from being ventilated.
+        if DOMAIN == "thermis" and zone.get("window") and self.boolean(zone["window"]) is not False:
             fresh = False
         if self.settings["manual_pause"] and self.boolean(self.settings["manual_pause"]) is not False:
             fresh = False

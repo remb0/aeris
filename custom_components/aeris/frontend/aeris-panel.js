@@ -254,7 +254,7 @@ var C = class extends HTMLElement {
 C.elementStyles = [], C.shadowRootOptions = { mode: "open" }, C[y("elementProperties")] = /* @__PURE__ */ new Map(), C[y("finalized")] = /* @__PURE__ */ new Map(), v?.({ ReactiveElement: C }), (h.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
 var w = globalThis, T = (e) => e, E = w.trustedTypes, ee = E ? E.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, te = "$lit$", D = `lit$${Math.random().toFixed(9).slice(2)}$`, ne = "?" + D, re = `<${ne}>`, O = document, k = () => O.createComment(""), A = (e) => e === null || typeof e != "object" && typeof e != "function", j = Array.isArray, ie = (e) => j(e) || typeof e?.[Symbol.iterator] == "function", M = "[ 	\n\f\r]", N = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ae = /-->/g, oe = />/g, P = RegExp(`>|${M}(?:([^\\s"'>=/]+)(${M}*=${M}*(?:[^ 	
-\r"'\`<>=]|("|')|))|$)`, "g"), se = /'/g, F = /"/g, ce = /^(?:script|style|textarea|title)$/i, le = (e) => (t, ...n) => ({
+\r"'\`<>=]|("|')|))|$)`, "g"), se = /'/g, ce = /"/g, F = /^(?:script|style|textarea|title)$/i, le = (e) => (t, ...n) => ({
 	_$litType$: e,
 	strings: t,
 	values: n
@@ -267,7 +267,7 @@ var et = (e, t) => {
 	let n = e.length - 1, r = [], i, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = N;
 	for (let t = 0; t < n; t++) {
 		let n = e[t], s, c, l = -1, u = 0;
-		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === N ? c[1] === "!--" ? o = ae : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = P) : (ce.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = P) : o = oe : o === P ? c[0] === ">" ? (o = i ?? N, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? P : c[3] === "\"" ? F : se) : o === F || o === se ? o = P : o === ae || o === oe ? o = N : (o = P, i = void 0);
+		for (; u < n.length && (o.lastIndex = u, (c = o.exec(n)) !== null);) u = o.lastIndex, o === N ? c[1] === "!--" ? o = ae : c[1] === void 0 ? c[2] === void 0 ? c[3] !== void 0 && (o = P) : (F.test(c[2]) && (i = RegExp("</" + c[2], "g")), o = P) : o = oe : o === P ? c[0] === ">" ? (o = i ?? N, l = -1) : c[1] === void 0 ? l = -2 : (l = o.lastIndex - c[2].length, s = c[1], o = c[3] === void 0 ? P : c[3] === "\"" ? ce : se) : o === ce || o === se ? o = P : o === ae || o === oe ? o = N : (o = P, i = void 0);
 		let d = o === P && e[t + 1].startsWith("/>") ? " " : "";
 		a += o === N ? n + re : l >= 0 ? (r.push(s), n.slice(0, l) + te + n.slice(l) + D + d) : n + D + (l === -2 ? t : d);
 	}
@@ -296,7 +296,7 @@ var et = (e, t) => {
 					type: 6,
 					index: a
 				}), i.removeAttribute(e));
-				if (ce.test(i.tagName)) {
+				if (F.test(i.tagName)) {
 					let e = i.textContent.split(D), t = e.length - 1;
 					if (t > 0) {
 						i.textContent = E ? E.emptyScript : "";
@@ -523,6 +523,7 @@ var ct = o`
 .plan-zone{background:linear-gradient(90deg,color-mix(in srgb,var(--z-charge) 4%,var(--z-card)),var(--z-card) 55%)}.plan-zone[data-state=hold]{background:linear-gradient(90deg,color-mix(in srgb,var(--z-hold) 6%,var(--z-card)),var(--z-card) 55%)}.plan-zone[data-state=ignored]{background:var(--z-card);border-style:dashed}.legend .line{border-color:var(--z-charge)}
 .plan-now .metric .value{margin:4px 0}.plan-now .shower-summary{margin-bottom:8px}.plan-reason{margin:4px 0 20px}.shower-plan .row .search{margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap}.shower-plan .row .search select{width:auto}.plan-help{margin-top:14px}.plan-help>summary{width:auto;height:auto;border:0;text-align:left;line-height:1.5;font-weight:400;font-size:13px;color:var(--z-muted);text-decoration:underline;border-radius:4px}
 @media(max-width:700px){.plan-now .shower-summary .metric{min-width:0;overflow-wrap:anywhere}}
+.checks{list-style:none;margin:12px 0 0;padding:0}.checks li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--z-border);font-weight:400;line-height:1.45}.checks li.source-ok,.checks li.source-attention{font-weight:400}.checks li>span:last-child{color:var(--z-text);overflow-wrap:anywhere;min-width:0}.checks small{color:var(--z-muted)}.review{grid-column:1/-1;min-width:0}.review ul{margin:8px 0 14px;padding-left:20px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
 `, lt = class extends K {
 	constructor(...e) {
 		super(...e), this.entity = "", this.second = "", this.route = "", this.busy = !1, this.error = "";
@@ -1288,7 +1289,34 @@ var on = o`
 		default_name: "Nieuwe zone",
 		mode_notice: "Een andere modus geeft in deze bèta nooit fysieke aanstuurbevoegdheid.",
 		forecast_disclaimer: "Voorspelling uit een vereenvoudigd model, geen meting. De band toont empirische spreiding in geleerde snelheden.",
+		readiness_title: "Klaar voor overname?",
+		readiness_ready: "Alles wat nodig is, is in orde. Kies hieronder zelf wanneer AERIS gaat sturen.",
+		readiness_open: "Nog {n} punt(en) te regelen voordat AERIS veilig kan sturen.",
+		readiness_optional: "aanbevolen",
+		control_ok: "AERIS stuurt de ventilatie.",
+		control_lost: "AERIS heeft bevoegdheid, maar stuurt nu niet",
+		ready_actuator: "Ventilator is bereikbaar",
+		ready_humidity: "Vochtmeting is beschikbaar",
+		ready_owner: "Geen andere automatisering bedient de ventilator",
+		ready_uncertain: "Mogelijke andere regelaars zijn beoordeeld",
+		ready_reviewed: "Eigenaarschap is door jou gecontroleerd",
+		ready_resume: "Sturing hervat na een herstart",
+		ready_fallback: "Er is een automatisering als vangnet",
+		ready_notification: "Telefoon ontvangt een melding als de sturing wegvalt",
+		ready_no_hold: "Geen lopende handbediening",
+		fallback_controllers: "Automatisering als vangnet",
+		fallback_controllers_help: "Mag dezelfde ventilator bedienen als AERIS uitvalt. Laat die automatisering alleen ingrijpen als binary_sensor.aeris_control_active niet aan is.",
+		accept_controllers: "Deze bedienen mijn ventilator niet",
+		accepted_controllers: "Beoordeeld als geen regelaar",
+		accept_help: "AERIS kan van deze automatiseringen en scripts niet uitlezen wat ze bedienen. Controleer de lijst; een automatisering die de ventilator aantoonbaar bedient, blijft altijd blokkeren.",
 		reasons: {
+			until_humidity_low: "Tot vocht hersteld",
+			until_shower_dry: "Tot badkamer nagedroogd",
+			no_controlled_zone: "Geen ruimte met een apparaat om te sturen",
+			actuator_unavailable: "Ventilator niet bereikbaar",
+			humidity_unavailable: "Vochtmeting ontbreekt",
+			action_unconfirmed: "Ventilator volgde de opdracht niet",
+			authority_retained: "Automatische bevoegdheid blijft behouden",
 			comfort: "Comfortperiode",
 			night: "Nachtverlaging",
 			away: "Bevestigd afwezig",
@@ -1438,7 +1466,7 @@ var on = o`
 		up_to_date: "Bijgewerkt",
 		version_unavailable: "Versiecontrole via Marketplace niet beschikbaar",
 		release_notes: "Wijzigingen",
-		authority_help: "Aanvragen gelden voor deze sessie. Herstart, modus- of configuratiewijziging trekt de bevoegdheid in. Met notificaties wordt pas na Uitvoeren gestuurd. Shadow-testkeuzes blijven simulaties.",
+		authority_help: "Herstart, modus- of configuratiewijziging trekt de bevoegdheid in, tenzij Sturing hervatten na herstart aanstaat. Met notificaties wordt pas na Uitvoeren gestuurd. Shadow-testkeuzes blijven simulaties.",
 		authority_shadow: "Shadow Mode · alleen simulatie",
 		authority_without_notifications: "Fysieke aanstuurbevoegdheid zonder notificaties",
 		authority_with_notifications: "Fysieke aanstuurbevoegdheid met notificaties (actionable)",
@@ -1686,7 +1714,34 @@ var on = o`
 		default_name: "New zone",
 		mode_notice: "Changing mode never arms physical control in this beta.",
 		forecast_disclaimer: "Prediction is a simplified model, not an observed outcome. The band describes empirical rate spread.",
+		readiness_title: "Ready to take over?",
+		readiness_ready: "Everything required is in order. Choose below when AERIS starts controlling.",
+		readiness_open: "{n} item(s) left before AERIS can control safely.",
+		readiness_optional: "recommended",
+		control_ok: "AERIS controls the ventilation.",
+		control_lost: "AERIS has authority but is not controlling now",
+		ready_actuator: "Fan is reachable",
+		ready_humidity: "Humidity measurement is available",
+		ready_owner: "No other automation operates the fan",
+		ready_uncertain: "Possible other controllers have been reviewed",
+		ready_reviewed: "You have checked ownership",
+		ready_resume: "Control resumes after a restart",
+		ready_fallback: "An automation acts as safety net",
+		ready_notification: "Phone is notified when control is lost",
+		ready_no_hold: "No manual control in progress",
+		fallback_controllers: "Automation as safety net",
+		fallback_controllers_help: "May operate the same fan when AERIS fails. Let it act only while binary_sensor.aeris_control_active is not on.",
+		accept_controllers: "These do not operate my fan",
+		accepted_controllers: "Reviewed as not controlling",
+		accept_help: "AERIS cannot tell what these automations and scripts operate. Check the list; an automation that demonstrably operates the fan always keeps blocking.",
 		reasons: {
+			until_humidity_low: "Until humidity recovered",
+			until_shower_dry: "Until bathroom dried",
+			no_controlled_zone: "No room with a device to control",
+			actuator_unavailable: "Fan is unreachable",
+			humidity_unavailable: "Humidity measurement is missing",
+			action_unconfirmed: "Fan did not follow the command",
+			authority_retained: "Automatic authority is retained",
 			comfort: "Comfort period",
 			night: "Night setback",
 			away: "Confirmed absence",
@@ -1836,7 +1891,7 @@ var on = o`
 		up_to_date: "Up to date",
 		version_unavailable: "Marketplace version check unavailable",
 		release_notes: "Release notes",
-		authority_help: "Authority applies to this session. Restart, mode or configuration changes revoke it. Notifications require Execute before control. Shadow test choices remain simulations.",
+		authority_help: "Restart, mode or configuration changes revoke authority unless Resume control after restart is on. Notifications require Execute before control. Shadow test choices remain simulations.",
 		authority_shadow: "Shadow Mode · simulation only",
 		authority_without_notifications: "Physical control without notifications",
 		authority_with_notifications: "Physical control with actionable notifications",
@@ -2395,7 +2450,7 @@ var er = class extends K {
 			"none",
 			"node_red",
 			"other"
-		].map((t) => I`<option value=${t} .selected=${(e.external_controller ?? "unknown") === t}>${this.reason(t)}</option>`)}</select></label><label><input type="checkbox" .checked=${e.ownership_reviewed === !0} @change=${(e) => this.updateZone(t, "ownership_reviewed", e.target.checked)}> ${this.tr("ownership_reviewed")}</label>` : z}
+		].map((t) => I`<option value=${t} .selected=${(e.external_controller ?? "unknown") === t}>${this.reason(t)}</option>`)}</select></label><label><input type="checkbox" .checked=${e.ownership_reviewed === !0} @change=${(e) => this.updateZone(t, "ownership_reviewed", e.target.checked)}> ${this.tr("ownership_reviewed")}</label>${this.reviewControllers(e, t)}` : z}
  </div><p class="muted">${this.tr("calendar_help")} ${this.tr("ownership_help")}</p><h3>${this.tr("weekly_schedule")}</h3>
  ${n.map((e, r) => I`<div class="schedule-row"><div class="actions">${[
 			"mon",
@@ -2722,8 +2777,21 @@ var er = class extends K {
 		let e = this.hass?.states["update.aeris"], t = e?.attributes;
 		return I`<p class="muted">${this.tr("installed")}: ${this.data?.version ?? "—"} · ${t ? I`${this.tr("latest")}: ${String(t.latest_version ?? "—")} · ${this.tr(e?.state === "on" ? "update_available" : "up_to_date")}` : this.tr("version_unavailable")} <a href="/config/marketplace">Marketplace</a>${typeof t?.release_url == "string" && t.release_url.startsWith("https://github.com/remb0/") ? I` · <a href=${t.release_url} target="_blank" rel="noopener">${this.tr("release_notes")}</a>` : z}</p>`;
 	}
+	readinessView(e) {
+		return e.readiness?.length ? e.readiness.map((t) => {
+			let n = t.checks.filter((e) => !e.ok && !e.optional).length, r = e.control_health;
+			return I`<section class="card readiness"><h2>${this.tr("readiness_title")} · ${t.name}</h2>
+   ${e.control === "without_notifications" && r?.ok ? I`<p class="good">✓ ${this.tr("control_ok")}</p>` : r && r.granted === "without_notifications" && !r.ok ? I`<p class="error" role="status">${this.tr("control_lost")}: ${r.reasons.map((e) => this.reason(e.code)).join(", ")}</p>` : I`<p class=${n ? "" : "good"}>${n ? Y(this.lang, "readiness_open", { n }) : this.tr("readiness_ready")}</p>`}
+   <ul class="checks">${t.checks.map((e) => I`<li class=${e.ok ? "source-ok" : e.optional ? "muted" : "source-attention"}><span aria-hidden="true">${e.ok ? "✓" : e.optional ? "○" : "✗"}</span> <span>${this.tr(e.code)}${e.optional && !e.ok ? I` · ${this.tr("readiness_optional")}` : z}${!e.ok && e.entities?.length ? I`<br><small>${e.entities.map((e) => this.entityName(e)).join(", ")}</small>` : z}</span></li>`)}</ul></section>`;
+		}) : z;
+	}
+	reviewControllers(e, t) {
+		let n = this.data?.zones.find((t) => t.id === e.id)?.owners, r = e.accepted_controllers ?? [], i = (n?.uncertain ?? []).filter((e) => !r.includes(e));
+		return I`<label>${this.tr("fallback_controllers")}${this.entityPicker(e.fallback_controllers, ["automation", "script"], (e) => this.updateZone(t, "fallback_controllers", e), !0)}<small class="muted">${this.tr("fallback_controllers_help")}</small></label>
+  <div class="review"><p class="muted">${this.tr("accept_help")}</p>${i.length ? I`<ul>${i.map((e) => I`<li>${this.entityName(e)} <small class="muted">${e}</small></li>`)}</ul><button type="button" @click=${() => this.updateZone(t, "accepted_controllers", [...r, ...i])}>${this.tr("accept_controllers")}</button>` : z}${r.length ? I`<p>${this.tr("accepted_controllers")}: ${r.length} <button type="button" class="reset-field" @click=${() => this.updateZone(t, "accepted_controllers", [])}>${this.tr("clear")}</button></p>` : z}</div>`;
+	}
 	authority(e) {
-		return I`<section class="card"><h2>${this.tr("armed")}</h2><p class="muted">${this.tr("authority_help")}</p>${this.hass?.user?.is_admin ? I`<div class="control-row"><label>${this.tr("armed")}<select .value=${this.selectedControl} @change=${(e) => {
+		return I`${this.readinessView(e)}<section class="card"><h2>${this.tr("armed")}</h2><p class="muted">${this.tr("authority_help")}</p>${this.hass?.user?.is_admin ? I`<div class="control-row"><label>${this.tr("armed")}<select .value=${this.selectedControl} @change=${(e) => {
 			this.selectedControl = e.target.value, this.controlEdited = !0;
 		}}>${[
 			"shadow",

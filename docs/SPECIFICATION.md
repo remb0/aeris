@@ -1,5 +1,11 @@
 # Functional and technical specification
 
+## Overname van de sturing (v0.7)
+
+Bevoegdheid vervalt standaard bij herstart. Alleen met `resume_control` hervat AERIS de laatste expliciete keuze van een beheerder, en pas als ventilator, vochtmeting en eigenaarschap in orde zijn. Import, reset, moduskeuze en wijziging van apparaat, vangnet of eigenaarschap trekken de bevoegdheid in.
+
+`binary_sensor.aeris_control_active` is aan als AERIS automatisch mag sturen en geen storing ziet. Het attribuut `reasons` noemt de oorzaak als dat niet zo is. Een vangnet-automatisering hoort alleen in te grijpen als deze sensor niet aan is, en heeft voor een volledige uitval van AERIS een eigen vochtbron nodig.
+
 ## Huidige specificatie-uitbreiding (8 december 2026)
 
 ## Aanwezigheid en uitsluitingen

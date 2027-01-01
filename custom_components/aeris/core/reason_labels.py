@@ -1,6 +1,10 @@
 """Dutch explanations shared with the user-facing decision labels."""
 
 REASONS = {
+    "no_controlled_zone": "Geen ruimte met een apparaat om te sturen",
+    "actuator_unavailable": "Ventilator niet bereikbaar",
+    "humidity_unavailable": "Vochtmeting ontbreekt",
+    "action_unconfirmed": "Ventilator volgde de opdracht niet",
     "comfort": "Comfortperiode",
     "night": "Nachtverlaging",
     "away": "Bevestigd afwezig",

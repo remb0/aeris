@@ -8,8 +8,8 @@
       "en": "Operating mode"
     },
     "help": {
-      "nl": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in.",
-      "en": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it."
+      "nl": "Shadow berekent voorstellen zonder apparaten aan te sturen. Automatisch en advies vereisen apart verleende, tijdelijke aanstuurbevoegdheid; een herstart trekt die in, tenzij je sturing laat hervatten.",
+      "en": "Shadow computes proposals without controlling devices. Automatic and advice need separate temporary control authority; restart revokes it unless control may resume."
     },
     "options": [
       "monitoring",
@@ -624,7 +624,7 @@
       "nl": "Optionele notify.mobile_app-dienst. Voorstellen zijn altijd ook in het paneel beschikbaar. Shadow-testkeuzes sturen nooit apparaten aan.",
       "en": "Optional notify.mobile_app service. Proposals are always available in the panel. Shadow test choices never control devices."
     },
-    "group": "general"
+    "group": "notifications"
   },
   {
     "key": "proposal_seconds",
@@ -1289,6 +1289,52 @@
     "help": {
       "nl": "Sluit alle zones op deze verdieping uit, inclusief airco en gedeelde ventilatievraag. Andere integraties en automations worden niet aangepast.",
       "en": "Exclude every zone on the floor, including AC and shared ventilation demand. Other controllers remain unchanged."
+    }
+  },
+  {
+    "key": "resume_control",
+    "kind": "boolean",
+    "default": false,
+    "group": "safety",
+    "label": {
+      "nl": "Sturing hervatten na herstart",
+      "en": "Resume control after restart"
+    },
+    "help": {
+      "nl": "Hervat de door jou gekozen bevoegdheid na een herstart, een tijdelijke storing of een gewone instellingswijziging. Dat gebeurt pas als ventilator en vochtmeting beschikbaar zijn. Uit: elke herstart zet AERIS terug naar Shadow Mode. Importeren, een ander apparaat of Shadow kiezen trekt de bevoegdheid altijd in.",
+      "en": "Resumes the authority you chose after a restart, a temporary failure or an ordinary settings change, once the fan and humidity measurement are available. Off: every restart returns AERIS to Shadow Mode. An import, another device or choosing Shadow always revokes authority."
+    }
+  },
+  {
+    "key": "shower_ends_hold",
+    "kind": "boolean",
+    "default": true,
+    "group": "shower",
+    "label": {
+      "nl": "Nieuwe douchebeurt beëindigt handbediening",
+      "en": "A new shower ends manual control"
+    },
+    "help": {
+      "nl": "Een lagere stand die je vóór het douchen koos, houdt extra ventilatie dan niet tegen. Een keuze tijdens of na het begin van het douchen blijft gelden, net als de aparte handmatige pauze.",
+      "en": "A lower stage chosen before the shower no longer prevents extra ventilation. A choice made after the shower started stays in force, as does the separate manual pause."
+    }
+  },
+  {
+    "key": "drying_end",
+    "kind": "select",
+    "options": [
+      "until_humidity_low",
+      "until_shower_dry"
+    ],
+    "default": "until_humidity_low",
+    "group": "drying",
+    "label": {
+      "nl": "Terugschakelen na het douchen",
+      "en": "Return to base after a shower"
+    },
+    "help": {
+      "nl": "Tot vocht hersteld: ventileer tot de ingestelde vochtgrens, desnoods lang op de terugvalstand. Tot badkamer nagedroogd: stop als het vocht weer dicht bij de waarde van vóór het douchen ligt of de nadroogtijd voorbij is, plus de bevestigingstijd. Dat past beter bij een huis dat in de winter of zomer zelf boven de grens zit.",
+      "en": "Until humidity recovered: ventilate down to the configured limit, for long periods at the fallback stage if needed. Until bathroom dried: stop when humidity is close to its value before the shower or the drying time has passed, plus the confirmation time. This suits a house that is itself above the limit in some seasons."
     }
   }
 ]

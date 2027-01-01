@@ -26,6 +26,21 @@ class Drying:
     last_percentage: float = 0
     last_change: float | None = None
     shower_active: bool = False
+    after_shower: bool = False
+    spent: bool = False
+
+    @classmethod
+    def restore(cls, saved):
+        """Continue a running boost after a restart instead of forgetting it halfway."""
+        known = cls()
+        if isinstance(saved, dict):
+            for key, default in vars(known).copy().items():
+                value = saved.get(key, default)
+                if isinstance(default, bool):
+                    setattr(known, key, value is True)
+                else:
+                    setattr(known, key, default if value is None else finite(value, 0))
+        return known
 
     def evaluate(
         self,
@@ -42,6 +57,7 @@ class Drying:
         actual: float | None,
         outside_absolute: float | None,
         inside_absolute: float | None,
+        drying: bool | None = None,
     ) -> dict:
         base = max(10, settings["base_percentage"])
         high = max(base, settings["boost_percentage"])
@@ -59,21 +75,30 @@ class Drying:
             reason = "missing_sensors"
         else:
             air_bad = (co2 is not None and co2 >= settings["co2_high"]) or (voc is not None and voc >= settings["voc_high"])
-            wet = (
-                shower is True
-                or cooking is True
-                or (rh is not None and rh >= settings["humidity_high"])
-                or (gradient is not None and gradient >= settings["humidity_rise"])
-            )
+            over = rh is not None and rh >= settings["humidity_high"]
+            relative = settings.get("drying_end") == "until_shower_dry"
+            if not over:
+                self.spent = False
+            if relative:
+                # High humidity alone starts one bounded boost; afterwards it must first drop below the limit.
+                over = over and self.boosted_at is None and not self.spent
+            wet = shower is True or cooking is True or over or (gradient is not None and gradient >= settings["humidity_rise"])
             if wet or air_bad:
                 if self.boosted_at is None or new_shower:
                     self.boosted_at = now
+                    self.after_shower = False
+                self.after_shower = self.after_shower or shower is True
                 self.dry_since = None
                 desired = high
                 reason = "air_quality" if air_bad else "shower_or_humidity"
             elif self.boosted_at is not None:
                 elapsed = now - self.boosted_at
-                dry = rh is not None and rh <= settings["humidity_low"] and shower is False
+                if relative:
+                    dry = (
+                        shower is False and drying is not True and (self.after_shower or rh is not None and rh < settings["humidity_high"])
+                    )
+                else:
+                    dry = rh is not None and rh <= settings["humidity_low"] and shower is False
                 dry = dry and (co2 is None or co2 <= settings["co2_low"]) and (voc is None or voc <= settings["voc_low"])
                 if dry and self.dry_since is None:
                     self.dry_since = now
@@ -86,8 +111,15 @@ class Drying:
                 ):
                     self.boosted_at = None
                     self.dry_since = None
+                    self.spent = True
                     desired = base
                     reason = "dry"
+                elif relative and elapsed >= settings["boost_max_minutes"] * 60:
+                    self.boosted_at = None
+                    self.dry_since = None
+                    self.spent = True
+                    desired = base
+                    reason = "boost_limit_check_sensors"
                 elif elapsed >= settings["boost_max_minutes"] * 60:
                     # Exhausted timed boost cannot suppress ongoing unhealthy air.
                     desired = max(base, settings["fallback_percentage"])

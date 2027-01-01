@@ -8,7 +8,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
-from .core.settings import validate
+from .core.settings import keeps_control, validate
 from .dates import normalize_dates
 
 
@@ -19,7 +19,11 @@ def settings_impact(current, draft):
         "valid": True,
         "changes": changes,
         "zone_count": len(settings["zones"]),
-        "effects": ["authority_revoked", "existing_controllers_retained", "recorded_history_retained"]
+        "effects": [
+            "authority_retained" if keeps_control(current, settings) else "authority_revoked",
+            "existing_controllers_retained",
+            "recorded_history_retained",
+        ]
         + (
             ["learning_context_changed"]
             if any(c["key"] in ("zones", "presence", "outdoor_temperature", "weather") for c in changes)

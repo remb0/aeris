@@ -117,13 +117,18 @@ async def ownership_report(hass, entity_id, zone=None):
             uncertain.append(controller)
     zone = zone or {}
     external, reviewed = zone.get("external_controller", "unknown"), zone.get("ownership_reviewed", False)
+    fallback, accepted = set(zone.get("fallback_controllers", [])), set(zone.get("accepted_controllers", []))
+    owners = [c for c in owners if c not in fallback]
+    uncertain = [c for c in uncertain if c not in fallback and c not in accepted]
     return {
         "owners": sorted(set(owners)),
+        # References that were never judged. Later ones are reported, but only a proven owner stops a reviewed zone.
         "uncertain": sorted(set(uncertain)),
+        "fallback": sorted(fallback),
         "external": external,
         "external_source": "user_declaration",
         "reviewed": reviewed,
-        "blocked": bool(owners or uncertain or external != "none" or not reviewed),
+        "blocked": bool(owners or (uncertain and not accepted) or external != "none" or not reviewed),
     }
 
 
@@ -131,6 +136,6 @@ async def conflicting_controllers(hass, entity_id, zone=None):
     report = await ownership_report(hass, entity_id, zone)
     return (
         report["owners"]
-        + report["uncertain"]
+        + (report["uncertain"] if report["blocked"] else [])
         + (["external_owner_or_unreviewed"] if report["external"] != "none" or not report["reviewed"] else [])
     )
