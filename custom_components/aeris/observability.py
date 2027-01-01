@@ -41,6 +41,7 @@ class Observability:
     def init_observability(self):
         self.manual_holds = {}
         self.command_contexts = {}
+        self.fallback_contexts = {}
         self.action_audit = []
         self.calendar_cache = {}
         self.unsub_states = None
@@ -48,6 +49,10 @@ class Observability:
     def start_observing(self):
         async def changed(event):
             entity_id = event.data.get("entity_id")
+            if (run := event.data.get("new_state")) and any(entity_id in z.get("fallback_controllers", []) for z in self.settings["zones"]):
+                # Remember each run from its start: after a delay the automation carries another context,
+                # and a device often confirms only once the run has already finished.
+                self.fallback_contexts[run.context.id] = dt_util.utcnow().timestamp()
             zones = [z for z in self.settings["zones"] if z.get("actuator") == entity_id]
             if not zones:
                 return
@@ -75,9 +80,10 @@ class Observability:
                     )
                 ):
                     now = dt_util.utcnow().timestamp()
-                    if context and any(
-                        (st := self.hass.states.get(e)) and st.context.id in (context.id, context.parent_id)
-                        for e in zone.get("fallback_controllers", [])
+                    if (
+                        context
+                        and zone.get("fallback_controllers")
+                        and (context.id in self.fallback_contexts or context.parent_id in self.fallback_contexts)
                     ):
                         # The declared safety net stepped in. That is no wish of a person to keep this stage.
                         self.note("fallback_controlled", zone=zone["id"], value=after)
@@ -128,6 +134,7 @@ class Observability:
                 self.note("action_unconfirmed", zone=action["zone"])
         self.action_audit = self.action_audit[-500:]
         self.command_contexts = {k: v for k, v in self.command_contexts.items() if now.timestamp() - v < 120}
+        self.fallback_contexts = {k: v for k, v in self.fallback_contexts.items() if now.timestamp() - v < 21600}
 
     async def calendar_for(self, zone, now):
         entity = zone.get("calendar", "")
