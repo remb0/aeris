@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.0-beta.2
+
+- Fix: a safety net that waited before acting was still seen as manual control, so Aeris held back for two hours.
+
 ## v0.7.0-beta.1
 
 - The name is now written as Aeris everywhere. Entity IDs, settings and history stay the same.

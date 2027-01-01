@@ -219,6 +219,11 @@ async def test_fallback_and_reviewed_references_do_not_block_but_a_new_owner_doe
     hass.states.async_set("select.fan", "Stand 3", {"options": STAGES}, context=run)
     await hass.async_block_till_done()
     assert not c.manual_holds
+    # After a delay the run ends with another context, before the fan confirms with the context of the run.
+    hass.states.async_set("automation.net", "on", {"n": 0}, context=Context())
+    hass.states.async_set("select.fan", "Stand 1", {"options": STAGES}, context=run)
+    await hass.async_block_till_done()
+    assert not c.manual_holds
     hass.states.async_set("select.fan", "Stand 2", {"options": STAGES}, context=Context())
     await hass.async_block_till_done()
     assert c.manual_holds["living"]["value"] == 50
